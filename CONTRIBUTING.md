@@ -2,6 +2,8 @@
 
 ## Issues
 
+Abra a issue pelo template correspondente (Bug, Feature ou Task): ele já define o Type e o prefixo do título (`[Bug]: `, `[Feature]: `, `[Task]: `).
+
 Escreva título e descrição em português. Indique quem vai trabalhar na issue pelo campo **Assignees**, e não no título.
 
 Classifique cada issue pelo campo **Type** do GitHub, e não por labels:
