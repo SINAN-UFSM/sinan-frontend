@@ -49,6 +49,7 @@ const emptyUnits: Unit[] = []
 const emptyNewPatient: NotificationFormSchema["new_patient"] = {
   name: "",
   document: "",
+  sus_card: "",
   birth_date: "",
   phone: "",
 }
@@ -738,6 +739,12 @@ export function NotificationForm({
                     name={"new_patient.document"}
                     label="CPF"
                     placeholder="00000000000"
+                  />
+                  <InputField
+                    control={form.control}
+                    name={"new_patient.sus_card"}
+                    label="Cartão SUS"
+                    placeholder="000000000000000"
                   />
                   <DateField
                     control={form.control}
