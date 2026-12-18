@@ -1,0 +1,64 @@
+name: Bug
+description: Algo que não funciona como deveria
+title: "[Bug]: "
+type: Bug
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: O que aconteceu
+      description: Descreva o problema. Inclua a mensagem de erro, se houver.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que era esperado
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Acessar /notifications/new
+        2. Clicar em "Cadastrar novo paciente"
+        3. ...
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: Página
+      description: Rota onde o problema acontece.
+      placeholder: /notifications/new
+    validations:
+      required: true
+
+  - type: input
+    id: disease
+    attributes:
+      label: Agravo
+      description: Se o problema é no formulário de um agravo específico.
+      placeholder: Raiva humana
+
+  - type: dropdown
+    id: data-source
+    attributes:
+      label: Fonte de dados
+      description: Valor de NEXT_PUBLIC_USE_MOCKS no ambiente em que o problema aconteceu.
+      options:
+        - Mocks (NEXT_PUBLIC_USE_MOCKS diferente de "false")
+        - API real (NEXT_PUBLIC_USE_MOCKS="false")
+        - Não sei
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidências
+      description: Prints, mensagens do console do navegador ou da aba Network.

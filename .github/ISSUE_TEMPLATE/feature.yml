@@ -1,0 +1,46 @@
+name: Feature
+description: Funcionalidade nova, como portar agravos ou criar uma tela
+title: "[Feature]: "
+type: Feature
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição
+      description: O que deve ser feito e por quê.
+    validations:
+      required: true
+
+  - type: textarea
+    id: diseases
+    attributes:
+      label: Agravos
+      description: Para portar agravos, liste cada um com o link da ficha no Portal SINAN.
+      placeholder: |
+        - [Tétano Acidental](http://portalsinan.saude.gov.br/tetano-acidental)
+        - [Tuberculose](http://portalsinan.saude.gov.br/tuberculose)
+
+  - type: textarea
+    id: done-criteria
+    attributes:
+      label: Critérios de conclusão
+      description: O que precisa estar pronto para a issue ser fechada.
+      placeholder: |
+        - [ ] Definição criada em src/features/notifications/definitions/
+        - [ ] Agravo registrado em definitions/index.ts
+
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Depende do backend?
+      description: Se a funcionalidade precisa de endpoint ou campo que o sinan-backend ainda não tem.
+      options:
+        - Não
+        - Sim
+        - Não sei
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Referências
+      description: Fichas de notificação, telas de exemplo, issues ou PRs relacionados.
