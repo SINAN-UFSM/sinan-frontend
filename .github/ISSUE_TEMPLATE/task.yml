@@ -1,0 +1,27 @@
+name: Task
+description: Trabalho que não muda o comportamento do sistema, como trocar a logo ou ajustar configuração
+title: "[Task]: "
+type: Task
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição
+      description: O que deve ser feito e por quê.
+      placeholder: Trocar a logo do cabeçalho pela nova versão enviada pela equipe.
+    validations:
+      required: true
+
+  - type: textarea
+    id: done-criteria
+    attributes:
+      label: Critérios de conclusão
+      description: O que precisa estar pronto para a issue ser fechada.
+      placeholder: |
+        - [ ] Nova logo no cabeçalho e na tela de login
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Referências
+      description: Arquivos, links, issues ou PRs relacionados.
