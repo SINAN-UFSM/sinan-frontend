@@ -4,6 +4,7 @@ import { aidsNotificationDefinition } from "@/features/notifications/definitions
 import { antiRabiesNotificationDefinition } from "@/features/notifications/definitions/anti_rabies"
 import { botulismNotificationDefinition } from "@/features/notifications/definitions/botulism"
 import { choleraNotificationDefinition } from "@/features/notifications/definitions/cholera"
+import { meningitisNotificationDefinition } from "@/features/notifications/definitions/meningitis"
 import { chikungunyaFeverNotificationDefinition } from "@/features/notifications/definitions/Febre-de-Chikungunya"
 import { leprosyNotificationDefinition } from "@/features/notifications/definitions/Hanseníase"
 import { chagasNotificationDefinition } from "@/features/notifications/definitions/chagas_disease"
@@ -49,6 +50,7 @@ export {
   botulismNotificationDefinition,
   chikungunyaFeverNotificationDefinition,
   choleraNotificationDefinition,
+  meningitisNotificationDefinition,
   congenitalRubellaNotificationDefinition,
   congenitalSyphilisNotificationDefinition,
   leptospirosisNotificationDefinition,
@@ -114,6 +116,7 @@ export const notificationTypeDefinitionList = [
   malariaNotificationDefinition,
   yellowFeverNotificationDefinition,
   choleraNotificationDefinition,
+  meningitisNotificationDefinition,
   whoopingCoughNotificationDefinition,
   dengueChikungunyaNotificationDefinition,
   antiRabiesNotificationDefinition,
@@ -160,6 +163,7 @@ export const notificationTypeDefinitions = {
   malaria: malariaNotificationDefinition,
   yellow_fever: yellowFeverNotificationDefinition,
   cholera: choleraNotificationDefinition,
+  meningitis: meningitisNotificationDefinition,
   whooping_cough: whoopingCoughNotificationDefinition,
   dengue_chikungunya: dengueChikungunyaNotificationDefinition,
   anti_rabies: antiRabiesNotificationDefinition,
