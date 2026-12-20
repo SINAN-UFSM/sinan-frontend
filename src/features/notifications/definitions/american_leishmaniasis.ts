@@ -356,10 +356,10 @@ const laboratoryDataSection = {
     columns: 3,
     fields: [
         {
-            name: "parasito_Exam",
+            name: "parasitological_exam",
             label: "Parasitológico Direto",
             kind: "select",
-            schema: "",
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Positivo", value: "1" },
@@ -371,7 +371,7 @@ const laboratoryDataSection = {
             name: "irm",
             label: "IRM",
             kind: "select",
-            schema: "",
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Positivo", value: "1" },
@@ -383,10 +383,10 @@ const laboratoryDataSection = {
             name: "histopathology",
             label: "Histopatologia",
             kind: "select",
-            schema: "",
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
-                { label: "1 - Encontro do Parasit", value: "1" },
+                { label: "1 - Encontro do Parasito", value: "1" },
                 { label: "2 - Compatível", value: "2" },
                 { label: "3 - Não Compatível", value: "3" },
                 { label: "4 - Não Realizado", value: "4"},
@@ -410,7 +410,7 @@ const caseSection = {
             name: "input_type",
             label: "Tipo de Entrada",
             kind: "select",
-            schema: "",
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Caso Novo", value: "1" },
@@ -423,7 +423,7 @@ const caseSection = {
             name: "clinical_form",
             label: "Forma Clínica",
             kind: "select",
-            schema: "",
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Cutânea", value: "1" },
@@ -646,8 +646,8 @@ const sections = [
     laboratoryDataSection,
 ] as const satisfies readonly NotificationSectionDefinition[];
 
-export const diphtheriaNotificationDefinition = defineNotificationType({
-    id: 10, //alterar id
+export const americanLeishmaniasisNotificationDefinition = defineNotificationType({
+    id: 121,
     slug: "american_leishmaniasis",
     label: "Leishmaniose Tegumentar Americana",
     description: "CASO CONFIRMADO:Leishmainiose cutânea: todo indivíduo com presença de úlcera cutânea, com fundo granuloso e bordas infiltradas em moldura,com confirmação por diagnóstico laboratorial ou clínico epidemiológico.Leishmaniose mucosa: todo indivíduo com presença de úlcera na mucosa nasal, com ou sem perfuração ou perda do septonasal, podendo atingir lábios e boca (palato e nasofaringe), com confirmação por diagnóstico laboratorial ou clínico epidemiológico.",
