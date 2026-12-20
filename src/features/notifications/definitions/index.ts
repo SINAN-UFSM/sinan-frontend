@@ -13,6 +13,7 @@ import { sragNotificationDefinition } from "@/features/notifications/definitions
 import { diphtheriaNotificationDefinition } from "@/features/notifications/definitions/diphtheria"
 import { exogenousPoisoningNotificationDefinition } from "@/features/notifications/definitions/Intoxicação Exógena"
 import { exanthematicFeversNotificationDefinition } from "@/features/notifications/definitions/Sarampo"
+import { interpersonalViolenceNotificationDefinition } from "@/features/notifications/definitions/interpersonal_self_violence"
 import { dtaOutbreakNotificationDefinition } from "@/features/notifications/definitions/Surto Doenças Transmitidas por Alimentos - DTA"
 import { congenitalSyphilisNotificationDefinition } from "@/features/notifications/definitions/Sífilis Congênita"
 import { pregnantSyphilisNotificationDefinition } from "@/features/notifications/definitions/Sífilis em Gestante"
@@ -52,6 +53,7 @@ export {
   dtaOutbreakNotificationDefinition,
   epizootyNotificationDefinition,
   exanthematicFeversNotificationDefinition,
+  interpersonalViolenceNotificationDefinition,
   exogenousPoisoningNotificationDefinition,
   schistosomiasisNotificationDefinition,
   hantavirusNotificationDefinition,
@@ -97,6 +99,7 @@ export const notificationTypeDefinitionList = [
   diphtheriaNotificationDefinition,
   exogenousPoisoningNotificationDefinition,
   exanthematicFeversNotificationDefinition,
+  interpersonalViolenceNotificationDefinition,
   dtaOutbreakNotificationDefinition,
   congenitalSyphilisNotificationDefinition,
   pregnantSyphilisNotificationDefinition,
@@ -140,6 +143,7 @@ export const notificationTypeDefinitions = {
   diphtheria: diphtheriaNotificationDefinition,
   "intoxicacao-exogena": exogenousPoisoningNotificationDefinition,
   "doencas-exantematicas": exanthematicFeversNotificationDefinition,
+  interpersonal_self_violence: interpersonalViolenceNotificationDefinition,
   "surto-dta": dtaOutbreakNotificationDefinition,
   "sifilis-congenita": congenitalSyphilisNotificationDefinition,
   "sifilis-gestante": pregnantSyphilisNotificationDefinition,
