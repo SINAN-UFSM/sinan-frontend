@@ -1236,8 +1236,8 @@ const sections = [
     complementarSection,
 ] as const satisfies readonly NotificationSectionDefinition[];
 
-export const diphtheriaNotificationDefinition = defineNotificationType({
-    id: 10, //alterar id
+export const meningitisNotificationDefinition = defineNotificationType({
+    id: 128,
     slug: "meningitis",
     label: "Meningite",
     description: "CASO SUSPEITO: Criança acima de nove meses e/ou adulto com febre, cefaléia, vômitos, rigidez de nuca, outros sinais deirritação meníngea (Kernig e Brudzinski), convulsão, sufusões hemorrágicas (petéquias) e torpor.Crianças abaixo de nove meses observar também irritabilidade (choro persistente) ou abaulamento de fontanela.",
