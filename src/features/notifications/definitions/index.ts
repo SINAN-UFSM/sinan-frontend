@@ -20,6 +20,7 @@ import { epizootyNotificationDefinition } from "@/features/notifications/definit
 import { schistosomiasisNotificationDefinition } from "@/features/notifications/definitions/esquistossomose"
 import { yellowFeverNotificationDefinition } from "@/features/notifications/definitions/febre-amarela"
 import { venomousAnimalNotificationDefinition } from "@/features/notifications/definitions/venomous-animal"
+import { workCancerNotificationDefinition } from "@/features/notifications/definitions/cancer_work"
 import { whoopingCoughNotificationDefinition } from "@/features/notifications/definitions/whooping-cough"
 import { occupationalDermatosesNotificationDefinition } from "@/features/notifications/definitions/occupational_dermatoses"
 import { biologicalMaterialExposureNotificationDefinition } from "@/features/notifications/definitions/exposure_to_biological_material"
@@ -55,6 +56,7 @@ export {
   leprosyNotificationDefinition,
   yellowFeverNotificationDefinition,
   venomousAnimalNotificationDefinition,
+  workCancerNotificationDefinition,
   whoopingCoughNotificationDefinition,
   occupationalDermatosesNotificationDefinition,
   biologicalMaterialExposureNotificationDefinition,
@@ -81,6 +83,7 @@ export const notificationTypeDefinitionList = [
   americanLeishmaniasisNotificationDefinition,
   aidsNotificationDefinition,
   venomousAnimalNotificationDefinition,
+  workCancerNotificationDefinition,
   botulismNotificationDefinition,
   leprosyNotificationDefinition,
   hantavirusNotificationDefinition,
@@ -121,6 +124,7 @@ export const notificationTypeDefinitions = {
   american_leishmaniasis: americanLeishmaniasisNotificationDefinition,
   aids: aidsNotificationDefinition,
   venomous_animal: venomousAnimalNotificationDefinition,
+  cancer_work: workCancerNotificationDefinition,
   botulism: botulismNotificationDefinition,
   hanseniase: leprosyNotificationDefinition,
   hantavirose: hantavirusNotificationDefinition,
