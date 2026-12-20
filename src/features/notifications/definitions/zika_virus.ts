@@ -413,8 +413,8 @@ const sections = [
     conclusionSection,
 ] as const satisfies readonly NotificationSectionDefinition[];
 
-export const diphtheriaNotificationDefinition = defineNotificationType({
-    id: 10, //alterar id
+export const zikaVirusNotificationDefinition = defineNotificationType({
+    id: 131,
     slug: "zika_virus",
     label: "Zika Vírus",
     description: "",
