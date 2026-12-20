@@ -1009,8 +1009,8 @@ const sections = [
     laboratoryDataSection,
 ] as const satisfies readonly NotificationSectionDefinition[];
 
-export const diphtheriaNotificationDefinition = defineNotificationType({
-    id: 10, //alterar id
+export const leptospirosisNotificationDefinition = defineNotificationType({
+    id: 126,
     slug: "leptospirosis",
     label: "Leptospirose",
     description: "",
