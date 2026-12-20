@@ -435,8 +435,8 @@ const epidemiologicalbackgroundSection = {
 
 const cancerWorkDataSection = {
     id: "cancer_work",
-    title: "Câncer relacionado ao Trbalho",
-    description: "Câncer relacionado ao Trbalho",
+    title: "Câncer Relacionado ao Trabalho",
+    description: "Câncer Relacionado ao Trabalho",
     columns: 3,
     fields: [
         {
@@ -729,9 +729,9 @@ const sections = [
 ] as const satisfies readonly NotificationSectionDefinition[];
 
 export const workCancerNotificationDefinition = defineNotificationType({
-    id: 10,
+    id: 122,
     slug: "cancer_work",
-    label: "Câncer relacionado ao Trbalho",
+    label: "Câncer Relacionado ao Trabalho",
     description: "Definição de caso: Todo caso de câncer que tem entre seus elementos causais a exposição a fatores, agentes e situações de risco presentes no ambiente e processo de trabalho, mesmo após a cessação da exposição.",
     sections,
 });
