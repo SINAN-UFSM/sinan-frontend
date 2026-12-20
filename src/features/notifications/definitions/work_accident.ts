@@ -592,27 +592,19 @@ const medicalCareDataSection = {
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
         },
-        {
-            name: "body_parts_affected",
-            label: "Partes do Corpo Atingidas",
-            kind: "multi-select",
-            schema: z.array(z.string()).min(1, "Selecione ao menos uma opção"),
-            defaultValue: [],
-            options: [
-            { value: "01", label: "Olho" },
-            { value: "02", label: "Cabeça" },
-            { value: "03", label: "Pescoço" },
-            { value: "04", label: "Tórax" },
-            { value: "05", label: "Abdome" },
-            { value: "06", label: "Mão" },
-            { value: "07", label: "Membro superior" },
-            { value: "08", label: "Membro inferior" },
-            { value: "09", label: "Pé" },
-            { value: "10", label: "Todo o corpo" },
-            { value: "11", label: "Outro" },
-            { value: "99", label: "Ignorado" },
-            ],
-        },
+        // Partes do corpo atingidas (marcar todas as que se aplicam)
+        { name: "body_part_eye", label: "Partes do Corpo Atingidas: Olho", kind: "checkbox", schema: z.boolean(), defaultValue: false },
+        { name: "body_part_head", label: "Partes do Corpo Atingidas: Cabeça", kind: "checkbox", schema: z.boolean(), defaultValue: false },
+        { name: "body_part_neck", label: "Partes do Corpo Atingidas: Pescoço", kind: "checkbox", schema: z.boolean(), defaultValue: false },
+        { name: "body_part_chest", label: "Partes do Corpo Atingidas: Tórax", kind: "checkbox", schema: z.boolean(), defaultValue: false },
+        { name: "body_part_abdomen", label: "Partes do Corpo Atingidas: Abdome", kind: "checkbox", schema: z.boolean(), defaultValue: false },
+        { name: "body_part_hand", label: "Partes do Corpo Atingidas: Mão", kind: "checkbox", schema: z.boolean(), defaultValue: false },
+        { name: "body_part_upper_limb", label: "Partes do Corpo Atingidas: Membro superior", kind: "checkbox", schema: z.boolean(), defaultValue: false },
+        { name: "body_part_lower_limb", label: "Partes do Corpo Atingidas: Membro inferior", kind: "checkbox", schema: z.boolean(), defaultValue: false },
+        { name: "body_part_foot", label: "Partes do Corpo Atingidas: Pé", kind: "checkbox", schema: z.boolean(), defaultValue: false },
+        { name: "body_part_whole_body", label: "Partes do Corpo Atingidas: Todo o corpo", kind: "checkbox", schema: z.boolean(), defaultValue: false },
+        { name: "body_part_other", label: "Partes do Corpo Atingidas: Outro", kind: "checkbox", schema: z.boolean(), defaultValue: false },
+        { name: "body_part_unknown", label: "Partes do Corpo Atingidas: Ignorado", kind: "checkbox", schema: z.boolean(), defaultValue: false },
         {
             name: "injury_diagnosis_cid10",
             label: "Diagnóstico da Lesão (CID-10)",
@@ -684,7 +676,7 @@ const conclusionSection = {
             ],
         },
         {
-            name: "complementary_info",
+            name: "accident_description",
             label: "Descrição sumária de como ocorreu o acidente/ atividade/ causas/ condições/ objeto/ agentes que concorreram direta ou indiretamente para a ocorrência do acidente",
             kind: "text",
             schema: optionalTextSchema,
@@ -712,7 +704,7 @@ const sections = [
 ] as const satisfies readonly NotificationSectionDefinition[];
 
 export const workAccidentNotificationDefinition = defineNotificationType({
-    id: 10,
+    id: 130,
     slug: "work_accident",
     label: "Acidente de Trabalho",
     description: "Todo caso de acidente de trabalho por causas não naturais compreendidas por acidentes e violências (Capítulo XX da CID-10 V01 a Y98), que ocorrem no ambiente de trabalho ou durante o exercício do trabalho quando o trabalhador estiver realizando atividades relacionadas à sua função, ou a serviço do empregador ou representando os interesses do mesmo (Típico) ou no percurso entre a residência e o trabalho (Trajeto) que provoca lesão corporal ou perturbação funcional, podendo causar a perda ou redução temporária ou permanente da capacidade para o trabalho e morte.",

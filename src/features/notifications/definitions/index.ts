@@ -21,6 +21,7 @@ import { yellowFeverNotificationDefinition } from "@/features/notifications/defi
 import { venomousAnimalNotificationDefinition } from "@/features/notifications/definitions/venomous-animal"
 import { whoopingCoughNotificationDefinition } from "@/features/notifications/definitions/whooping-cough"
 import { occupationalDermatosesNotificationDefinition } from "@/features/notifications/definitions/occupational_dermatoses"
+import { workAccidentNotificationDefinition } from "@/features/notifications/definitions/work_accident"
 import { biologicalMaterialExposureNotificationDefinition } from "@/features/notifications/definitions/exposure_to_biological_material"
 import { lerDortNotificationDefinition } from "@/features/notifications/definitions/ler_dort"
 import { pairNotificationDefinition } from "@/features/notifications/definitions/pair"
@@ -55,6 +56,7 @@ export {
   venomousAnimalNotificationDefinition,
   whoopingCoughNotificationDefinition,
   occupationalDermatosesNotificationDefinition,
+  workAccidentNotificationDefinition,
   biologicalMaterialExposureNotificationDefinition,
   lerDortNotificationDefinition,
   pairNotificationDefinition,
@@ -98,6 +100,7 @@ export const notificationTypeDefinitionList = [
   antiRabiesNotificationDefinition,
   chikungunyaFeverNotificationDefinition,
   occupationalDermatosesNotificationDefinition,
+  workAccidentNotificationDefinition,
   biologicalMaterialExposureNotificationDefinition,
   lerDortNotificationDefinition,
   pairNotificationDefinition,
@@ -137,6 +140,7 @@ export const notificationTypeDefinitions = {
   anti_rabies: antiRabiesNotificationDefinition,
   chikungunya_fever: chikungunyaFeverNotificationDefinition,
   occupational_dermatoses: occupationalDermatosesNotificationDefinition,
+  work_accident: workAccidentNotificationDefinition,
   biological_material_exposure: biologicalMaterialExposureNotificationDefinition,
   ler_dort: lerDortNotificationDefinition,
   pair: pairNotificationDefinition,
