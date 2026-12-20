@@ -308,7 +308,7 @@ const epidemiologicalbackgroundSection = {
             name: "triatomine_bugs_in_home",
             label: "Presença de Vestígios de Triatomídeos Intra-Domicílio",
             kind: "select",
-            schema: "",
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Sim", value: "1" },
@@ -320,7 +320,7 @@ const epidemiologicalbackgroundSection = {
         {
             name: "remains_found",
             label: "Data de encontro dos vestígios",
-            kind: "Date",
+            kind: "date",
             schema: z.string().min(2, "Data Obrigatória"),
             defaultValue: "",
         },
@@ -1089,7 +1089,7 @@ const sections = [
 ] as const satisfies readonly NotificationSectionDefinition[];
 
 export const chagasNotificationDefinition = defineNotificationType({
-    id: 10,
+    id: 123,
     slug: "chagas_disease",
     label: "Doença de Chagas",
     description: "CASO SUSPEITO: - Febre prolongada (>7 dias) e quadro clínico sugestivo de DCA, na presença de dados epidemiológicos compatíveis, como: residente ou visitante de área com ocorrência de triatomíneos; ou antecedente recente de transfusão sanguínea ou transplante de órgão; ou ingestão de alimento suspeito de contaminação pelo T.cruzi; ou recém nascido de mãe infectada. CASO CONFIRMADO: a- Critério laboratorial: paciente com exame parasitológico direto positivo com ou sem sintomas OU sorologia positiva com anticorpos anti T. cruzi classe IgM no sangue periférico OU sorologia positiva com anticorpos da classe IgG, com alteração na concentração de pelo menos três títulos em um intervalo mínimo de 21 dias em amostras pareadas OU achados necroscópicos positivos. b- Critério clínico-epidemiológico: vínculo epidemiológico com casos confirmados de DCA em surtos da doença",

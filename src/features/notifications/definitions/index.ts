@@ -5,6 +5,7 @@ import { botulismNotificationDefinition } from "@/features/notifications/definit
 import { choleraNotificationDefinition } from "@/features/notifications/definitions/cholera"
 import { chikungunyaFeverNotificationDefinition } from "@/features/notifications/definitions/Febre-de-Chikungunya"
 import { leprosyNotificationDefinition } from "@/features/notifications/definitions/Hanseníase"
+import { chagasNotificationDefinition } from "@/features/notifications/definitions/chagas_disease"
 import { hantavirusNotificationDefinition } from "@/features/notifications/definitions/Hantavirose"
 import { viralHepatitisNotificationDefinition } from "@/features/notifications/definitions/Hepatites Virais"
 import { sragNotificationDefinition } from "@/features/notifications/definitions/Influenza"
@@ -51,6 +52,7 @@ export {
   schistosomiasisNotificationDefinition,
   hantavirusNotificationDefinition,
   leprosyNotificationDefinition,
+  chagasNotificationDefinition,
   yellowFeverNotificationDefinition,
   venomousAnimalNotificationDefinition,
   whoopingCoughNotificationDefinition,
@@ -80,6 +82,7 @@ export const notificationTypeDefinitionList = [
   venomousAnimalNotificationDefinition,
   botulismNotificationDefinition,
   leprosyNotificationDefinition,
+  chagasNotificationDefinition,
   hantavirusNotificationDefinition,
   viralHepatitisNotificationDefinition,
   sragNotificationDefinition,
@@ -119,6 +122,7 @@ export const notificationTypeDefinitions = {
   venomous_animal: venomousAnimalNotificationDefinition,
   botulism: botulismNotificationDefinition,
   hanseniase: leprosyNotificationDefinition,
+  chagas_disease: chagasNotificationDefinition,
   hantavirose: hantavirusNotificationDefinition,
   "hepatites-virais": viralHepatitisNotificationDefinition,
   srag: sragNotificationDefinition,
