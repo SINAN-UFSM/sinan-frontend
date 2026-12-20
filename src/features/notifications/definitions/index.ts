@@ -1,4 +1,5 @@
 import { aidsChildrenNotificationDefinition } from "@/features/notifications/definitions/aids_under_13"
+import { americanLeishmaniasisNotificationDefinition } from "@/features/notifications/definitions/american_leishmaniasis"
 import { aidsNotificationDefinition } from "@/features/notifications/definitions/aids"
 import { antiRabiesNotificationDefinition } from "@/features/notifications/definitions/anti_rabies"
 import { botulismNotificationDefinition } from "@/features/notifications/definitions/botulism"
@@ -36,6 +37,7 @@ import { individualNotificationDefinition } from "@/features/notifications/defin
 import { outbreakNotificationDefinition } from "@/features/notifications/definitions/surto"
 export {
   aidsChildrenNotificationDefinition,
+  americanLeishmaniasisNotificationDefinition,
   aidsNotificationDefinition,
   antiRabiesNotificationDefinition,
   botulismNotificationDefinition,
@@ -76,6 +78,7 @@ export * from "@/features/notifications/definitions/shared"
 
 export const notificationTypeDefinitionList = [
   aidsChildrenNotificationDefinition,
+  americanLeishmaniasisNotificationDefinition,
   aidsNotificationDefinition,
   venomousAnimalNotificationDefinition,
   botulismNotificationDefinition,
@@ -115,6 +118,7 @@ export const notificationTypeDefinitionList = [
 
 export const notificationTypeDefinitions = {
   aids_under_13: aidsChildrenNotificationDefinition,
+  american_leishmaniasis: americanLeishmaniasisNotificationDefinition,
   aids: aidsNotificationDefinition,
   venomous_animal: venomousAnimalNotificationDefinition,
   botulism: botulismNotificationDefinition,
