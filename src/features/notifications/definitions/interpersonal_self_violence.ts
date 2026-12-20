@@ -1271,36 +1271,6 @@ const conclusionSection = {
             schema: z.string().optional(),
             defaultValue: "",
         },
-
-        // --- BLOCO: INFORMAÇÕES COMPLEMENTARES E OBSERVAÇÕES ---
-        {
-            name: "companion_name",
-            label: "Nome do acompanhante",
-            kind: "text",
-            schema: z.string().optional(),
-            defaultValue: "",
-        },
-        {
-            name: "companion_relationship",
-            label: "Vínculo/grau de parentesco (Acompanhante)",
-            kind: "text",
-            schema: z.string().optional(),
-            defaultValue: "",
-        },
-        {
-            name: "companion_phone",
-            label: "(DDD) Telefone do acompanhante",
-            kind: "text",
-            schema: z.string().optional(),
-            defaultValue: "",
-        },
-        {
-            name: "additional_observations",
-            label: "Observações Adicionais",
-            kind: "text", // Se o seu componente aceitar, "textarea" seria o ideal aqui.
-            schema: z.string().optional(),
-            defaultValue: "",
-        },
     ],
 } satisfies NotificationSectionDefinition;
 
@@ -1360,10 +1330,10 @@ const sections = [
     complementarSection,
 ] as const satisfies readonly NotificationSectionDefinition[];
 
-export const diphtheriaNotificationDefinition = defineNotificationType({
-    id: 10, //alterar id
+export const interpersonalViolenceNotificationDefinition = defineNotificationType({
+    id: 125,
     slug: "interpersonal_self_violence",
-    label: "VIOLÊNCIA INTERPESSOAL/AUTOPROVOCADA",
+    label: "Violência Interpessoal/Autoprovocada",
     description: "Caso suspeito ou confirmado de violência doméstica/intrafamiliar, sexual, autoprovocada, tráfico de pessoas, trabalho escravo, trabalho infantil, tortura, intervenção legal e violências homofóbicas contra mulheres e homens em todas as idades. No caso de violência extrafamiliar/comunitária, somente serão objetos de notificação as violências contra crianças, adolescentes, mulheres, pessoas idosas, pessoa com deficiência, indígenas e população LGBT.",
     sections,
 });
