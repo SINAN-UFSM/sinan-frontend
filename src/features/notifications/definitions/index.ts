@@ -30,6 +30,7 @@ import { venomousAnimalNotificationDefinition } from "@/features/notifications/d
 import { workCancerNotificationDefinition } from "@/features/notifications/definitions/cancer_work"
 import { whoopingCoughNotificationDefinition } from "@/features/notifications/definitions/whooping-cough"
 import { occupationalDermatosesNotificationDefinition } from "@/features/notifications/definitions/occupational_dermatoses"
+import { workAccidentNotificationDefinition } from "@/features/notifications/definitions/work_accident"
 import { biologicalMaterialExposureNotificationDefinition } from "@/features/notifications/definitions/exposure_to_biological_material"
 import { lerDortNotificationDefinition } from "@/features/notifications/definitions/ler_dort"
 import { pairNotificationDefinition } from "@/features/notifications/definitions/pair"
@@ -72,6 +73,7 @@ export {
   workCancerNotificationDefinition,
   whoopingCoughNotificationDefinition,
   occupationalDermatosesNotificationDefinition,
+  workAccidentNotificationDefinition,
   biologicalMaterialExposureNotificationDefinition,
   lerDortNotificationDefinition,
   pairNotificationDefinition,
@@ -125,6 +127,7 @@ export const notificationTypeDefinitionList = [
   visceralLeishmaniasisNotificationDefinition,
   chikungunyaFeverNotificationDefinition,
   occupationalDermatosesNotificationDefinition,
+  workAccidentNotificationDefinition,
   biologicalMaterialExposureNotificationDefinition,
   lerDortNotificationDefinition,
   pairNotificationDefinition,
@@ -173,6 +176,7 @@ export const notificationTypeDefinitions = {
   visceral_leishmaniasis: visceralLeishmaniasisNotificationDefinition,
   chikungunya_fever: chikungunyaFeverNotificationDefinition,
   occupational_dermatoses: occupationalDermatosesNotificationDefinition,
+  work_accident: workAccidentNotificationDefinition,
   biological_material_exposure: biologicalMaterialExposureNotificationDefinition,
   ler_dort: lerDortNotificationDefinition,
   pair: pairNotificationDefinition,
