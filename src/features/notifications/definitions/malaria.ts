@@ -555,8 +555,8 @@ const sections = [
     laboratoryDataSection,
 ] as const satisfies readonly NotificationSectionDefinition[];
 
-export const diphtheriaNotificationDefinition = defineNotificationType({
-    id: 10, //alterar id
+export const malariaNotificationDefinition = defineNotificationType({
+    id: 127,
     slug: "malaria",
     label: "Malária",
     description: "CASO SUSPEITO (área não endêmica):Toda pessoa residente ou que tenha se deslocado para área onde haja transmissão de malária, no período de 8 a 30 dias anterior à data dos primeiros sintomas, e que apresente febre acompanhada ou não dos seguintes sintomas: cefaléia, calafrios, sudorese, cansaço, mialgia; ou toda pessoa testada para malária durante investigação epidemiológica.",
