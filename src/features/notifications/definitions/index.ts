@@ -1,6 +1,7 @@
 import { aidsChildrenNotificationDefinition } from "@/features/notifications/definitions/aids_under_13"
 import { aidsNotificationDefinition } from "@/features/notifications/definitions/aids"
 import { antiRabiesNotificationDefinition } from "@/features/notifications/definitions/anti_rabies"
+import { visceralLeishmaniasisNotificationDefinition } from "@/features/notifications/definitions/visceral_leishmaniasis"
 import { botulismNotificationDefinition } from "@/features/notifications/definitions/botulism"
 import { choleraNotificationDefinition } from "@/features/notifications/definitions/cholera"
 import { chikungunyaFeverNotificationDefinition } from "@/features/notifications/definitions/Febre-de-Chikungunya"
@@ -38,6 +39,7 @@ export {
   aidsChildrenNotificationDefinition,
   aidsNotificationDefinition,
   antiRabiesNotificationDefinition,
+  visceralLeishmaniasisNotificationDefinition,
   botulismNotificationDefinition,
   chikungunyaFeverNotificationDefinition,
   choleraNotificationDefinition,
@@ -96,6 +98,7 @@ export const notificationTypeDefinitionList = [
   whoopingCoughNotificationDefinition,
   dengueChikungunyaNotificationDefinition,
   antiRabiesNotificationDefinition,
+  visceralLeishmaniasisNotificationDefinition,
   chikungunyaFeverNotificationDefinition,
   occupationalDermatosesNotificationDefinition,
   biologicalMaterialExposureNotificationDefinition,
@@ -135,6 +138,7 @@ export const notificationTypeDefinitions = {
   whooping_cough: whoopingCoughNotificationDefinition,
   dengue_chikungunya: dengueChikungunyaNotificationDefinition,
   anti_rabies: antiRabiesNotificationDefinition,
+  visceral_leishmaniasis: visceralLeishmaniasisNotificationDefinition,
   chikungunya_fever: chikungunyaFeverNotificationDefinition,
   occupational_dermatoses: occupationalDermatosesNotificationDefinition,
   biological_material_exposure: biologicalMaterialExposureNotificationDefinition,

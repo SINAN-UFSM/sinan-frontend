@@ -435,10 +435,10 @@ const laboratoryDataSection = {
     columns: 3,
     fields: [
         {
-            name: "parasito_Exam",
+            name: "parasitological_exam",
             label: "Diagnóstico Parasitológico",
             kind: "select",
-            schema: "",
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Positivo", value: "1" },
@@ -450,7 +450,7 @@ const laboratoryDataSection = {
             name: "ifi",
             label: "Diagnóstico Imunológico: IFI",
             kind: "select",
-            schema: "",
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Positivo", value: "1" },
@@ -462,7 +462,7 @@ const laboratoryDataSection = {
             name: "other_diagnosis",
             label: "Diagnóstico Imunológico: Outro",
             kind: "select",
-            schema: "",
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Positivo", value: "1" },
@@ -474,7 +474,7 @@ const laboratoryDataSection = {
             name: "input_type",
             label: "Tipo de Entrada",
             kind: "select",
-            schema: "",
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Caso Novo", value: "1" },
@@ -697,8 +697,8 @@ const sections = [
     laboratoryDataSection,
 ] as const satisfies readonly NotificationSectionDefinition[];
 
-export const diphtheriaNotificationDefinition = defineNotificationType({
-    id: 10, //alterar id
+export const visceralLeishmaniasisNotificationDefinition = defineNotificationType({
+    id: 129,
     slug: "visceral_leishmaniasis",
     label: "Leishmaniose Visceral",
     description: "CASO SUSPEITO:Todo indivíduo proveniente de área com ocorrência de transmissão, com febre e esplenomegalia.Todo indivíduo proveniente de área sem ocorrência de transmissão, com febre e esplenomegalia, desde que descartado osdiagnósticos diferenciais mais freqüentes na região.",
