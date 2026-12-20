@@ -8,6 +8,7 @@ import { leprosyNotificationDefinition } from "@/features/notifications/definiti
 import { hantavirusNotificationDefinition } from "@/features/notifications/definitions/Hantavirose"
 import { viralHepatitisNotificationDefinition } from "@/features/notifications/definitions/Hepatites Virais"
 import { sragNotificationDefinition } from "@/features/notifications/definitions/Influenza"
+import { diphtheriaNotificationDefinition } from "@/features/notifications/definitions/diphtheria"
 import { exogenousPoisoningNotificationDefinition } from "@/features/notifications/definitions/Intoxicação Exógena"
 import { exanthematicFeversNotificationDefinition } from "@/features/notifications/definitions/Sarampo"
 import { dtaOutbreakNotificationDefinition } from "@/features/notifications/definitions/Surto Doenças Transmitidas por Alimentos - DTA"
@@ -70,6 +71,7 @@ export {
   outbreakNotificationDefinition,
   pregnantSyphilisNotificationDefinition,
   sragNotificationDefinition,
+  diphtheriaNotificationDefinition,
   viralHepatitisNotificationDefinition
 }
 export * from "@/features/notifications/definitions/shared"
@@ -83,6 +85,7 @@ export const notificationTypeDefinitionList = [
   hantavirusNotificationDefinition,
   viralHepatitisNotificationDefinition,
   sragNotificationDefinition,
+  diphtheriaNotificationDefinition,
   exogenousPoisoningNotificationDefinition,
   exanthematicFeversNotificationDefinition,
   dtaOutbreakNotificationDefinition,
@@ -122,6 +125,7 @@ export const notificationTypeDefinitions = {
   hantavirose: hantavirusNotificationDefinition,
   "hepatites-virais": viralHepatitisNotificationDefinition,
   srag: sragNotificationDefinition,
+  diphtheria: diphtheriaNotificationDefinition,
   "intoxicacao-exogena": exogenousPoisoningNotificationDefinition,
   "doencas-exantematicas": exanthematicFeversNotificationDefinition,
   "surto-dta": dtaOutbreakNotificationDefinition,
