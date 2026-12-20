@@ -33,6 +33,7 @@ import { occupationalDermatosesNotificationDefinition } from "@/features/notific
 import { workAccidentNotificationDefinition } from "@/features/notifications/definitions/work_accident"
 import { biologicalMaterialExposureNotificationDefinition } from "@/features/notifications/definitions/exposure_to_biological_material"
 import { lerDortNotificationDefinition } from "@/features/notifications/definitions/ler_dort"
+import { zikaVirusNotificationDefinition } from "@/features/notifications/definitions/zika_virus"
 import { pairNotificationDefinition } from "@/features/notifications/definitions/pair"
 import { pneumoconiosesNotificationDefinition } from "@/features/notifications/definitions/pneumoconiose"
 import { mentalDisordersNotificationDefinition } from "@/features/notifications/definitions/mental_disorder"
@@ -76,6 +77,7 @@ export {
   workAccidentNotificationDefinition,
   biologicalMaterialExposureNotificationDefinition,
   lerDortNotificationDefinition,
+  zikaVirusNotificationDefinition,
   pairNotificationDefinition,
   pneumoconiosesNotificationDefinition,
   mentalDisordersNotificationDefinition,
@@ -130,6 +132,7 @@ export const notificationTypeDefinitionList = [
   workAccidentNotificationDefinition,
   biologicalMaterialExposureNotificationDefinition,
   lerDortNotificationDefinition,
+  zikaVirusNotificationDefinition,
   pairNotificationDefinition,
   pneumoconiosesNotificationDefinition,
   mentalDisordersNotificationDefinition,
@@ -179,6 +182,7 @@ export const notificationTypeDefinitions = {
   work_accident: workAccidentNotificationDefinition,
   biological_material_exposure: biologicalMaterialExposureNotificationDefinition,
   ler_dort: lerDortNotificationDefinition,
+  zika_virus: zikaVirusNotificationDefinition,
   pair: pairNotificationDefinition,
   pneumoconioses: pneumoconiosesNotificationDefinition,
   mental_disorder: mentalDisordersNotificationDefinition,
