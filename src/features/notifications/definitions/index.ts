@@ -16,6 +16,7 @@ import { exanthematicFeversNotificationDefinition } from "@/features/notificatio
 import { interpersonalViolenceNotificationDefinition } from "@/features/notifications/definitions/interpersonal_self_violence"
 import { dtaOutbreakNotificationDefinition } from "@/features/notifications/definitions/Surto Doenças Transmitidas por Alimentos - DTA"
 import { congenitalSyphilisNotificationDefinition } from "@/features/notifications/definitions/Sífilis Congênita"
+import { leptospirosisNotificationDefinition } from "@/features/notifications/definitions/leptospirosis"
 import { pregnantSyphilisNotificationDefinition } from "@/features/notifications/definitions/Sífilis em Gestante"
 import { congenitalRubellaNotificationDefinition } from "@/features/notifications/definitions/Síndrome da Rubéola Congênita"
 import { dengueChikungunyaNotificationDefinition } from "@/features/notifications/definitions/dengue"
@@ -49,6 +50,7 @@ export {
   choleraNotificationDefinition,
   congenitalRubellaNotificationDefinition,
   congenitalSyphilisNotificationDefinition,
+  leptospirosisNotificationDefinition,
   dengueChikungunyaNotificationDefinition,
   dtaOutbreakNotificationDefinition,
   epizootyNotificationDefinition,
@@ -102,6 +104,7 @@ export const notificationTypeDefinitionList = [
   interpersonalViolenceNotificationDefinition,
   dtaOutbreakNotificationDefinition,
   congenitalSyphilisNotificationDefinition,
+  leptospirosisNotificationDefinition,
   pregnantSyphilisNotificationDefinition,
   congenitalRubellaNotificationDefinition,
   epizootyNotificationDefinition,
@@ -146,6 +149,7 @@ export const notificationTypeDefinitions = {
   interpersonal_self_violence: interpersonalViolenceNotificationDefinition,
   "surto-dta": dtaOutbreakNotificationDefinition,
   "sifilis-congenita": congenitalSyphilisNotificationDefinition,
+  leptospirosis: leptospirosisNotificationDefinition,
   "sifilis-gestante": pregnantSyphilisNotificationDefinition,
   "rubeola-congenita": congenitalRubellaNotificationDefinition,
   epizooty: epizootyNotificationDefinition,
