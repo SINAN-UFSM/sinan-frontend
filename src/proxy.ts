@@ -1,21 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 
 import { AUTH_TOKEN_KEY, ROUTES } from "@/lib/constants"
-
-const protectedRoutes = [
-  ROUTES.dashboard,
-  ROUTES.notifications,
-  ROUTES.patients,
-  ROUTES.units,
-  ROUTES.reports,
-  ROUTES.settings,
-]
-
-function isProtectedRoute(pathname: string) {
-  return protectedRoutes.some(
-    (route) => pathname === route || pathname.startsWith(`${route}/`)
-  )
-}
+import { isProtectedRoute, REDIRECT_PARAM } from "@/lib/routes"
 
 export function proxy(request: NextRequest) {
   const token = request.cookies.get(AUTH_TOKEN_KEY)?.value
@@ -24,7 +10,7 @@ export function proxy(request: NextRequest) {
   if (isProtectedRoute(pathname) && !token) {
     const loginUrl = request.nextUrl.clone()
     loginUrl.pathname = ROUTES.login
-    loginUrl.searchParams.set("redirect", pathname)
+    loginUrl.searchParams.set(REDIRECT_PARAM, pathname)
 
     return NextResponse.redirect(loginUrl)
   }
