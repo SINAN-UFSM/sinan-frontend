@@ -128,7 +128,7 @@ const sections = [
         label: "Sexo",
         kind: "select",
         schema: z.string().min(1, "Sexo obrigatório"),
-        defaultValue: "F",
+        defaultValue: "female",
         options: sexOptions,
       },
       {

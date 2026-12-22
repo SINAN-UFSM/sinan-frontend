@@ -105,7 +105,7 @@ const patientSection = {
             label: "Raça/Cor",
             kind: "select",
             schema: z.string().min(1, "Raça/Cor obrigatória"),
-            defaultValue: "9",
+            defaultValue: "",
             options: raceColorOptions,
         },
         {
@@ -113,7 +113,7 @@ const patientSection = {
             label: "Escolaridade",
             kind: "select",
             schema: z.string().min(1, "Escolaridade obrigatória"),
-            defaultValue: "9",
+            defaultValue: "",
             options: [
                 ...educationLevelOptions,
                 { label: "10 - Não se aplica", value: "10" }

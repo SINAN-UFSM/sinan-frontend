@@ -239,7 +239,7 @@ const sections = [
         label: "Houve coleta de material?",
         kind: "select",
         schema: z.string(),
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -254,7 +254,7 @@ const sections = [
         label: "Fígado",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -262,7 +262,7 @@ const sections = [
         label: "Rim",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -270,7 +270,7 @@ const sections = [
         label: "Baço",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -278,7 +278,7 @@ const sections = [
         label: "Cérebro",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -286,7 +286,7 @@ const sections = [
         label: "Coração",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -294,7 +294,7 @@ const sections = [
         label: "Fezes",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -302,7 +302,7 @@ const sections = [
         label: "Soro",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -310,7 +310,7 @@ const sections = [
         label: "Sangue total",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -318,7 +318,7 @@ const sections = [
         label: "Outro material",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -430,7 +430,7 @@ const sections = [
         label: "Raiva",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -438,7 +438,7 @@ const sections = [
         label: "Encefalite equina",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -446,7 +446,7 @@ const sections = [
         label: "Febre do Nilo",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -454,7 +454,7 @@ const sections = [
         label: "Encefalite espongiforme bovina",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -462,7 +462,7 @@ const sections = [
         label: "Febre amarela",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -470,7 +470,7 @@ const sections = [
         label: "Influenza aviária",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -478,7 +478,7 @@ const sections = [
         label: "Outro",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {

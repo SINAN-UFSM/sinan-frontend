@@ -124,7 +124,7 @@ const attendanceDataSection = {
             label: "Ocorreu Hospitalização?",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -462,7 +462,7 @@ const transmissionSourceSection = {
             label: "Suspeita de transmissão alimentar?",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -489,7 +489,7 @@ const transmissionSourceSection = {
             label: "Produção Industrial/Comercial",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -497,7 +497,7 @@ const transmissionSourceSection = {
             label: "Produção Caseira",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -512,7 +512,7 @@ const transmissionSourceSection = {
             label: "Local Ingestão: Domicílio",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -520,7 +520,7 @@ const transmissionSourceSection = {
             label: "Local Ingestão: Creche/Escola",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -528,7 +528,7 @@ const transmissionSourceSection = {
             label: "Local Ingestão: Trabalho",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -536,7 +536,7 @@ const transmissionSourceSection = {
             label: "Local Ingestão: Restaurante/Bar/Lanchonete",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -544,7 +544,7 @@ const transmissionSourceSection = {
             label: "Local Ingestão: Festa",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -552,7 +552,7 @@ const transmissionSourceSection = {
             label: "Local Ingestão: Outro",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -579,7 +579,7 @@ const treatmentSection = {
             label: "Assistência Ventilatória",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -587,7 +587,7 @@ const treatmentSection = {
             label: "Antibioticoterapia",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -595,7 +595,7 @@ const treatmentSection = {
             label: "Soro Antibotulínico",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -720,7 +720,7 @@ const laboratoryDataSection = {
             label: "Soro: Coletou Material?",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -765,7 +765,7 @@ const laboratoryDataSection = {
             label: "Fezes: Coletou Material?",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -817,7 +817,7 @@ const laboratoryDataSection = {
             label: "Alimento 1: Coletou Material?",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -869,7 +869,7 @@ const laboratoryDataSection = {
             label: "Alimento 2: Coletou Material?",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -914,7 +914,7 @@ const laboratoryDataSection = {
             label: "Outros: Coletou Material?",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {
@@ -1033,7 +1033,7 @@ const conclusionSection = {
             label: "Doença Relacionada ao Trabalho?",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: yesNoUnknownOptions,
         },
         {

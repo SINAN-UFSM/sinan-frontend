@@ -36,5 +36,8 @@ jobs:
       - name: Run Lint
         run: npm run lint
 
+      - name: Check Definitions
+        run: npm run check:definitions
+
       - name: Build
         run: npm run build

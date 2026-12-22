@@ -245,7 +245,7 @@ const sections = [
         label: "Isolamento de vírus em mosquitos",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -335,7 +335,7 @@ const sections = [
         label: "Dor abdominal",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -343,7 +343,7 @@ const sections = [
         label: "Sinal de Faget (temperatura alta e frequência cardíaca lenta)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -351,7 +351,7 @@ const sections = [
         label: "Sinais hemorrágicos (hematêmese, melena, epistaxe, gengivorragia, etc.)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -359,7 +359,7 @@ const sections = [
         label: "Distúrbios de excreção renal (oligúria e/ou anúria)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
     ],
@@ -472,7 +472,7 @@ const sections = [
         label: "Resultado da 1ª amostra (IgM)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Reagente", value: "1" },
           { label: "Não Reagente", value: "2" },
@@ -492,7 +492,7 @@ const sections = [
         label: "Resultado da 2ª amostra (IgM)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Reagente", value: "1" },
           { label: "Não Reagente", value: "2" },
@@ -505,7 +505,7 @@ const sections = [
         label: "Material Coletado (Isolamento Viral)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -520,7 +520,7 @@ const sections = [
         label: "Resultado do isolamento",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Reagente", value: "1" },
           { label: "Não Reagente", value: "2" },
@@ -533,7 +533,7 @@ const sections = [
         label: "Resultado (Histopatologia)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Compatível", value: "1" },
           { label: "Negativo", value: "2" },
@@ -546,7 +546,7 @@ const sections = [
         label: "Resultado (Imuno-histoquímica)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Positivo", value: "1" },
           { label: "Negativo", value: "2" },
@@ -566,7 +566,7 @@ const sections = [
         label: "Resultado (RT-PCR)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Positivo", value: "1" },
           { label: "Negativo", value: "2" },
@@ -587,7 +587,7 @@ const sections = [
         label: "Classificação Final",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Silvestre", value: "1" },
           { label: "Febre Amarela Urbana", value: "2" },
@@ -599,7 +599,7 @@ const sections = [
         label: "Critério de Confirmação/Descarte",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Laboratorial", value: "1" },
           { label: "Clínico-Epidemiológico", value: "2" },
@@ -610,7 +610,7 @@ const sections = [
         label: "O caso é autóctone do município de residência?",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Sim", value: "1" },
           { label: "Não", value: "2" },

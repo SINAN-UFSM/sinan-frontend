@@ -673,7 +673,7 @@ const sections = [
         label: "A exposição / contaminação foi decorrente do trabalho / ocupação?",
         kind: "select",
         schema: z.string(),
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -738,7 +738,7 @@ const sections = [
         label: "Houve hospitalização?",
         kind: "select",
         schema: z.string(),
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
