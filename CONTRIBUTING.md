@@ -86,4 +86,6 @@ Se a mudança afeta a interface, teste o fluxo no navegador com `npm run dev` e 
 
 ### Merge
 
+O CI (`.github/workflows/ci.yaml`) roda o typecheck, o lint e o build em cada PR, com Node 20 e 22. Só faça o merge com os checks `build (20.x)` e `build (22.x)` passando; se algum falhar, corrija na mesma branch e faça push de novo.
+
 O próprio autor faz o merge do PR; não há aprovação obrigatória. Use sempre **"Squash and merge"**: os commits do PR viram um só na `main`, com o título do PR como mensagem. Por isso, os commits intermediários da branch não precisam seguir o padrão à risca, mas o título do PR precisa.
