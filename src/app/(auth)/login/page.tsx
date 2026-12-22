@@ -11,6 +11,7 @@ import { useForm } from "react-hook-form"
 
 import { useAuth } from "@/hooks/use-auth"
 import { ROUTES } from "@/lib/constants"
+import { getPostLoginPath } from "@/lib/routes"
 import { loginSchema, type LoginSchema } from "@/schemas/auth.schema"
 import { getApiErrorMessage } from "@/services/api"
 
@@ -46,7 +47,7 @@ export default function LoginPage() {
 
     try {
       await login(values)
-      router.replace(ROUTES.dashboard)
+      router.replace(getPostLoginPath(window.location.search))
     } catch (error) {
       setErrorMessage(getApiErrorMessage(error))
     }

@@ -6,6 +6,7 @@ import {
   AUTH_USER_KEY,
   ROUTES,
 } from "@/lib/constants"
+import { getLoginPath } from "@/lib/routes"
 import type { ApiErrorResponse } from "@/types/api"
 
 export const api = axios.create({
@@ -40,7 +41,7 @@ api.interceptors.response.use(
       document.cookie = `${AUTH_TOKEN_KEY}=; path=/; max-age=0; SameSite=Lax`
 
       if (window.location.pathname !== ROUTES.login) {
-        window.location.assign(ROUTES.login)
+        window.location.assign(getLoginPath(window.location.pathname))
       }
     }
 
