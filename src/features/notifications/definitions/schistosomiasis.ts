@@ -155,7 +155,7 @@ const sections = [
         label: "Análise Quantitativa",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "0 (zero)", value: "0" },
           { label: "1 (um) ou mais ovos", value: "1" },
@@ -166,7 +166,7 @@ const sections = [
         label: "Análise Qualitativa",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Positivo", value: "1" },
           { label: "Negativo", value: "2" },
@@ -178,7 +178,7 @@ const sections = [
         label: "OUTROS",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Positivo", value: "1" },
           { label: "Negativo", value: "2" },
@@ -238,7 +238,7 @@ const sections = [
         label: "Resultado de Análise de Verificação de Cura",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "0 (zero)", value: "0" },
           { label: "1 (um) ou mais ovos", value: "1" },
@@ -250,7 +250,7 @@ const sections = [
         label: "Amostras Verificadas",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "1ª amostra", value: "1" },
           { label: "2ª amostra", value: "2" },
@@ -298,7 +298,7 @@ const sections = [
         label: "O caso é autóctone do município de residência?",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Sim", value: "1" },
           { label: "Não", value: "2" },

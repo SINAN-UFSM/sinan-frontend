@@ -125,7 +125,7 @@ const patientSection = {
             label: "Raça/Cor",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: raceColorOptions,
         },
         {
@@ -133,7 +133,7 @@ const patientSection = {
             label: "Escolaridade",
             kind: "select",
             schema: optionalTextSchema,
-            defaultValue: "9",
+            defaultValue: "",
             options: educationLevelOptions,
         },
         {

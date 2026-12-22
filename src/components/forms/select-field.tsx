@@ -56,7 +56,7 @@ export function SelectField<TFieldValues extends FieldValues>({
               field.onChange(parseValue ? parseValue(value) : value)
               onValueChange?.(value)
             }}
-            value={field.value ? String(field.value) : undefined}
+            value={field.value ? String(field.value) : ""}
             disabled={disabled}
           >
             <FormControl>

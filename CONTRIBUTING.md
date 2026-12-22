@@ -74,18 +74,21 @@ fix(notifications): add sus_card to inline new patient form
 
 ### Antes de abrir o PR
 
-Rode as três verificações e confirme que passam:
+Rode as quatro verificações e confirme que passam:
 
 ```bash
 npm run typecheck
 npm run lint
+npm run check:definitions
 npm run build
 ```
+
+O `check:definitions` falha quando o `defaultValue` de um campo `select` não está entre as `options` dele. Use `""` para deixar o campo sem valor inicial.
 
 Se a mudança afeta a interface, teste o fluxo no navegador com `npm run dev` e descreva os passos na seção Validação do PR.
 
 ### Merge
 
-O CI (`.github/workflows/ci.yaml`) roda o typecheck, o lint e o build em cada PR, com Node 20 e 22. Só faça o merge com os checks `build (20.x)` e `build (22.x)` passando; se algum falhar, corrija na mesma branch e faça push de novo.
+O CI (`.github/workflows/ci.yaml`) roda o typecheck, o lint, a checagem das definições e o build em cada PR, com Node 20 e 22. Só faça o merge com os checks `build (20.x)` e `build (22.x)` passando; se algum falhar, corrija na mesma branch e faça push de novo.
 
 O próprio autor faz o merge do PR; não há aprovação obrigatória. Use sempre **"Squash and merge"**: os commits do PR viram um só na `main`, com o título do PR como mensagem. Por isso, os commits intermediários da branch não precisam seguir o padrão à risca, mas o título do PR precisa.

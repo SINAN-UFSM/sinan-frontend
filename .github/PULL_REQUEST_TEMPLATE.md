@@ -20,6 +20,7 @@
 
 - [ ] `npm run typecheck`
 - [ ] `npm run lint`
+- [ ] `npm run check:definitions`
 - [ ] `npm run build`
 
 <!-- Se o PR resolve uma issue, troque por "Closes #<número>"; para só mencionar, use "Refs: #<número>". Se não houver issue, apague a linha. -->

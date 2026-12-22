@@ -77,7 +77,7 @@ const sections = [
         label: "Escolaridade",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: educationLevelOptions,
       },
       {
@@ -254,7 +254,7 @@ const sections = [
         label: "Febre",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -262,7 +262,7 @@ const sections = [
         label: "Cefaleia",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -270,7 +270,7 @@ const sections = [
         label: "Vômito",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -278,7 +278,7 @@ const sections = [
         label: "Dor nas costas",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -286,7 +286,7 @@ const sections = [
         label: "Artrite",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -294,7 +294,7 @@ const sections = [
         label: "Petéquias",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -302,7 +302,7 @@ const sections = [
         label: "Prova do laço positiva",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -310,7 +310,7 @@ const sections = [
         label: "Mialgia",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -318,7 +318,7 @@ const sections = [
         label: "Exantema",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -326,7 +326,7 @@ const sections = [
         label: "Náuseas",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -334,7 +334,7 @@ const sections = [
         label: "Conjuntivite",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -342,7 +342,7 @@ const sections = [
         label: "Artralgia intensa",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -350,7 +350,7 @@ const sections = [
         label: "Leucopenia",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -358,7 +358,7 @@ const sections = [
         label: "Dor retroorbital",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -366,7 +366,7 @@ const sections = [
         label: "Diabetes",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -374,7 +374,7 @@ const sections = [
         label: "Hepatopatias",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -382,7 +382,7 @@ const sections = [
         label: "Hipertensão arterial",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -390,7 +390,7 @@ const sections = [
         label: "Doenças auto-imunes",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -398,7 +398,7 @@ const sections = [
         label: "Doenças hematológicas",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -406,7 +406,7 @@ const sections = [
         label: "Doença renal crônica",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -414,7 +414,7 @@ const sections = [
         label: "Doença ácido-péptica",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
     ],
@@ -451,7 +451,7 @@ const sections = [
         label: "Resultado S1 (Chikungunya)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Reagente", value: "1" },
           { label: "Não Reagente", value: "2" },
@@ -464,7 +464,7 @@ const sections = [
         label: "Resultado S2 (Chikungunya)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Reagente", value: "1" },
           { label: "Não Reagente", value: "2" },
@@ -477,7 +477,7 @@ const sections = [
         label: "Resultado PRNT",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Reagente", value: "1" },
           { label: "Não Reagente", value: "2" },
@@ -497,7 +497,7 @@ const sections = [
         label: "Resultado (IgM Dengue)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Positivo", value: "1" },
           { label: "Negativo", value: "2" },
@@ -517,7 +517,7 @@ const sections = [
         label: "Resultado (NS1)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Positivo", value: "1" },
           { label: "Negativo", value: "2" },
@@ -537,7 +537,7 @@ const sections = [
         label: "Resultado (Isolamento)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Positivo", value: "1" },
           { label: "Negativo", value: "2" },
@@ -557,7 +557,7 @@ const sections = [
         label: "Resultado (RT-PCR)",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Positivo", value: "1" },
           { label: "Negativo", value: "2" },
@@ -570,7 +570,7 @@ const sections = [
         label: "Sorotipo",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "DENV 1", value: "1" },
           { label: "DENV 2", value: "2" },
@@ -583,7 +583,7 @@ const sections = [
         label: "Histopatologia",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Compatível", value: "1" },
           { label: "Incompatível", value: "2" },
@@ -596,7 +596,7 @@ const sections = [
         label: "Imuno-histoquímica",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Positivo", value: "1" },
           { label: "Negativo", value: "2" },
@@ -679,7 +679,7 @@ const sections = [
         label: "O caso é autóctone do município de residência?",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Sim", value: "1" },
           { label: "Não", value: "2" },
@@ -748,7 +748,7 @@ const sections = [
         label: "Critério de Confirmação/Descarte",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Laboratorial", value: "1" },
           { label: "Clínico-Epidemiológico", value: "2" },
@@ -761,7 +761,7 @@ const sections = [
         label: "Apresentação clínica",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Aguda", value: "1" },
           { label: "Crônica", value: "2" },
@@ -808,7 +808,7 @@ const sections = [
         label: "Dengue com sinais de alarme",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Sim", value: "1" },
           { label: "Não", value: "2" },
@@ -819,7 +819,7 @@ const sections = [
         label: "Vômitos persistentes",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -827,7 +827,7 @@ const sections = [
         label: "Dor abdominal intensa e contínua",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -835,7 +835,7 @@ const sections = [
         label: "Hepatomegalia > 2cm",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -843,7 +843,7 @@ const sections = [
         label: "Queda abrupta de plaquetas",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -851,7 +851,7 @@ const sections = [
         label: "Letargia ou irritabilidade",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -859,7 +859,7 @@ const sections = [
         label: "Acúmulo de líquidos",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -867,7 +867,7 @@ const sections = [
         label: "Sangramento de mucosa/outras hemorragias",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -882,7 +882,7 @@ const sections = [
         label: "Dengue Grave",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: [
           { label: "Sim", value: "1" },
           { label: "Não", value: "2" },
@@ -893,7 +893,7 @@ const sections = [
         label: "Choque",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -901,7 +901,7 @@ const sections = [
         label: "Pulso débil ou indetectável",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -909,7 +909,7 @@ const sections = [
         label: "Taquicardia",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -917,7 +917,7 @@ const sections = [
         label: "PA convergente < 20 mmHg",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -925,7 +925,7 @@ const sections = [
         label: "Extremidades frias",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -933,7 +933,7 @@ const sections = [
         label: "Tempo de enchimento capilar",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -941,7 +941,7 @@ const sections = [
         label: "Hipotensão arterial",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -949,7 +949,7 @@ const sections = [
         label: "Oligúria",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -957,7 +957,7 @@ const sections = [
         label: "AST/ALT > 1.000",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -965,7 +965,7 @@ const sections = [
         label: "Miocardite",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
@@ -973,7 +973,7 @@ const sections = [
         label: "Encefalopatia",
         kind: "select",
         schema: optionalTextSchema,
-        defaultValue: "9",
+        defaultValue: "",
         options: yesNoUnknownOptions,
       },
       {
