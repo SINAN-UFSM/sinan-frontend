@@ -1,12 +1,8 @@
 import axios, { AxiosError } from "axios"
 
-import {
-  API_BASE_URL,
-  AUTH_TOKEN_KEY,
-  AUTH_USER_KEY,
-  ROUTES,
-} from "@/lib/constants"
+import { API_BASE_URL, ROUTES } from "@/lib/constants"
 import { getLoginPath } from "@/lib/routes"
+import { clearSession, getAccessToken } from "@/lib/session"
 import type { ApiErrorResponse } from "@/types/api"
 
 export const api = axios.create({
@@ -23,9 +19,9 @@ api.interceptors.request.use((config) => {
     return config
   }
 
-  const token = window.localStorage.getItem(AUTH_TOKEN_KEY)
+  const token = getAccessToken()
 
-  if (token) {
+  if (token && !config.headers.has("Authorization")) {
     config.headers.Authorization = `Bearer ${token}`
   }
 
@@ -36,9 +32,7 @@ api.interceptors.response.use(
   (response) => response,
   (error: AxiosError<ApiErrorResponse>) => {
     if (error.response?.status === 401 && typeof window !== "undefined") {
-      window.localStorage.removeItem(AUTH_TOKEN_KEY)
-      window.localStorage.removeItem(AUTH_USER_KEY)
-      document.cookie = `${AUTH_TOKEN_KEY}=; path=/; max-age=0; SameSite=Lax`
+      clearSession()
 
       if (window.location.pathname !== ROUTES.login) {
         window.location.assign(getLoginPath(window.location.pathname))
@@ -52,8 +46,8 @@ api.interceptors.response.use(
 export function getApiErrorMessage(error: unknown) {
   if (axios.isAxiosError<ApiErrorResponse>(error)) {
     return (
+      error.response?.data?.error ??
       error.response?.data?.message ??
-      error.message ??
       "Erro ao comunicar com a API"
     )
   }

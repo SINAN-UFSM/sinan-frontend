@@ -1,18 +1,21 @@
+import axios from "axios"
+
 import { USE_MOCKS } from "@/lib/constants"
 import { api } from "@/services/api"
 import type {
   AuthResponse,
+  AuthTokens,
   LoginCredentials,
   RegisterCredentials,
 } from "@/types/auth"
 import type { User } from "@/types/user"
 
 const mockUser: User = {
-  id: 1,
+  id: "00000000-0000-4000-8000-000000000001",
   name: "Administrador",
   email: "admin@sinan.local",
   role: "admin",
-  unit_id: 1,
+  unitId: "00000000-0000-4000-8000-000000000001",
 }
 
 export const authService = {
@@ -20,6 +23,7 @@ export const authService = {
     if (USE_MOCKS) {
       return {
         token: "mock-token",
+        refreshToken: "mock-refresh-token",
         user: {
           ...mockUser,
           email: credentials.email,
@@ -27,17 +31,34 @@ export const authService = {
       } satisfies AuthResponse
     }
 
-    const response = await api.post<AuthResponse>("/auth/login", credentials)
-    return response.data
+    try {
+      const { data: tokens } = await api.post<AuthTokens>(
+        "/auth/login",
+        credentials
+      )
+      // A sessão só é salva depois, então o token vai explícito aqui.
+      const { data: user } = await api.get<User>("/auth/me", {
+        headers: { Authorization: `Bearer ${tokens.token}` },
+      })
+
+      return { ...tokens, user } satisfies AuthResponse
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        throw new Error("E-mail ou senha inválidos")
+      }
+
+      throw error
+    }
   },
 
   async register(credentials: RegisterCredentials) {
     if (USE_MOCKS) {
       return {
         token: "mock-token",
+        refreshToken: "mock-refresh-token",
         user: {
           ...mockUser,
-          id: Date.now(),
+          id: String(Date.now()),
           name: credentials.name,
           email: credentials.email,
         },
@@ -48,20 +69,11 @@ export const authService = {
     return response.data
   },
 
-  async logout() {
-    if (USE_MOCKS) {
+  async logout(refreshToken: string | null) {
+    if (USE_MOCKS || !refreshToken) {
       return
     }
 
-    await api.post("/auth/logout")
-  },
-
-  async me() {
-    if (USE_MOCKS) {
-      return mockUser
-    }
-
-    const response = await api.get<User>("/auth/me")
-    return response.data
+    await api.post("/auth/logout", { refresh: refreshToken })
   },
 }
