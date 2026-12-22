@@ -25,8 +25,14 @@ const notificationBaseSchema = z.object({
   notes: optionalTextSchema,
 })
 
-const notificationDraftPatientSchema = patientSchema.extend({
-  name: z.string().optional(),
+// Sem regras de preenchimento: new_patient fica vazio quando se usa um paciente
+// existente. A validação com patientSchema é feita no superRefine, só no modo "new".
+const notificationDraftPatientSchema = z.object({
+  name: z.string(),
+  document: z.string(),
+  sus_card: z.string(),
+  birth_date: z.string(),
+  phone: z.string(),
 })
 
 const notificationFormBaseSchema = notificationBaseSchema.extend({
