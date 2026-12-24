@@ -5,6 +5,7 @@ import {
 } from "@/lib/notification-types"
 import type { NotificationSchema } from "@/schemas/notification.schema"
 import { api } from "@/services/api"
+import { unitService } from "@/services/unit.service"
 import type { ApiListResponse } from "@/types/api"
 import type {
   NotificationStatus,
@@ -15,11 +16,6 @@ const mockPatientNames: Record<number, string> = {
   1: "Maria Oliveira",
   2: "Joao Santos",
   3: "Ana Souza",
-}
-
-const mockUnitNames: Record<string, string> = {
-  "00000000-0000-4000-8000-000000000001": "UBS Centro",
-  "00000000-0000-4000-8000-000000000002": "UPA Norte",
 }
 
 const mockNotifications: NotificationWithRelations[] = [
@@ -165,13 +161,16 @@ export const notificationService = {
     )
 
     if (USE_MOCKS) {
+      const { data: units } = await unitService.list()
+      const unit = units.find((item) => item.id === payload.unit_id)
+
       const createdNotification = {
         ...payload,
         notification_type_id: notificationTypeId,
         id: mockNotifications.length + 1,
         patient_name:
           mockPatientNames[payload.patient_id] ?? `Paciente #${payload.patient_id}`,
-        unit_name: mockUnitNames[payload.unit_id] ?? `Unidade #${payload.unit_id}`,
+        unit_name: unit?.name ?? `Unidade #${payload.unit_id}`,
         notification_type: getNotificationTypeLabel(payload.notification_type_slug),
         created_at: new Date().toISOString(),
       } satisfies NotificationWithRelations
