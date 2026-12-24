@@ -83,8 +83,8 @@ export function AppSidebar() {
         <Image
           src="/SINAN.png"
           alt="SINAN"
-          width={947}
-          height={305}
+          width={1758}
+          height={498}
           className="h-12 w-auto object-contain"
           priority
         />

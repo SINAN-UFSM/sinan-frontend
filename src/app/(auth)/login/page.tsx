@@ -59,17 +59,14 @@ export default function LoginPage() {
       <main className="w-full max-w-md">
         <div className="mb-8 text-center">
           <Image
-            className="mx-auto mb-4 h-16 w-auto object-contain"
+            className="mx-auto mb-8 h-24 w-auto object-contain"
             alt="SINAN"
             src={SINAN_LOGO_URL}
-            width={947}
-            height={305}
+            width={1758}
+            height={498}
             priority
           />
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
-            SINAN
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground">
             Acessar sistema
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
