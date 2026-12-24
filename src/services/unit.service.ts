@@ -31,7 +31,8 @@ const mockUnits: Unit[] = [
 export const unitService = {
   async list() {
     if (USE_MOCKS) {
-      return { data: mockUnits } satisfies ApiListResponse<Unit>
+      // Devolve uma cópia: com a mesma referência, o TanStack Query não percebe a mudança.
+      return { data: [...mockUnits] } satisfies ApiListResponse<Unit>
     }
 
     // As telas usam a lista completa (selects e mapa), então busca todas as páginas.
@@ -54,11 +55,15 @@ export const unitService = {
 
   async create(payload: UnitSchema) {
     if (USE_MOCKS) {
-      return {
+      const createdUnit = {
         ...payload,
         id: `00000000-0000-4000-8000-${String(mockUnits.length + 1).padStart(12, "0")}`,
         isActive: true,
       } satisfies Unit
+
+      mockUnits.unshift(createdUnit)
+
+      return createdUnit
     }
 
     const response = await api.post<Unit>("/units", payload)
