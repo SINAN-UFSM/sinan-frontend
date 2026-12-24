@@ -769,7 +769,6 @@ export function NotificationForm({
               label="Unidade notificadora"
               placeholder="Selecione uma unidade"
               options={unitOptions}
-              parseValue={Number}
               disabled={unitsQuery.isPending}
               description={
                 unitsQuery.isPending ? "Carregando unidades..." : undefined

@@ -1,29 +1,30 @@
 import { USE_MOCKS } from "@/lib/constants"
 import { api } from "@/services/api"
 import type { UnitSchema } from "@/schemas/unit.schema"
-import type { ApiListResponse } from "@/types/api"
+import type { ApiListResponse, ApiPaginatedResponse } from "@/types/api"
 import type { Unit } from "@/types/unit"
+
+// Maior limite por página aceito pela API.
+const UNITS_PAGE_SIZE = 100
 
 const mockUnits: Unit[] = [
   {
-    id: 1,
+    id: "00000000-0000-4000-8000-000000000001",
     name: "UBS Centro",
     city: "Sao Paulo",
     state: "SP",
-    cnes_code: "0000001",
+    isActive: true,
     latitude: -23.55052,
     longitude: -46.63331,
-    created_at: "2026-04-01T10:00:00.000Z",
   },
   {
-    id: 2,
+    id: "00000000-0000-4000-8000-000000000002",
     name: "UPA Norte",
     city: "Sao Paulo",
     state: "SP",
-    cnes_code: "0000002",
+    isActive: true,
     latitude: -23.4801,
     longitude: -46.6179,
-    created_at: "2026-04-02T10:00:00.000Z",
   },
 ]
 
@@ -33,16 +34,30 @@ export const unitService = {
       return { data: mockUnits } satisfies ApiListResponse<Unit>
     }
 
-    const response = await api.get<ApiListResponse<Unit>>("/units")
-    return response.data
+    // As telas usam a lista completa (selects e mapa), então busca todas as páginas.
+    const units: Unit[] = []
+    let page = 1
+    let totalPages = 1
+
+    do {
+      const { data } = await api.get<ApiPaginatedResponse<Unit>>("/units", {
+        params: { page, limit: UNITS_PAGE_SIZE },
+      })
+
+      units.push(...data.data)
+      totalPages = data.totalPages
+      page += 1
+    } while (page <= totalPages)
+
+    return { data: units } satisfies ApiListResponse<Unit>
   },
 
   async create(payload: UnitSchema) {
     if (USE_MOCKS) {
       return {
         ...payload,
-        id: mockUnits.length + 1,
-        created_at: new Date().toISOString(),
+        id: `00000000-0000-4000-8000-${String(mockUnits.length + 1).padStart(12, "0")}`,
+        isActive: true,
       } satisfies Unit
     }
 

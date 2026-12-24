@@ -17,6 +17,7 @@ type InputFieldProps<TFieldValues extends FieldValues> = {
   label: string
   type?: string
   placeholder?: string
+  autoComplete?: string
 }
 
 export function InputField<TFieldValues extends FieldValues>({
@@ -25,6 +26,7 @@ export function InputField<TFieldValues extends FieldValues>({
   label,
   type = "text",
   placeholder,
+  autoComplete,
 }: InputFieldProps<TFieldValues>) {
   return (
     <FormField
@@ -37,6 +39,7 @@ export function InputField<TFieldValues extends FieldValues>({
             <Input
               type={type}
               placeholder={placeholder}
+              autoComplete={autoComplete}
               {...field}
               value={field.value ?? ""}
               onChange={(event) => {

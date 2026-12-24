@@ -1,10 +1,9 @@
 export type Unit = {
-  id: number
+  id: string
   name: string
   city: string
   state: string
-  cnes_code?: string
+  isActive: boolean
   latitude?: number
   longitude?: number
-  created_at: string
 }

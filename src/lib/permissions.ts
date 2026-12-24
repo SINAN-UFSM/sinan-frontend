@@ -9,6 +9,7 @@ export type Permission =
   | "patients:manage"
   | "units:read"
   | "units:manage"
+  | "users:manage"
   | "reports:read"
   | "settings:read"
 
@@ -22,6 +23,7 @@ const rolePermissions: Record<UserRole, Permission[]> = {
     "patients:manage",
     "units:read",
     "units:manage",
+    "users:manage",
     "reports:read",
     "settings:read",
   ],

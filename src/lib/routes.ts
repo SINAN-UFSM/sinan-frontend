@@ -7,6 +7,7 @@ const protectedRoutes = [
   ROUTES.notifications,
   ROUTES.patients,
   ROUTES.units,
+  ROUTES.users,
   ROUTES.reports,
   ROUTES.settings,
 ]

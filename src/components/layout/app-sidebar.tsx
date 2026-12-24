@@ -9,13 +9,24 @@ import {
   FileText,
   LayoutDashboard,
   Settings,
+  UserPlus,
   Users,
+  type LucideIcon,
 } from "lucide-react"
 
+import { useAuth } from "@/hooks/use-auth"
 import { ROUTES } from "@/lib/constants"
+import { hasPermission, type Permission } from "@/lib/permissions"
 import { cn } from "@/lib/utils"
 
-export const dashboardNavItems = [
+type DashboardNavItem = {
+  label: string
+  href: string
+  icon: LucideIcon
+  permission?: Permission
+}
+
+const dashboardNavItems: DashboardNavItem[] = [
   {
     label: "Dashboard",
     href: ROUTES.dashboard,
@@ -37,6 +48,12 @@ export const dashboardNavItems = [
     icon: Building2,
   },
   {
+    label: "Novo usuário",
+    href: `${ROUTES.users}/new`,
+    icon: UserPlus,
+    permission: "users:manage",
+  },
+  {
     label: "Relatórios",
     href: ROUTES.reports,
     icon: FileText,
@@ -48,8 +65,17 @@ export const dashboardNavItems = [
   },
 ]
 
+export function useDashboardNavItems() {
+  const { user } = useAuth()
+
+  return dashboardNavItems.filter(
+    (item) => !item.permission || hasPermission(user, item.permission)
+  )
+}
+
 export function AppSidebar() {
   const pathname = usePathname()
+  const navItems = useDashboardNavItems()
 
   return (
     <aside className="hidden min-h-screen w-64 border-r bg-background lg:block">
@@ -64,7 +90,7 @@ export function AppSidebar() {
         />
       </div>
       <nav className="grid gap-1 p-3">
-        {dashboardNavItems.map((item) => {
+        {navItems.map((item) => {
           const isActive =
             pathname === item.href || pathname.startsWith(`${item.href}/`)
           const Icon = item.icon
