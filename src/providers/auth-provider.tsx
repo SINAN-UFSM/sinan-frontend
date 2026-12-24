@@ -24,7 +24,7 @@ type AuthContextValue = {
   isLoading: boolean
   login: (credentials: LoginCredentials) => Promise<void>
   register: (credentials: RegisterCredentials) => Promise<void>
-  logout: () => Promise<void>
+  logout: () => void
 }
 
 const AuthContext = React.createContext<AuthContextValue | null>(null)
@@ -71,19 +71,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [persistSession]
   )
 
-  const logout = React.useCallback(async () => {
-    setIsLoading(true)
+  const logout = React.useCallback(() => {
+    const refreshToken = getRefreshToken()
 
-    try {
-      await authService.logout(getRefreshToken())
-    } catch {
-      // A sessão local é encerrada mesmo se a API não responder.
-    } finally {
-      clearSession()
-      setUser(null)
-      setIsLoading(false)
-    }
-  }, [])
+    clearSession()
+    queryClient.clear()
+    setUser(null)
+
+    // A sessão local já foi encerrada: não espera a API nem depende dela.
+    authService.logout(refreshToken).catch(() => undefined)
+  }, [queryClient])
 
   const value = React.useMemo<AuthContextValue>(
     () => ({

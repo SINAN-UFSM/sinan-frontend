@@ -18,8 +18,8 @@ export function AppHeader() {
   const { logout, user } = useAuth()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
 
-  async function handleLogout() {
-    await logout()
+  function handleLogout() {
+    logout()
     router.replace(ROUTES.login)
   }
 

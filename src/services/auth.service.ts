@@ -31,23 +31,30 @@ export const authService = {
       } satisfies AuthResponse
     }
 
-    try {
-      const { data: tokens } = await api.post<AuthTokens>(
-        "/auth/login",
-        credentials
-      )
-      // A sessão só é salva depois, então o token vai explícito aqui.
-      const { data: user } = await api.get<User>("/auth/me", {
-        headers: { Authorization: `Bearer ${tokens.token}` },
-      })
+    let tokens: AuthTokens
 
-      return { ...tokens, user } satisfies AuthResponse
+    try {
+      const response = await api.post<AuthTokens>("/auth/login", credentials)
+      tokens = response.data
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 401) {
         throw new Error("E-mail ou senha inválidos")
       }
 
       throw error
+    }
+
+    try {
+      // A sessão só é salva depois, então o token vai explícito aqui.
+      const { data: user } = await api.get<User>("/auth/me", {
+        headers: { Authorization: `Bearer ${tokens.token}` },
+      })
+
+      return { ...tokens, user } satisfies AuthResponse
+    } catch {
+      throw new Error(
+        "Não foi possível carregar os dados do usuário. Tente novamente."
+      )
     }
   },
 
@@ -74,6 +81,12 @@ export const authService = {
       return
     }
 
-    await api.post("/auth/logout", { refresh: refreshToken })
+    await api.post(
+      "/auth/logout",
+      { refresh: refreshToken },
+      // Um 401 aqui não pode acionar o interceptor, que apagaria uma sessão
+      // iniciada enquanto a revogação ainda estava pendente.
+      { validateStatus: () => true }
+    )
   },
 }
