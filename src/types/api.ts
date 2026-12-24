@@ -13,6 +13,7 @@ export type ApiMessageResponse = {
 }
 
 export type ApiErrorResponse = {
+  error?: string
   message?: string
   errors?: Record<string, string[]>
 }

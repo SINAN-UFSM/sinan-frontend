@@ -1,4 +1,4 @@
-import type { User } from "@/types/user"
+import type { User, UserRole } from "@/types/user"
 
 export type Permission =
   | "dashboard:read"
@@ -12,7 +12,7 @@ export type Permission =
   | "reports:read"
   | "settings:read"
 
-const rolePermissions: Record<string, Permission[]> = {
+const rolePermissions: Record<UserRole, Permission[]> = {
   admin: [
     "dashboard:read",
     "notifications:read",
@@ -25,16 +25,7 @@ const rolePermissions: Record<string, Permission[]> = {
     "reports:read",
     "settings:read",
   ],
-  manager: [
-    "dashboard:read",
-    "notifications:read",
-    "notifications:create",
-    "notifications:update",
-    "patients:read",
-    "units:read",
-    "reports:read",
-  ],
-  operator: [
+  user: [
     "dashboard:read",
     "notifications:read",
     "notifications:create",

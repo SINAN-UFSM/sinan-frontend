@@ -1,7 +1,9 @@
+export type UserRole = "admin" | "user"
+
 export type User = {
-  id: number
+  id: string
   name: string
   email: string
-  role: string
-  unit_id?: number
+  role: UserRole
+  unitId: string
 }

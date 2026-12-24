@@ -1,14 +1,21 @@
 "use client"
 
 import * as React from "react"
+import { useQueryClient } from "@tanstack/react-query"
 
+import { ROUTES } from "@/lib/constants"
 import {
-  AUTH_TOKEN_KEY,
-  AUTH_USER_KEY,
-  ROUTES,
-} from "@/lib/constants"
+  clearSession,
+  getRefreshToken,
+  getStoredUser,
+  saveSession,
+} from "@/lib/session"
 import { authService } from "@/services/auth.service"
-import type { LoginCredentials, RegisterCredentials } from "@/types/auth"
+import type {
+  AuthResponse,
+  LoginCredentials,
+  RegisterCredentials,
+} from "@/types/auth"
 import type { User } from "@/types/user"
 
 type AuthContextValue = {
@@ -17,46 +24,27 @@ type AuthContextValue = {
   isLoading: boolean
   login: (credentials: LoginCredentials) => Promise<void>
   register: (credentials: RegisterCredentials) => Promise<void>
-  logout: () => Promise<void>
+  logout: () => void
 }
 
 const AuthContext = React.createContext<AuthContextValue | null>(null)
 
-function setAuthCookie(token: string) {
-  document.cookie = `${AUTH_TOKEN_KEY}=${token}; path=/; max-age=86400; SameSite=Lax`
-}
-
-function clearAuthStorage() {
-  window.localStorage.removeItem(AUTH_TOKEN_KEY)
-  window.localStorage.removeItem(AUTH_USER_KEY)
-  document.cookie = `${AUTH_TOKEN_KEY}=; path=/; max-age=0; SameSite=Lax`
-}
-
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const queryClient = useQueryClient()
   const [user, setUser] = React.useState<User | null>(null)
   const [isLoading, setIsLoading] = React.useState(true)
 
   React.useEffect(() => {
-    const storedUser = window.localStorage.getItem(AUTH_USER_KEY)
-    const token = window.localStorage.getItem(AUTH_TOKEN_KEY)
-
-    if (storedUser && token) {
-      try {
-        setUser(JSON.parse(storedUser) as User)
-      } catch {
-        clearAuthStorage()
-      }
-    }
-
+    setUser(getStoredUser())
     setIsLoading(false)
   }, [])
 
-  const persistSession = React.useCallback((response: { token: string; user: User }) => {
-    window.localStorage.setItem(AUTH_TOKEN_KEY, response.token)
-    window.localStorage.setItem(AUTH_USER_KEY, JSON.stringify(response.user))
-    setAuthCookie(response.token)
+  const persistSession = React.useCallback((response: AuthResponse) => {
+    // Descarta dados em cache do usuário anterior.
+    queryClient.clear()
+    saveSession(response)
     setUser(response.user)
-  }, [])
+  }, [queryClient])
 
   const login = React.useCallback(async (credentials: LoginCredentials) => {
     setIsLoading(true)
@@ -83,17 +71,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [persistSession]
   )
 
-  const logout = React.useCallback(async () => {
-    setIsLoading(true)
+  const logout = React.useCallback(() => {
+    const refreshToken = getRefreshToken()
 
-    try {
-      await authService.logout()
-    } finally {
-      clearAuthStorage()
-      setUser(null)
-      setIsLoading(false)
-    }
-  }, [])
+    clearSession()
+    queryClient.clear()
+    setUser(null)
+
+    // A sessão local já foi encerrada: não espera a API nem depende dela.
+    authService.logout(refreshToken).catch(() => undefined)
+  }, [queryClient])
 
   const value = React.useMemo<AuthContextValue>(
     () => ({

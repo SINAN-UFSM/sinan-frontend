@@ -12,7 +12,11 @@ export type RegisterCredentials = {
   password_confirmation: string
 }
 
-export type AuthResponse = {
+export type AuthTokens = {
   token: string
+  refreshToken: string
+}
+
+export type AuthResponse = AuthTokens & {
   user: User
 }

@@ -13,7 +13,7 @@ npm run dev
 
 Abra `http://localhost:3000`.
 
-## API Laravel
+## API
 
 Por padrao o app usa mocks locais:
 
@@ -24,9 +24,14 @@ NEXT_PUBLIC_USE_MOCKS=true
 Para consumir a API real:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:8000/api
+API_URL=http://localhost:8000
 NEXT_PUBLIC_USE_MOCKS=false
 ```
+
+`API_URL` é a origem do backend, sem caminho. O Next repassa `/api/v1/*` para ela
+(`rewrites` em `next.config.ts`), o que dispensa CORS. O valor é fixado no build.
+
+Por enquanto, só o login e o logout seguem o contrato do backend.
 
 O cliente Axios fica em `src/services/api.ts`. O token e enviado via
 `Authorization: Bearer <token>` quando existe sessao salva.
