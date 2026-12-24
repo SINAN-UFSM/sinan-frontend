@@ -11,11 +11,7 @@ import {
   saveSession,
 } from "@/lib/session"
 import { authService } from "@/services/auth.service"
-import type {
-  AuthResponse,
-  LoginCredentials,
-  RegisterCredentials,
-} from "@/types/auth"
+import type { AuthResponse, LoginCredentials } from "@/types/auth"
 import type { User } from "@/types/user"
 
 type AuthContextValue = {
@@ -23,7 +19,6 @@ type AuthContextValue = {
   isAuthenticated: boolean
   isLoading: boolean
   login: (credentials: LoginCredentials) => Promise<void>
-  register: (credentials: RegisterCredentials) => Promise<void>
   logout: () => void
 }
 
@@ -57,20 +52,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [persistSession])
 
-  const register = React.useCallback(
-    async (credentials: RegisterCredentials) => {
-      setIsLoading(true)
-
-      try {
-        const response = await authService.register(credentials)
-        persistSession(response)
-      } finally {
-        setIsLoading(false)
-      }
-    },
-    [persistSession]
-  )
-
   const logout = React.useCallback(() => {
     const refreshToken = getRefreshToken()
 
@@ -88,10 +69,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       isAuthenticated: !!user,
       isLoading,
       login,
-      register,
       logout,
     }),
-    [isLoading, login, logout, register, user]
+    [isLoading, login, logout, user]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

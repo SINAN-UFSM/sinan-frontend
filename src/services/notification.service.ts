@@ -17,9 +17,9 @@ const mockPatientNames: Record<number, string> = {
   3: "Ana Souza",
 }
 
-const mockUnitNames: Record<number, string> = {
-  1: "UBS Centro",
-  2: "UPA Norte",
+const mockUnitNames: Record<string, string> = {
+  "00000000-0000-4000-8000-000000000001": "UBS Centro",
+  "00000000-0000-4000-8000-000000000002": "UPA Norte",
 }
 
 const mockNotifications: NotificationWithRelations[] = [
@@ -27,7 +27,7 @@ const mockNotifications: NotificationWithRelations[] = [
     id: 1,
     patient_id: 1,
     patient_name: "Maria Oliveira",
-    unit_id: 1,
+    unit_id: "00000000-0000-4000-8000-000000000001",
     unit_name: "UBS Centro",
     notification_type_id: 1,
     notification_type_slug: "aids",
@@ -67,7 +67,7 @@ const mockNotifications: NotificationWithRelations[] = [
     id: 2,
     patient_id: 2,
     patient_name: "Joao Santos",
-    unit_id: 2,
+    unit_id: "00000000-0000-4000-8000-000000000002",
     unit_name: "UPA Norte",
     notification_type_id: 2,
     notification_type_slug: "venomous_animal",
@@ -98,7 +98,7 @@ const mockNotifications: NotificationWithRelations[] = [
     id: 3,
     patient_id: 3,
     patient_name: "Ana Souza",
-    unit_id: 1,
+    unit_id: "00000000-0000-4000-8000-000000000001",
     unit_name: "UBS Centro",
     notification_type_id: 2,
     notification_type_slug: "venomous_animal",

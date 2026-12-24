@@ -3,14 +3,12 @@
 import type { CSSProperties } from "react"
 import { useState } from "react"
 import Image from "next/image"
-import Link from "next/link"
 import { AlertCircle, Eye, EyeOff } from "lucide-react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 
 import { useAuth } from "@/hooks/use-auth"
-import { ROUTES } from "@/lib/constants"
 import { getPostLoginPath } from "@/lib/routes"
 import { loginSchema, type LoginSchema } from "@/schemas/auth.schema"
 import { getApiErrorMessage } from "@/services/api"
@@ -177,13 +175,7 @@ export default function LoginPage() {
             </div>
 
             <p className="text-center text-sm text-muted-foreground">
-              Ainda não tem acesso?{" "}
-              <Link
-                className="font-semibold text-brand transition-colors hover:text-brand-hover"
-                href={ROUTES.register}
-              >
-                Criar cadastro
-              </Link>
+              Ainda não tem acesso? Solicite seu cadastro a um administrador.
             </p>
           </form>
         </section>

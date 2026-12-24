@@ -18,7 +18,7 @@ const notificationTypeSlugSchema = z.custom<NotificationTypeSlug>(
 
 const notificationBaseSchema = z.object({
   patient_id: z.coerce.number().int().positive("Paciente obrigatório"),
-  unit_id: z.coerce.number().int().positive("Unidade obrigatória"),
+  unit_id: z.string().min(1, "Unidade obrigatória"),
   status: z.enum(notificationStatuses),
   notification_date: z.string().min(1, "Data da notificação obrigatória"),
   occurrence_date: z.string().min(1, "Data da ocorrência obrigatória"),

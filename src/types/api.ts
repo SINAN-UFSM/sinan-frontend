@@ -8,6 +8,15 @@ export type ApiListResponse<T> = {
   }
 }
 
+// Formato das listas paginadas do backend (GET /units, por exemplo).
+export type ApiPaginatedResponse<T> = {
+  data: T[]
+  page: number
+  limit: number
+  total: number
+  totalPages: number
+}
+
 export type ApiMessageResponse = {
   message: string
 }

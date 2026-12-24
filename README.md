@@ -67,6 +67,7 @@ usar classes diretas como `blue-600` ou valores hexadecimais nos componentes.
 - `/units`
 - `/units/new`
 - `/units/[id]`
+- `/users/new` (somente administradores)
 - `/reports`
 - `/settings`
 

@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { LogOut, Menu, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { dashboardNavItems } from "@/components/layout/app-sidebar"
+import { useDashboardNavItems } from "@/components/layout/app-sidebar"
 import { ROUTES } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/hooks/use-auth"
@@ -16,6 +16,7 @@ export function AppHeader() {
   const router = useRouter()
   const pathname = usePathname()
   const { logout, user } = useAuth()
+  const navItems = useDashboardNavItems()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
 
   function handleLogout() {
@@ -76,7 +77,7 @@ export function AppHeader() {
           />
           <aside className="absolute left-0 top-16 h-[calc(100dvh-4rem)] w-72 max-w-[85vw] border-r border-border bg-background shadow-xl">
             <nav className="grid gap-1 p-3">
-              {dashboardNavItems.map((item) => {
+              {navItems.map((item) => {
                 const isActive =
                   pathname === item.href || pathname.startsWith(`${item.href}/`)
                 const Icon = item.icon

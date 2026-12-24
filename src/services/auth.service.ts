@@ -6,7 +6,6 @@ import type {
   AuthResponse,
   AuthTokens,
   LoginCredentials,
-  RegisterCredentials,
 } from "@/types/auth"
 import type { User } from "@/types/user"
 
@@ -56,24 +55,6 @@ export const authService = {
         "Não foi possível carregar os dados do usuário. Tente novamente."
       )
     }
-  },
-
-  async register(credentials: RegisterCredentials) {
-    if (USE_MOCKS) {
-      return {
-        token: "mock-token",
-        refreshToken: "mock-refresh-token",
-        user: {
-          ...mockUser,
-          id: String(Date.now()),
-          name: credentials.name,
-          email: credentials.email,
-        },
-      } satisfies AuthResponse
-    }
-
-    const response = await api.post<AuthResponse>("/auth/register", credentials)
-    return response.data
   },
 
   async logout(refreshToken: string | null) {
