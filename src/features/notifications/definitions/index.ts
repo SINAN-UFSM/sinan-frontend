@@ -26,6 +26,7 @@ import { epizootyNotificationDefinition } from "@/features/notifications/definit
 import { schistosomiasisNotificationDefinition } from "@/features/notifications/definitions/schistosomiasis"
 import { malariaNotificationDefinition } from "@/features/notifications/definitions/malaria"
 import { yellowFeverNotificationDefinition } from "@/features/notifications/definitions/yellow_fever"
+import { westNileFeverNotificationDefinition } from "@/features/notifications/definitions/west_nile_fever"
 import { venomousAnimalNotificationDefinition } from "@/features/notifications/definitions/venomous_animal"
 import { workCancerNotificationDefinition } from "@/features/notifications/definitions/cancer_work"
 import { whoopingCoughNotificationDefinition } from "@/features/notifications/definitions/whooping_cough"
@@ -70,6 +71,7 @@ export {
   leprosyNotificationDefinition,
   chagasNotificationDefinition,
   yellowFeverNotificationDefinition,
+  westNileFeverNotificationDefinition,
   venomousAnimalNotificationDefinition,
   workCancerNotificationDefinition,
   whoopingCoughNotificationDefinition,
@@ -121,6 +123,7 @@ export const notificationTypeDefinitionList = [
   schistosomiasisNotificationDefinition,
   malariaNotificationDefinition,
   yellowFeverNotificationDefinition,
+  westNileFeverNotificationDefinition,
   choleraNotificationDefinition,
   meningitisNotificationDefinition,
   whoopingCoughNotificationDefinition,
@@ -171,6 +174,7 @@ export const notificationTypeDefinitions = {
   schistosomiasis: schistosomiasisNotificationDefinition,
   malaria: malariaNotificationDefinition,
   yellow_fever: yellowFeverNotificationDefinition,
+  west_nile_fever: westNileFeverNotificationDefinition,
   cholera: choleraNotificationDefinition,
   meningitis: meningitisNotificationDefinition,
   whooping_cough: whoopingCoughNotificationDefinition,
