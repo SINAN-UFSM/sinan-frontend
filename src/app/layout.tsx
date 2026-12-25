@@ -17,11 +17,6 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "SINAN | Sistema de Informação de Agravos de Notificação",
   description: "Sistema de Informação de Agravos de Notificação",
-  icons: {
-    icon: "/SINAN.png",
-    shortcut: "/SINAN.png",
-    apple: "/SINAN.png",
-  },
 };
 
 export default function RootLayout({
