@@ -24,6 +24,7 @@ import { congenitalRubellaNotificationDefinition } from "@/features/notification
 import { dengueChikungunyaNotificationDefinition } from "@/features/notifications/definitions/dengue"
 import { epizootyNotificationDefinition } from "@/features/notifications/definitions/epizooty"
 import { schistosomiasisNotificationDefinition } from "@/features/notifications/definitions/schistosomiasis"
+import { spottedFeverNotificationDefinition } from "@/features/notifications/definitions/spotted_fever"
 import { malariaNotificationDefinition } from "@/features/notifications/definitions/malaria"
 import { yellowFeverNotificationDefinition } from "@/features/notifications/definitions/yellow_fever"
 import { westNileFeverNotificationDefinition } from "@/features/notifications/definitions/west_nile_fever"
@@ -66,6 +67,7 @@ export {
   interpersonalViolenceNotificationDefinition,
   exogenousPoisoningNotificationDefinition,
   schistosomiasisNotificationDefinition,
+  spottedFeverNotificationDefinition,
   malariaNotificationDefinition,
   hantavirusNotificationDefinition,
   leprosyNotificationDefinition,
@@ -121,6 +123,7 @@ export const notificationTypeDefinitionList = [
   congenitalRubellaNotificationDefinition,
   epizootyNotificationDefinition,
   schistosomiasisNotificationDefinition,
+  spottedFeverNotificationDefinition,
   malariaNotificationDefinition,
   yellowFeverNotificationDefinition,
   westNileFeverNotificationDefinition,
@@ -172,6 +175,7 @@ export const notificationTypeDefinitions = {
   "rubeola-congenita": congenitalRubellaNotificationDefinition,
   epizooty: epizootyNotificationDefinition,
   schistosomiasis: schistosomiasisNotificationDefinition,
+  spotted_fever: spottedFeverNotificationDefinition,
   malaria: malariaNotificationDefinition,
   yellow_fever: yellowFeverNotificationDefinition,
   west_nile_fever: westNileFeverNotificationDefinition,
