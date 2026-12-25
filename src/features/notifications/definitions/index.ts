@@ -20,6 +20,7 @@ import { dtaOutbreakNotificationDefinition } from "@/features/notifications/defi
 import { congenitalSyphilisNotificationDefinition } from "@/features/notifications/definitions/congenital_syphilis"
 import { leptospirosisNotificationDefinition } from "@/features/notifications/definitions/leptospirosis"
 import { pregnantSyphilisNotificationDefinition } from "@/features/notifications/definitions/pregnant_syphilis"
+import { pregnantHivNotificationDefinition } from "@/features/notifications/definitions/pregnant_hiv"
 import { congenitalRubellaNotificationDefinition } from "@/features/notifications/definitions/congenital_rubella"
 import { dengueChikungunyaNotificationDefinition } from "@/features/notifications/definitions/dengue"
 import { epizootyNotificationDefinition } from "@/features/notifications/definitions/epizooty"
@@ -90,6 +91,7 @@ export {
   individualNotificationDefinition,
   outbreakNotificationDefinition,
   pregnantSyphilisNotificationDefinition,
+  pregnantHivNotificationDefinition,
   sragNotificationDefinition,
   diphtheriaNotificationDefinition,
   viralHepatitisNotificationDefinition
@@ -116,6 +118,7 @@ export const notificationTypeDefinitionList = [
   congenitalSyphilisNotificationDefinition,
   leptospirosisNotificationDefinition,
   pregnantSyphilisNotificationDefinition,
+  pregnantHivNotificationDefinition,
   congenitalRubellaNotificationDefinition,
   epizootyNotificationDefinition,
   schistosomiasisNotificationDefinition,
@@ -166,6 +169,7 @@ export const notificationTypeDefinitions = {
   "sifilis-congenita": congenitalSyphilisNotificationDefinition,
   leptospirosis: leptospirosisNotificationDefinition,
   "sifilis-gestante": pregnantSyphilisNotificationDefinition,
+  pregnant_hiv: pregnantHivNotificationDefinition,
   "rubeola-congenita": congenitalRubellaNotificationDefinition,
   epizooty: epizootyNotificationDefinition,
   schistosomiasis: schistosomiasisNotificationDefinition,
