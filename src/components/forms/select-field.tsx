@@ -60,7 +60,7 @@ export function SelectField<TFieldValues extends FieldValues>({
             disabled={disabled}
           >
             <FormControl>
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full min-w-0 text-left whitespace-normal data-[size=default]:h-auto data-[size=default]:min-h-8 data-[size=default]:py-1 *:data-[slot=select-value]:line-clamp-none">
                 <SelectValue placeholder={placeholder} />
               </SelectTrigger>
             </FormControl>
