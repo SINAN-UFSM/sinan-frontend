@@ -17,6 +17,7 @@ import { exogenousPoisoningNotificationDefinition } from "@/features/notificatio
 import { exanthematicFeversNotificationDefinition } from "@/features/notifications/definitions/exanthematic_fevers"
 import { interpersonalViolenceNotificationDefinition } from "@/features/notifications/definitions/interpersonal_self_violence"
 import { dtaOutbreakNotificationDefinition } from "@/features/notifications/definitions/dta_outbreak"
+import { typhoidFeverNotificationDefinition } from "@/features/notifications/definitions/typhoid_fever"
 import { congenitalSyphilisNotificationDefinition } from "@/features/notifications/definitions/congenital_syphilis"
 import { leptospirosisNotificationDefinition } from "@/features/notifications/definitions/leptospirosis"
 import { pregnantSyphilisNotificationDefinition } from "@/features/notifications/definitions/pregnant_syphilis"
@@ -62,6 +63,7 @@ export {
   leptospirosisNotificationDefinition,
   dengueChikungunyaNotificationDefinition,
   dtaOutbreakNotificationDefinition,
+  typhoidFeverNotificationDefinition,
   epizootyNotificationDefinition,
   exanthematicFeversNotificationDefinition,
   interpersonalViolenceNotificationDefinition,
@@ -117,6 +119,7 @@ export const notificationTypeDefinitionList = [
   exanthematicFeversNotificationDefinition,
   interpersonalViolenceNotificationDefinition,
   dtaOutbreakNotificationDefinition,
+  typhoidFeverNotificationDefinition,
   congenitalSyphilisNotificationDefinition,
   leptospirosisNotificationDefinition,
   pregnantSyphilisNotificationDefinition,
@@ -169,6 +172,7 @@ export const notificationTypeDefinitions = {
   "doencas-exantematicas": exanthematicFeversNotificationDefinition,
   interpersonal_self_violence: interpersonalViolenceNotificationDefinition,
   "surto-dta": dtaOutbreakNotificationDefinition,
+  typhoid_fever: typhoidFeverNotificationDefinition,
   "sifilis-congenita": congenitalSyphilisNotificationDefinition,
   leptospirosis: leptospirosisNotificationDefinition,
   "sifilis-gestante": pregnantSyphilisNotificationDefinition,
