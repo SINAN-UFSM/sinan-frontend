@@ -44,6 +44,7 @@ import { pneumoconiosesNotificationDefinition } from "@/features/notifications/d
 import { mentalDisordersNotificationDefinition } from "@/features/notifications/definitions/mental_disorder"
 import { exanthematousDiseasesNotificationDefinition } from "@/features/notifications/definitions/exanthematous_diseases"
 import { rotavirusNotificationDefinition } from "@/features/notifications/definitions/rotavirus"
+import { neonatalTetanusNotificationDefinition } from "@/features/notifications/definitions/neonatal_tetanus"
 import { rabiesNotificationDefinition } from "@/features/notifications/definitions/rabies"
 import { plagueNotificationDefinition } from "@/features/notifications/definitions/plague"
 import { polioNotificationDefinition } from "@/features/notifications/definitions/polio"
@@ -92,6 +93,7 @@ export {
   mentalDisordersNotificationDefinition,
   exanthematousDiseasesNotificationDefinition,
   rotavirusNotificationDefinition,
+  neonatalTetanusNotificationDefinition,
   rabiesNotificationDefinition,
   plagueNotificationDefinition,
   polioNotificationDefinition,
@@ -153,6 +155,7 @@ export const notificationTypeDefinitionList = [
   mentalDisordersNotificationDefinition,
   exanthematousDiseasesNotificationDefinition,
   rotavirusNotificationDefinition,
+  neonatalTetanusNotificationDefinition,
   rabiesNotificationDefinition,
   plagueNotificationDefinition,
   polioNotificationDefinition,
@@ -208,6 +211,7 @@ export const notificationTypeDefinitions = {
   mental_disorder: mentalDisordersNotificationDefinition,
   exanthematous_diseases: exanthematousDiseasesNotificationDefinition,
   rotavirus: rotavirusNotificationDefinition,
+  neonatal_tetanus: neonatalTetanusNotificationDefinition,
   rabies: rabiesNotificationDefinition,
   plague: plagueNotificationDefinition,
   polio: polioNotificationDefinition,
