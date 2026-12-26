@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation"
 
+import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
 import { PatientForm } from "@/components/patients/patient-form"
 import { Card, CardContent } from "@/components/ui/card"
@@ -13,16 +14,20 @@ export default function NewPatientPage() {
   const router = useRouter()
   const createPatient = useCreatePatient()
 
-  async function handleSubmit(values: PatientSchema) {
-    await createPatient.mutateAsync(values)
-    router.push(ROUTES.patients)
+  function handleSubmit(values: PatientSchema) {
+    createPatient.mutate(values, {
+      onSuccess: () => router.push(ROUTES.patients),
+    })
   }
 
   return (
     <>
       <PageTitle title="Novo paciente" />
       <Card>
-        <CardContent>
+        <CardContent className="grid gap-4">
+          {createPatient.isError ? (
+            <ErrorAlert error={createPatient.error} />
+          ) : null}
           <PatientForm
             onSubmit={handleSubmit}
             isSubmitting={createPatient.isPending}

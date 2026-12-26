@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation"
 
+import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
 import { UnitForm } from "@/components/units/unit-form"
 import { Card, CardContent } from "@/components/ui/card"
@@ -13,16 +14,18 @@ export default function NewUnitPage() {
   const router = useRouter()
   const createUnit = useCreateUnit()
 
-  async function handleSubmit(values: UnitSchema) {
-    await createUnit.mutateAsync(values)
-    router.push(ROUTES.units)
+  function handleSubmit(values: UnitSchema) {
+    createUnit.mutate(values, {
+      onSuccess: () => router.push(ROUTES.units),
+    })
   }
 
   return (
     <>
       <PageTitle title="Nova unidade" />
       <Card>
-        <CardContent>
+        <CardContent className="grid gap-4">
+          {createUnit.isError ? <ErrorAlert error={createUnit.error} /> : null}
           <UnitForm onSubmit={handleSubmit} isSubmitting={createUnit.isPending} />
         </CardContent>
       </Card>
