@@ -1,51 +1,174 @@
+import axios from "axios"
+
 import { USE_MOCKS } from "@/lib/constants"
 import { api } from "@/services/api"
 import type { PatientSchema } from "@/schemas/patient.schema"
-import type { ApiListResponse } from "@/types/api"
+import type { ApiErrorResponse, ApiPaginatedResponse } from "@/types/api"
 import type { Patient } from "@/types/patient"
+
+export type PatientListParams = {
+  page?: number
+  limit?: number
+  /** Nome, CPF ou cartão SUS. */
+  search?: string
+}
+
+const DEFAULT_PAGE_SIZE = 10
+
+const createErrorMessages: Record<string, string> = {
+  "Invalid CPF": "CPF inválido",
+  "Invalid SUS Card": "Cartão SUS inválido",
+  "Invalid birth date": "Data de nascimento inválida",
+  "Invalid phone number": "Telefone inválido",
+}
 
 const mockPatients: Patient[] = [
   {
-    id: 1,
+    id: "00000000-0000-4000-8000-000000000001",
     name: "Maria Oliveira",
-    document: "12345678900",
-    birth_date: "1990-02-12",
-    phone: "(11) 99999-0000",
-    created_at: "2026-04-01T10:00:00.000Z",
+    cpf: "12345678900",
+    susCard: "898001234567890",
+    birthDate: "1990-02-12",
+    birthCity: "Sao Paulo",
+    phone: "11999990000",
+    gender: "FEMALE",
+    raceColor: "MIXED",
+    educationLevel: "COMPLETE_SECONDARY",
+    currentAddress: "Rua das Flores, 123, Sao Paulo - SP",
   },
   {
-    id: 2,
+    id: "00000000-0000-4000-8000-000000000002",
     name: "Joao Santos",
-    document: "98765432100",
-    birth_date: "1984-07-21",
-    created_at: "2026-04-02T10:00:00.000Z",
+    cpf: "98765432100",
+    susCard: "898009876543210",
+    birthDate: "1984-07-21",
+    birthCity: "Campinas",
+    phone: "11988880000",
+    gender: "MALE",
+    raceColor: "WHITE",
+    educationLevel: "COMPLETE_HIGHER_EDUCATION",
+    currentAddress: "Avenida Norte, 456, Sao Paulo - SP",
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000003",
+    name: "Ana Souza",
+    cpf: "45678912300",
+    susCard: "898004567891230",
+    birthDate: "1978-11-03",
+    birthCity: "Santos",
+    phone: "11977770000",
+    gender: "FEMALE",
+    raceColor: "BLACK",
+    educationLevel: "COMPLETE_PRIMARY",
+    currentAddress: "Estrada Rural, km 7, Sao Paulo - SP",
   },
 ]
 
+// A API guarda CPF e cartão SUS só com dígitos.
+function normalizeSearch(search = "") {
+  const term = search.trim()
+
+  return /^[\d.\-\s]+$/.test(term) ? term.replace(/\D/g, "") : term
+}
+
+// A API devolve a data de nascimento com horário (1990-05-15T00:00:00.000Z).
+function toPatient(patient: Patient): Patient {
+  return { ...patient, birthDate: patient.birthDate.slice(0, 10) }
+}
+
+function listMockPatients(
+  page: number,
+  limit: number,
+  search: string
+): ApiPaginatedResponse<Patient> {
+  const term = search.toLowerCase()
+  const matches = mockPatients
+    .filter((patient) =>
+      [patient.name, patient.cpf, patient.susCard].some((value) =>
+        value.toLowerCase().includes(term)
+      )
+    )
+    .sort((left, right) => left.name.localeCompare(right.name))
+
+  return {
+    data: matches.slice((page - 1) * limit, page * limit),
+    page,
+    limit,
+    total: matches.length,
+    totalPages: Math.ceil(matches.length / limit),
+  }
+}
+
 export const patientService = {
-  async list() {
+  async list({
+    page = 1,
+    limit = DEFAULT_PAGE_SIZE,
+    search,
+  }: PatientListParams = {}): Promise<ApiPaginatedResponse<Patient>> {
+    const normalizedSearch = normalizeSearch(search)
+
     if (USE_MOCKS) {
-      return { data: mockPatients } satisfies ApiListResponse<Patient>
+      return listMockPatients(page, limit, normalizedSearch)
     }
 
-    const response = await api.get<ApiListResponse<Patient>>("/patients")
-    return response.data
+    const { data } = await api.get<ApiPaginatedResponse<Patient>>("/patients", {
+      params: {
+        page,
+        limit,
+        search: normalizedSearch || undefined,
+        // Sem o filtro, a API inclui os pacientes excluídos.
+        isActive: true,
+      },
+    })
+
+    return { ...data, data: data.data.map(toPatient) }
   },
 
-  async create(payload: PatientSchema) {
+  /** Devolve `null` se o paciente não existe. */
+  async get(id: string): Promise<Patient | null> {
+    if (USE_MOCKS) {
+      return mockPatients.find((patient) => patient.id === id) ?? null
+    }
+
+    try {
+      const { data } = await api.get<Patient>(
+        `/patients/${encodeURIComponent(id)}`
+      )
+      return toPatient(data)
+    } catch (error) {
+      // A API responde 400 quando o id não é um UUID.
+      if (
+        axios.isAxiosError(error) &&
+        (error.response?.status === 404 || error.response?.status === 400)
+      ) {
+        return null
+      }
+
+      throw error
+    }
+  },
+
+  async create(payload: PatientSchema): Promise<Patient> {
     if (USE_MOCKS) {
       const createdPatient = {
         ...payload,
-        id: mockPatients.length + 1,
-        created_at: new Date().toISOString(),
+        id: `00000000-0000-4000-8000-${String(mockPatients.length + 1).padStart(12, "0")}`,
       } satisfies Patient
 
-      mockPatients.unshift(createdPatient)
+      mockPatients.push(createdPatient)
 
       return createdPatient
     }
 
-    const response = await api.post<Patient>("/patients", payload)
-    return response.data
+    try {
+      const { data } = await api.post<Patient>("/patients", payload)
+      return toPatient(data)
+    } catch (error) {
+      const message = axios.isAxiosError<ApiErrorResponse>(error)
+        ? createErrorMessages[error.response?.data?.error ?? ""]
+        : undefined
+
+      throw message ? new Error(message) : error
+    }
   },
 }

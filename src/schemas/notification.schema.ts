@@ -17,7 +17,7 @@ const notificationTypeSlugSchema = z.custom<NotificationTypeSlug>(
 )
 
 const notificationBaseSchema = z.object({
-  patient_id: z.coerce.number().int().positive("Paciente obrigatório"),
+  patient_id: z.string().min(1, "Paciente obrigatório"),
   unit_id: z.string().min(1, "Unidade obrigatória"),
   status: z.enum(notificationStatuses),
   notification_date: z.string().min(1, "Data da notificação obrigatória"),
@@ -29,14 +29,19 @@ const notificationBaseSchema = z.object({
 // existente. A validação com patientSchema é feita no superRefine, só no modo "new".
 const notificationDraftPatientSchema = z.object({
   name: z.string(),
-  document: z.string(),
-  sus_card: z.string(),
-  birth_date: z.string(),
+  cpf: z.string(),
+  susCard: z.string(),
+  birthDate: z.string(),
+  birthCity: z.string(),
   phone: z.string(),
+  gender: z.string(),
+  raceColor: z.string(),
+  educationLevel: z.string(),
+  currentAddress: z.string(),
 })
 
 const notificationFormBaseSchema = notificationBaseSchema.extend({
-  patient_id: z.coerce.number().int().positive("Paciente obrigatório").optional(),
+  patient_id: z.string().optional(),
   patient_mode: z.enum(["existing", "new"]),
   new_patient: notificationDraftPatientSchema,
 })

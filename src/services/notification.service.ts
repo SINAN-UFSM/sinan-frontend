@@ -5,6 +5,7 @@ import {
 } from "@/lib/notification-types"
 import type { NotificationSchema } from "@/schemas/notification.schema"
 import { api } from "@/services/api"
+import { patientService } from "@/services/patient.service"
 import { unitService } from "@/services/unit.service"
 import type { ApiListResponse } from "@/types/api"
 import type {
@@ -12,16 +13,10 @@ import type {
   NotificationWithRelations,
 } from "@/types/notification"
 
-const mockPatientNames: Record<number, string> = {
-  1: "Maria Oliveira",
-  2: "Joao Santos",
-  3: "Ana Souza",
-}
-
 const mockNotifications: NotificationWithRelations[] = [
   {
     id: 1,
-    patient_id: 1,
+    patient_id: "00000000-0000-4000-8000-000000000001",
     patient_name: "Maria Oliveira",
     unit_id: "00000000-0000-4000-8000-000000000001",
     unit_name: "UBS Centro",
@@ -61,7 +56,7 @@ const mockNotifications: NotificationWithRelations[] = [
   },
   {
     id: 2,
-    patient_id: 2,
+    patient_id: "00000000-0000-4000-8000-000000000002",
     patient_name: "Joao Santos",
     unit_id: "00000000-0000-4000-8000-000000000002",
     unit_name: "UPA Norte",
@@ -92,7 +87,7 @@ const mockNotifications: NotificationWithRelations[] = [
   },
   {
     id: 3,
-    patient_id: 3,
+    patient_id: "00000000-0000-4000-8000-000000000003",
     patient_name: "Ana Souza",
     unit_id: "00000000-0000-4000-8000-000000000001",
     unit_name: "UBS Centro",
@@ -163,13 +158,13 @@ export const notificationService = {
     if (USE_MOCKS) {
       const { data: units } = await unitService.list()
       const unit = units.find((item) => item.id === payload.unit_id)
+      const patient = await patientService.get(payload.patient_id)
 
       const createdNotification = {
         ...payload,
         notification_type_id: notificationTypeId,
         id: mockNotifications.length + 1,
-        patient_name:
-          mockPatientNames[payload.patient_id] ?? `Paciente #${payload.patient_id}`,
+        patient_name: patient?.name ?? `Paciente #${payload.patient_id}`,
         unit_name: unit?.name ?? `Unidade #${payload.unit_id}`,
         notification_type: getNotificationTypeLabel(payload.notification_type_slug),
         created_at: new Date().toISOString(),
