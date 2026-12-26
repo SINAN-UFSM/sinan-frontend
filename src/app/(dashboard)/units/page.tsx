@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ROUTES } from "@/lib/constants"
+import { usePermission } from "@/hooks/use-permission"
 import { useUnits } from "@/hooks/use-units"
 import type { Unit } from "@/types/unit"
 
@@ -32,6 +33,7 @@ const columns: DataTableColumn<Unit>[] = [
 ]
 
 export default function UnitsPage() {
+  const canManage = usePermission("units:manage")
   const unitsQuery = useUnits()
 
   return (
@@ -39,12 +41,14 @@ export default function UnitsPage() {
       <PageTitle
         title="Unidades"
         action={
-          <Button asChild>
-            <Link href={`${ROUTES.units}/new`}>
-              <Plus data-icon="inline-start" />
-              Nova
-            </Link>
-          </Button>
+          canManage ? (
+            <Button asChild>
+              <Link href={`${ROUTES.units}/new`}>
+                <Plus data-icon="inline-start" />
+                Nova
+              </Link>
+            </Button>
+          ) : null
         }
       />
       <Card>

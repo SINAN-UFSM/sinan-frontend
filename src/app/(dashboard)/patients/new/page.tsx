@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation"
 
+import { RequirePermission } from "@/components/auth/require-permission"
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
 import { PatientForm } from "@/components/patients/patient-form"
@@ -23,17 +24,22 @@ export default function NewPatientPage() {
   return (
     <>
       <PageTitle title="Novo paciente" />
-      <Card>
-        <CardContent className="grid gap-4">
-          {createPatient.isError ? (
-            <ErrorAlert error={createPatient.error} />
-          ) : null}
-          <PatientForm
-            onSubmit={handleSubmit}
-            isSubmitting={createPatient.isPending}
-          />
-        </CardContent>
-      </Card>
+      <RequirePermission
+        permission="patients:manage"
+        message="Somente administradores podem cadastrar pacientes."
+      >
+        <Card>
+          <CardContent className="grid gap-4">
+            {createPatient.isError ? (
+              <ErrorAlert error={createPatient.error} />
+            ) : null}
+            <PatientForm
+              onSubmit={handleSubmit}
+              isSubmitting={createPatient.isPending}
+            />
+          </CardContent>
+        </Card>
+      </RequirePermission>
     </>
   )
 }

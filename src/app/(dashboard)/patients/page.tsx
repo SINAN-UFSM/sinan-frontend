@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ROUTES } from "@/lib/constants"
+import { usePermission } from "@/hooks/use-permission"
 import { usePatients } from "@/hooks/use-patients"
 import type { Patient } from "@/types/patient"
 
@@ -51,6 +52,7 @@ const columns: DataTableColumn<Patient>[] = [
 ]
 
 export default function PatientsPage() {
+  const canManage = usePermission("patients:manage")
   const [page, setPage] = useState(1)
   const patientsQuery = usePatients(page)
 
@@ -59,12 +61,14 @@ export default function PatientsPage() {
       <PageTitle
         title="Pacientes"
         action={
-          <Button asChild>
-            <Link href={`${ROUTES.patients}/new`}>
-              <Plus data-icon="inline-start" />
-              Novo
-            </Link>
-          </Button>
+          canManage ? (
+            <Button asChild>
+              <Link href={`${ROUTES.patients}/new`}>
+                <Plus data-icon="inline-start" />
+                Novo
+              </Link>
+            </Button>
+          ) : null
         }
       />
       <Card>

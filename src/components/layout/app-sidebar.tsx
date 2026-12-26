@@ -57,11 +57,13 @@ const dashboardNavItems: DashboardNavItem[] = [
     label: "Relatórios",
     href: ROUTES.reports,
     icon: FileText,
+    permission: "reports:read",
   },
   {
     label: "Configurações",
     href: ROUTES.settings,
     icon: Settings,
+    permission: "settings:read",
   },
 ]
 

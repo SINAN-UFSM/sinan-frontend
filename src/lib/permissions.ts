@@ -6,6 +6,8 @@ export type Permission =
   | "notifications:create"
   | "notifications:update"
   | "patients:read"
+  // Cadastro avulso (/patients/new). Quem cria notificações pode cadastrar um
+  // paciente novo no próprio formulário, sem esta permissão.
   | "patients:manage"
   | "units:read"
   | "units:manage"
