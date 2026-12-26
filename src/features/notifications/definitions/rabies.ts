@@ -164,7 +164,7 @@ const epidemiologicalSection = {
     description: "Informações sobre a exposição ao vírus rábico e antecedentes.",
     columns: 3,
     fields: [
-        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: z.string().min(1, "Data obrigatória"), defaultValue: "" },
         { name: "occupation", label: "Ocupação", kind: "text", schema: optionalTextSchema, defaultValue: "" },
 
         // Tipo de Exposição

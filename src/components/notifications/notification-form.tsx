@@ -23,6 +23,11 @@ import { useCreatePatient, usePatients } from "@/hooks/use-patients"
 import { useUnits } from "@/hooks/use-units"
 import { ufOptions } from "@/features/notifications/definitions/shared"
 import {
+  getFormDataErrors,
+  isFieldRequired,
+  type FormDataError,
+} from "@/features/notifications/validation"
+import {
   getNotificationTypeDefinition,
   notificationStatusOptions,
   notificationTypeOptions,
@@ -114,34 +119,28 @@ function getFieldSpanClass(columns: 1 | 2 | 3 = 2) {
   return "col-span-1"
 }
 
-function isFieldEmpty(field: NotificationFieldDefinition, value: unknown) {
-  if (field.kind === "checkbox") {
-    return value === undefined || value === null
-  }
-
-  if (field.kind === "number") {
-    return value === undefined || value === null || Number.isNaN(value)
-  }
-
-  return value === undefined || value === null || String(value).trim() === ""
-}
-
 function isUfTextField(field: NotificationFieldDefinition) {
   return field.kind === "text" && /\bUF\b/i.test(field.label)
 }
 
-function buildRequiredFieldErrors(
-  sections: readonly NotificationSectionDefinition[],
-  formData: Record<string, unknown>
-) {
-  return sections.flatMap((section) =>
-    section.fields
-      .filter((field) => isFieldEmpty(field, formData[field.name]))
-      .map((field) => ({
-        name: field.name,
-        label: field.label,
-      }))
-  )
+function buildFormDataErrorMessage(errors: FormDataError[]) {
+  const listLabels = (type: FormDataError["type"]) => {
+    const labels = errors
+      .filter((error) => error.type === type)
+      .map((error) => error.label)
+
+    return `${labels.slice(0, 5).join(", ")}${labels.length > 5 ? "..." : ""}`
+  }
+  const required = listLabels("required")
+  const invalid = listLabels("invalid")
+
+  return [
+    required &&
+      `Preencha todos os campos obrigatórios da ficha. Pendentes: ${required}`,
+    invalid && `Corrija os campos com valor inválido: ${invalid}`,
+  ]
+    .filter(Boolean)
+    .join("\n")
 }
 
 function formatDateForTimeline(value: string) {
@@ -527,26 +526,21 @@ export function NotificationForm({
       const selectedDefinition = getNotificationTypeDefinition(
         parsedValues.notification_type_slug
       )
-      const requiredFieldErrors = buildRequiredFieldErrors(
-        selectedDefinition.sections,
+      const formDataErrors = getFormDataErrors(
+        selectedDefinition,
         parsedValues.form_data
       )
 
       form.clearErrors("form_data")
 
-      if (requiredFieldErrors.length > 0) {
-        requiredFieldErrors.forEach((fieldError) => {
+      if (formDataErrors.length > 0) {
+        formDataErrors.forEach((fieldError) => {
           form.setError(`form_data.${fieldError.name}` as never, {
-            type: "required",
-            message: "Campo obrigatório",
+            type: fieldError.type,
+            message: fieldError.message,
           })
         })
-        setSubmitErrorMessage(
-          `Preencha todos os campos obrigatórios da ficha. Pendentes: ${requiredFieldErrors
-            .slice(0, 5)
-            .map((fieldError) => fieldError.label)
-            .join(", ")}${requiredFieldErrors.length > 5 ? "..." : ""}`
-        )
+        setSubmitErrorMessage(buildFormDataErrorMessage(formDataErrors))
         return
       }
 
@@ -821,9 +815,9 @@ export function NotificationForm({
               {definition.description}
             </p>
             <p className="mt-3 text-xs text-muted-foreground">
-              Todos os campos da ficha são obrigatórios. Campos com valor padrão
-              já vêm preenchidos automaticamente e podem ser ajustados antes do
-              envio.
+              Os campos marcados com * são obrigatórios, e alguns só passam a ser
+              conforme as respostas da ficha. Campos com valor padrão já vêm
+              preenchidos automaticamente e podem ser ajustados antes do envio.
             </p>
           </div>
         </section>
@@ -881,6 +875,9 @@ export function NotificationForm({
               {section.fields.map((field: NotificationFieldDefinition) => {
                 const name = `form_data.${field.name}` as never
                 const shouldRenderUfSelect = isUfTextField(field)
+                const label = isFieldRequired(field, formData)
+                  ? `${field.label} *`
+                  : field.label
 
                 return (
                   <div
@@ -891,7 +888,7 @@ export function NotificationForm({
                       <SelectField
                         control={form.control}
                         name={name}
-                        label={`${field.label} *`}
+                        label={label}
                         placeholder={field.placeholder}
                         options={field.options ?? ufOptions}
                       />
@@ -899,14 +896,14 @@ export function NotificationForm({
                       <TextareaField
                         control={form.control}
                         name={name}
-                        label={`${field.label} *`}
+                        label={label}
                         placeholder={field.placeholder}
                       />
                     ) : field.kind === "date" ? (
                       <DateField
                         control={form.control}
                         name={name}
-                        label={`${field.label} *`}
+                        label={label}
                       />
                     ) : field.kind === "checkbox" ? (
                       <FormField
@@ -925,7 +922,7 @@ export function NotificationForm({
                               />
                             </FormControl>
                             <FormLabel className="text-sm font-normal">
-                              {field.label} *
+                              {label}
                             </FormLabel>
                             <FormMessage />
                           </FormItem>
@@ -935,7 +932,7 @@ export function NotificationForm({
                       <InputField
                         control={form.control}
                         name={name}
-                        label={`${field.label} *`}
+                        label={label}
                         placeholder={field.placeholder}
                         type={field.kind === "number" ? "number" : "text"}
                       />
@@ -957,7 +954,7 @@ export function NotificationForm({
         </section>
 
         {submitErrorMessage ? (
-          <div className="rounded-2xl border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+          <div className="whitespace-pre-line rounded-2xl border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive">
             {submitErrorMessage}
           </div>
         ) : null}

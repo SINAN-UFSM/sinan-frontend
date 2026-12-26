@@ -395,6 +395,7 @@ const conductAndEvolutionSection = {
             kind: "date",
             schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [{ field: "case_evolution", values: ["6", "7"] }],
         },
 
         // CAT

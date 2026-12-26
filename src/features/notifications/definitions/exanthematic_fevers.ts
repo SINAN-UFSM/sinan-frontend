@@ -208,7 +208,7 @@ const sections = [
         name: "residence_city",
         label: "Município de Residência",
         kind: "text",
-        schema: z.string(),
+        schema: z.string().min(1, "Município obrigatório"),
         defaultValue: "",
       },
       {
@@ -320,7 +320,7 @@ const sections = [
         name: "dt_investigation",
         label: "Data da Investigação",
         kind: "date",
-        schema: optionalTextSchema,
+        schema: z.string().min(1, "Data obrigatória"),
         defaultValue: "",
       },
       {
@@ -770,6 +770,7 @@ const sections = [
         kind: "date",
         schema: optionalTextSchema,
         defaultValue: "",
+        requiredWhen: [{ field: "tp_case_evolution", values: ["2", "3"] }],
       },
       {
         name: "dt_closing",

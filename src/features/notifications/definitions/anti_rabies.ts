@@ -149,7 +149,7 @@ const treatmentSection = {
         { name: "expo_date", label: "Data da Exposição", kind: "date", schema: optionalTextSchema, defaultValue: "" },
         { name: "previous_treatment", label: "Antecedentes de Tratamento Anti-Rábico?", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "unknown", options: yesNoUnknownOptions },
         {
-            name: "indicated_treatment",
+            name: "previous_treatment_completion",
             label: "Se Houve antecedentes, quando foi concluído?",
             kind: "select",
             schema: optionalTextSchema,
@@ -158,7 +158,7 @@ const treatmentSection = {
                 { label: "1 - Até 90 dias", value: "1" }, { label: "2 - Após 90 dias", value: "2" },
             ],
         },
-        { name: "dose_number", label: "Nº de Doses Aplicadas", kind: "number", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dose_number", label: "Nº de Doses Aplicadas", kind: "number", schema: z.number({ error: "Número inválido" }).min(0, "Número inválido").optional(), defaultValue: undefined },
         { name: "animal_species", label: "Espécie do Animal Agressor", kind: "select", schema: z.string().min(1, "Espécie obrigatória"), defaultValue: "", options: animalSpeciesOptions },
         { name: "animal_condition", label: "Condição do Animal", kind: "select", schema: optionalTextSchema, defaultValue: "", options: animalConditionOptions },
         { name: "observable_animal", label: "Animal Passível de Observação?", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
@@ -230,7 +230,7 @@ const currentTreatmentSection = {
             ],
         },
         { name: "treatment_interruption_call", label: "Se Abandono, a Unidade procurou o Paciente?", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
-        { name: "patient_weight", label: "Peso do Paciente (Kg)", kind: "number", schema: optionalTextSchema, defaultValue: "" },
+        { name: "patient_weight", label: "Peso do Paciente (Kg)", kind: "number", schema: z.number({ error: "Número inválido" }).min(0, "Número inválido").optional(), defaultValue: undefined },
         {
             name: "type_serum",
             label: "Tipo de Soro Aplicado",
@@ -241,7 +241,7 @@ const currentTreatmentSection = {
                 { label: "1 - Heterólogo", value: "1" }, { label: "2 - Homólogo", value: "2" }, { label: "Ignorado", value: "unknown" },
             ],
         },
-        { name: "amount_serum", label: "Quantidade de Soro Aplicada", kind: "number", schema: optionalTextSchema, defaultValue: "" },
+        { name: "amount_serum", label: "Quantidade de Soro Aplicada", kind: "number", schema: z.number({ error: "Número inválido" }).min(0, "Número inválido").optional(), defaultValue: undefined },
         { name: "serum_infiltration_total", label: "Infiltração de Soro Total no Local?", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "serum_infiltration_parcial", label: "Infiltração de Soro Parcial no Local?", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         {

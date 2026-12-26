@@ -12,11 +12,6 @@ import {
 
 const optionalTextSchema = z.string().optional()
 
-const timeToCareHoursDraftSchema = z
-  .number({ error: "Informe o tempo ate o atendimento" })
-  .min(0, "Tempo inválido")
-  .optional()
-
 const timeToCareHoursSchema = z
   .number({ error: "Informe o tempo ate o atendimento" })
   .min(0, "Tempo inválido")
@@ -26,37 +21,6 @@ const antivenomAmpoulesSchema = z
   .int("Use um número inteiro de ampolas")
   .positive("Quantidade de ampolas invalida")
   .optional()
-
-function validateVenomousAnimalForm(
-  values: Record<string, unknown>,
-  ctx: z.RefinementCtx
-) {
-  const antivenomAdministered =
-    typeof values.antivenom_administered === "string"
-      ? values.antivenom_administered
-      : ""
-  const caseClassification =
-    typeof values.case_classification === "string"
-      ? values.case_classification
-      : ""
-  const antivenomAmpoules =
-    typeof values.antivenom_ampoules === "number"
-      ? values.antivenom_ampoules
-      : undefined
-
-  const requiresAmpoules =
-    antivenomAdministered === "yes" || caseClassification === "severe"
-
-  if (requiresAmpoules && !antivenomAmpoules) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ["antivenom_ampoules"],
-      message:
-        "Informe o número de ampolas quando houver soro ou o caso for grave",
-    })
-  }
-}
-
 
 // -----------------------------------------------------------------------------
 // 1. DADOS GERAIS (Campos 1 a 7)
@@ -389,7 +353,7 @@ const investigationInfoSection = {
       name: "time_to_care_hours",
       label: "Tempo Decorrido Picada/Atendimento(horas)", //Tempo ate o atendimento 
       kind: "number",
-      schema: timeToCareHoursDraftSchema,
+      schema: timeToCareHoursSchema,
       defaultValue: undefined,
     },
     {
@@ -642,6 +606,7 @@ const treatmentSection = {
       kind: "number",
       schema: antivenomAmpoulesSchema,
       defaultValue: undefined,
+      requiredWhen: [{ field: "serotherapy", values: ["yes"] }],
     },
     {
       name: "local_complications",
@@ -771,6 +736,7 @@ const conclusionSection = {
       kind: "date",
       schema: optionalTextSchema,
       defaultValue: "",
+      requiredWhen: [{ field: "case_evolution", values: ["2", "3"] }],
     },
     {
       name: "end_date",
@@ -808,12 +774,4 @@ export const venomousAnimalNotificationDefinition = defineNotificationType({
   description:
     "Formulário com dados do acidente, manifestações clínicas, tratamento e evolução.",
   sections,
-  buildDraftFormSchema: (baseSchema) =>
-    baseSchema.superRefine(validateVenomousAnimalForm),
-  buildFormSchema: (baseSchema) =>
-    baseSchema
-      .extend({
-        time_to_care_hours: timeToCareHoursSchema,
-      })
-      .superRefine(validateVenomousAnimalForm),
 })

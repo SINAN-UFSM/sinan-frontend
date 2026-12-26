@@ -122,7 +122,7 @@ const epidemiologicalSection = {
     description: "Viagens, vacinação, infecções prévias, transfusão e exposição a animais.",
     columns: 3,
     fields: [
-        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: z.string().min(1, "Data obrigatória"), defaultValue: "" },
         { name: "occupation", label: "Ocupação", kind: "text", schema: optionalTextSchema, defaultValue: "" },
 
         // Viagem
@@ -380,7 +380,7 @@ const conclusionSection = {
                 { label: "9 - Ignorado", value: "9" },
             ],
         },
-        { name: "dt_death", label: "Data do Óbito", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_death", label: "Data do Óbito", kind: "date", schema: optionalTextSchema, defaultValue: "", requiredWhen: [{ field: "case_evolution", values: ["2", "3"] }] },
         { name: "dt_closing", label: "Data do Encerramento", kind: "date", schema: optionalTextSchema, defaultValue: "" },
     ],
 } satisfies NotificationSectionDefinition;

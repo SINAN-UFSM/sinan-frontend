@@ -109,8 +109,8 @@ const attendanceDataSection = {
             name: "nu_attendances_until_suspicion",
             label: "Nº de Atendimentos até suspeição",
             kind: "number",
-            schema: optionalTextSchema,
-            defaultValue: "",
+            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido").optional(),
+            defaultValue: undefined,
         },
         {
             name: "dt_clinical_suspicion",
@@ -559,8 +559,8 @@ const transmissionSourceSection = {
             name: "nu_people_consumed_food",
             label: "Nº de pessoas que consumiram",
             kind: "number",
-            schema: optionalTextSchema,
-            defaultValue: "",
+            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido").optional(),
+            defaultValue: undefined,
         }
     ]
 } satisfies NotificationSectionDefinition;
@@ -639,15 +639,15 @@ const complementaryExamsSection = {
             name: "nu_cerebrospinal_fluid_cells",
             label: "Líquor: Células/mm³",
             kind: "number",
-            schema: optionalTextSchema,
-            defaultValue: "",
+            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido").optional(),
+            defaultValue: undefined,
         },
         {
             name: "nu_cerebrospinal_fluid_protein",
             label: "Líquor: Proteínas mg%",
             kind: "number",
-            schema: optionalTextSchema,
-            defaultValue: "",
+            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido").optional(),
+            defaultValue: undefined,
         },
         {
             name: "st_electroneuromyography",
@@ -1042,6 +1042,7 @@ const conclusionSection = {
             kind: "date",
             schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [{ field: "tp_case_evolution", values: ["2", "3"] }],
         },
         {
             name: "dt_closing",

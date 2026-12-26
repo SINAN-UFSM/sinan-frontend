@@ -125,7 +125,7 @@ const sections = [
         name: "dt_investigation",
         label: "Data da Investigação",
         kind: "date",
-        schema: optionalTextSchema,
+        schema: z.string().min(1, "Data obrigatória"),
         defaultValue: "",
       },
       {
@@ -401,6 +401,7 @@ const sections = [
         kind: "date",
         schema: optionalTextSchema,
         defaultValue: "",
+        requiredWhen: [{ field: "tp_case_evolution", values: ["3", "4"] }],
       },
       {
         name: "dt_closure",

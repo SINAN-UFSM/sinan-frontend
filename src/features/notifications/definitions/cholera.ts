@@ -91,7 +91,7 @@ const complementarySection = {
     description: "Investigação epidemiológica e histórico de contatos.",
     columns: 2,
     fields: [
-        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: z.string().min(1, "Data obrigatória"), defaultValue: "" },
         { name: "occupation", label: "Ocupação", kind: "text", schema: optionalTextSchema, defaultValue: "" },
         {
             name: "tp_contact_suspect",
@@ -134,7 +134,7 @@ const symptomsSection = {
     description: "Manifestações clínicas observadas no paciente.",
     columns: 3,
     fields: [
-        { name: "dt_first_symptoms", label: "Data dos Primeiros Sintomas", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_first_symptoms", label: "Data dos Primeiros Sintomas", kind: "date", schema: z.string().min(1, "Data obrigatória"), defaultValue: "" },
         { name: "st_symptoms_asymptomatic", label: "Assintomático", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "st_symptoms_fever", label: "Febre", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "st_symptoms_abdominal_pain", label: "Dor Abdominal", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
@@ -353,7 +353,7 @@ const conclusionSection = {
                 { label: "3 - Óbito por outras causas", value: "3" }, { label: "Ignorado", value: "unknown" },
             ],
         },
-        { name: "dt_death", label: "Data do Óbito", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_death", label: "Data do Óbito", kind: "date", schema: optionalTextSchema, defaultValue: "", requiredWhen: [{ field: "tp_case_evolution", values: ["2", "3"] }] },
         { name: "dt_closing", label: "Data do Encerramento", kind: "date", schema: optionalTextSchema, defaultValue: "" },
         { name: "additional_observations", label: "Informações Complementares e Observações (Deslocamentos/Alimentos)", kind: "text", schema: optionalTextSchema, defaultValue: "" },
     ],

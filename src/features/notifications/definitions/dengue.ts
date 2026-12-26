@@ -93,7 +93,7 @@ const clinicalSection = {
     description: "Sinais clínicos, ocupação e doenças pré-existentes.",
     columns: 3,
     fields: [
-        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: z.string().min(1, "Data obrigatória"), defaultValue: "" },
         { name: "occupation", label: "Ocupação", kind: "text", schema: optionalTextSchema, defaultValue: "" },
         // Sinais clínicos (Usando yesNoOptions do shared)
         { name: "st_fever", label: "Febre", kind: "select", schema: optionalTextSchema, defaultValue: "", options: yesNoOptions },
@@ -292,7 +292,7 @@ const conclusionSection = {
                 { label: "Ignorado", value: "unknown" },
             ],
         },
-        { name: "dt_death", label: "Data do Óbito", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_death", label: "Data do Óbito", kind: "date", schema: optionalTextSchema, defaultValue: "", requiredWhen: [{ field: "tp_evolution", values: ["2", "3", "4"] }] },
         { name: "dt_closing", label: "Data do Encerramento", kind: "date", schema: optionalTextSchema, defaultValue: "" },
         { name: "additional_observations", label: "Informações Complementares e Observações Adicionais", kind: "text", schema: optionalTextSchema, defaultValue: "" },
     ],

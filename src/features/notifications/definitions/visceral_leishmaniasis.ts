@@ -524,8 +524,8 @@ const treatmentSection = {
             name: "patient_weight_kg",
             label: "Peso (Kg)",
             kind: "number",
-            schema: z.string().min(1, "Campo obrigatório"),
-            defaultValue: "",
+            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido"),
+            defaultValue: undefined,
         },
         {
             name: "prescribed_dose_sb5",
@@ -543,8 +543,8 @@ const treatmentSection = {
             name: "total_vials_prescribed",
             label: "Nº Total de Ampolas Prescritas",
             kind: "number",
-            schema: z.string().min(1, "Campo obrigatório"),
-            defaultValue: "",
+            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido"),
+            defaultValue: undefined,
         },
         {
             name: "rescue_drug",
@@ -670,8 +670,9 @@ const conclusionSection = {
             name: "death_date",
             label: "Data do Óbito",
             kind: "date",
-            schema: z.string().min(2, "Data obrigatória"),
+            schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [{ field: "case_evolution", values: ["3", "4"] }],
         },
         {
             name: "final_date",
