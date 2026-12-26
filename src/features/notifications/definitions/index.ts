@@ -27,6 +27,7 @@ import { dengueChikungunyaNotificationDefinition } from "@/features/notification
 import { epizootyNotificationDefinition } from "@/features/notifications/definitions/epizooty"
 import { schistosomiasisNotificationDefinition } from "@/features/notifications/definitions/schistosomiasis"
 import { spottedFeverNotificationDefinition } from "@/features/notifications/definitions/spotted_fever"
+import { accidentalTetanusNotificationDefinition } from "@/features/notifications/definitions/accidental_tetanus"
 import { malariaNotificationDefinition } from "@/features/notifications/definitions/malaria"
 import { yellowFeverNotificationDefinition } from "@/features/notifications/definitions/yellow_fever"
 import { westNileFeverNotificationDefinition } from "@/features/notifications/definitions/west_nile_fever"
@@ -71,6 +72,7 @@ export {
   exogenousPoisoningNotificationDefinition,
   schistosomiasisNotificationDefinition,
   spottedFeverNotificationDefinition,
+  accidentalTetanusNotificationDefinition,
   malariaNotificationDefinition,
   hantavirusNotificationDefinition,
   leprosyNotificationDefinition,
@@ -130,6 +132,7 @@ export const notificationTypeDefinitionList = [
   epizootyNotificationDefinition,
   schistosomiasisNotificationDefinition,
   spottedFeverNotificationDefinition,
+  accidentalTetanusNotificationDefinition,
   malariaNotificationDefinition,
   yellowFeverNotificationDefinition,
   westNileFeverNotificationDefinition,
@@ -184,6 +187,7 @@ export const notificationTypeDefinitions = {
   epizooty: epizootyNotificationDefinition,
   schistosomiasis: schistosomiasisNotificationDefinition,
   spotted_fever: spottedFeverNotificationDefinition,
+  accidental_tetanus: accidentalTetanusNotificationDefinition,
   malaria: malariaNotificationDefinition,
   yellow_fever: yellowFeverNotificationDefinition,
   west_nile_fever: westNileFeverNotificationDefinition,
