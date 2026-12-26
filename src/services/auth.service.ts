@@ -33,7 +33,11 @@ export const authService = {
     let tokens: AuthTokens
 
     try {
-      const response = await api.post<AuthTokens>("/auth/login", credentials)
+      const response = await api.post<AuthTokens>(
+        "/auth/login",
+        credentials,
+        { skipAuthRefresh: true }
+      )
       tokens = response.data
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 401) {
@@ -47,6 +51,7 @@ export const authService = {
       // A sessão só é salva depois, então o token vai explícito aqui.
       const { data: user } = await api.get<User>("/auth/me", {
         headers: { Authorization: `Bearer ${tokens.token}` },
+        skipAuthRefresh: true,
       })
 
       return { ...tokens, user } satisfies AuthResponse
