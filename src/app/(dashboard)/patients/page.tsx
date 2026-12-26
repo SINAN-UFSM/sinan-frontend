@@ -1,11 +1,13 @@
 "use client"
 
 import Link from "next/link"
+import { useState } from "react"
 import { Plus } from "lucide-react"
 
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
 import { DataTable, type DataTableColumn } from "@/components/tables/data-table"
+import { TablePagination } from "@/components/tables/table-pagination"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -37,19 +39,20 @@ const columns: DataTableColumn<Patient>[] = [
     className: "text-right",
   },
   {
-    key: "document",
-    header: "Documento",
-    cell: (row) => row.document ?? "-",
+    key: "cpf",
+    header: "CPF",
+    cell: (row) => row.cpf,
   },
   {
     key: "phone",
     header: "Telefone",
-    cell: (row) => row.phone ?? "-",
+    cell: (row) => row.phone,
   },
 ]
 
 export default function PatientsPage() {
-  const patientsQuery = usePatients()
+  const [page, setPage] = useState(1)
+  const patientsQuery = usePatients(page)
 
   return (
     <>
@@ -76,11 +79,20 @@ export default function PatientsPage() {
           {patientsQuery.isPending ? (
             <Skeleton className="h-32 w-full" />
           ) : patientsQuery.data ? (
-            <DataTable
-              data={patientsQuery.data.data}
-              columns={columns}
-              getRowKey={(row) => row.id}
-            />
+            <>
+              <DataTable
+                data={patientsQuery.data.data}
+                columns={columns}
+                getRowKey={(row) => row.id}
+              />
+              <TablePagination
+                page={patientsQuery.data.page}
+                totalPages={patientsQuery.data.totalPages}
+                total={patientsQuery.data.total}
+                onPageChange={setPage}
+                disabled={patientsQuery.isPlaceholderData}
+              />
+            </>
           ) : null}
         </CardContent>
       </Card>

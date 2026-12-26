@@ -5,10 +5,12 @@ import { ClipboardList, Save, Search, UserPlus } from "lucide-react"
 import * as React from "react"
 import { useForm, useWatch, type Resolver } from "react-hook-form"
 
+import { ErrorAlert } from "@/components/feedback/error-alert"
 import { DateField } from "@/components/forms/date-field"
 import { InputField } from "@/components/forms/input-field"
 import { SelectField } from "@/components/forms/select-field"
 import { TextareaField } from "@/components/forms/textarea-field"
+import { PatientFields } from "@/components/patients/patient-fields"
 import { Button } from "@/components/ui/button"
 import {
   Form,
@@ -19,7 +21,8 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
-import { useCreatePatient, usePatients } from "@/hooks/use-patients"
+import { useDebouncedValue } from "@/hooks/use-debounced-value"
+import { useCreatePatient, usePatientSearch } from "@/hooks/use-patients"
 import { useUnits } from "@/hooks/use-units"
 import { ufOptions } from "@/features/notifications/definitions/shared"
 import {
@@ -49,14 +52,18 @@ import type { Patient } from "@/types/patient"
 import type { Unit } from "@/types/unit"
 
 const defaultNotificationType = "aids" satisfies NotificationTypeSlug
-const emptyPatients: Patient[] = []
 const emptyUnits: Unit[] = []
 const emptyNewPatient: NotificationFormSchema["new_patient"] = {
   name: "",
-  document: "",
-  sus_card: "",
-  birth_date: "",
+  cpf: "",
+  susCard: "",
+  birthDate: "",
+  birthCity: "",
   phone: "",
+  gender: "",
+  raceColor: "",
+  educationLevel: "",
+  currentAddress: "",
 }
 
 type AidsPatientSnapshot = {
@@ -87,8 +94,8 @@ function buildFormDataDefaults(
     return {
       ...defaults,
       patient_name: patient.name,
-      patient_cpf: patient.document ?? "",
-      patient_birth_date: patient.birth_date ?? "",
+      patient_cpf: patient.cpf,
+      patient_birth_date: patient.birthDate,
     }
   }
 
@@ -175,7 +182,7 @@ function buildTimelineItems({
   formData: Record<string, unknown>
 }) {
   const items: TimelineItem[] = []
-  const patientBirthDate = selectedPatient?.birth_date ?? newPatientBirthDate
+  const patientBirthDate = selectedPatient?.birthDate ?? newPatientBirthDate
 
   if (isDateValue(patientBirthDate)) {
     items.push({
@@ -228,23 +235,6 @@ function buildTimelineItems({
     .sort((left, right) => left.date.localeCompare(right.date))
 }
 
-function matchesPatientSearch(patient: Patient, searchTerm: string) {
-  const normalizedSearch = searchTerm.trim().toLowerCase()
-
-  if (!normalizedSearch) {
-    return true
-  }
-
-  const normalizedDocumentSearch = searchTerm.replace(/\D/g, "")
-  const patientDocument = (patient.document ?? "").replace(/\D/g, "")
-
-  return (
-    patient.name.toLowerCase().includes(normalizedSearch) ||
-    (normalizedDocumentSearch.length > 0 &&
-      patientDocument.includes(normalizedDocumentSearch))
-  )
-}
-
 function buildPatientSnapshot(patient?: Patient): AidsPatientSnapshot | null {
   if (!patient) {
     return null
@@ -252,22 +242,22 @@ function buildPatientSnapshot(patient?: Patient): AidsPatientSnapshot | null {
 
   return {
     patient_name: patient.name,
-    patient_cpf: patient.document ?? "",
-    patient_birth_date: patient.birth_date ?? "",
+    patient_cpf: patient.cpf,
+    patient_birth_date: patient.birthDate,
   }
 }
 
 function buildNewPatientSnapshot(
   patient: {
     name: string
-    document: string
-    birth_date: string
+    cpf: string
+    birthDate: string
   }
 ): AidsPatientSnapshot {
   return {
     patient_name: patient.name,
-    patient_cpf: patient.document,
-    patient_birth_date: patient.birth_date,
+    patient_cpf: patient.cpf,
+    patient_birth_date: patient.birthDate,
   }
 }
 
@@ -318,18 +308,21 @@ export function NotificationForm({
   onSubmit,
   isSubmitting,
 }: NotificationFormProps) {
-  const patientsQuery = usePatients()
   const createPatient = useCreatePatient()
   const unitsQuery = useUnits()
-  const patients = patientsQuery.data?.data ?? emptyPatients
   const units = unitsQuery.data?.data ?? emptyUnits
   const [patientSearch, setPatientSearch] = React.useState("")
   const [submitErrorMessage, setSubmitErrorMessage] = React.useState<
     string | null
   >(null)
-  const [createdInlinePatient, setCreatedInlinePatient] =
-    React.useState<Patient | null>(null)
-  const deferredPatientSearch = React.useDeferredValue(patientSearch)
+  const [pickedPatient, setPickedPatient] = React.useState<Patient | null>(
+    null
+  )
+  const patientSearchTerm = patientSearch.trim()
+  const debouncedPatientSearch = useDebouncedValue(patientSearchTerm)
+  const patientSearchQuery = usePatientSearch(debouncedPatientSearch)
+  const isSearchingPatients =
+    patientSearchTerm !== debouncedPatientSearch || patientSearchQuery.isPending
   const lastSyncedPatientSnapshotRef =
     React.useRef<AidsPatientSnapshot | null>(null)
 
@@ -383,24 +376,18 @@ export function NotificationForm({
     name: "form_data",
   })
   const newPatientName = newPatient?.name ?? ""
-  const newPatientDocument = newPatient?.document ?? ""
-  const newPatientBirthDate = newPatient?.birth_date ?? ""
+  const newPatientCpf = newPatient?.cpf ?? ""
+  const newPatientBirthDate = newPatient?.birthDate ?? ""
 
   const selectedPatient =
-    patients.find((patient) => patient.id === selectedPatientId) ??
-    (createdInlinePatient && createdInlinePatient.id === selectedPatientId
-      ? createdInlinePatient
-      : undefined)
+    pickedPatient && pickedPatient.id === selectedPatientId
+      ? pickedPatient
+      : undefined
 
   const definition = getNotificationTypeDefinition(
     selectedType ?? defaultNotificationType
   )
-  const normalizedPatientSearch = deferredPatientSearch.trim()
-  const filteredPatients = normalizedPatientSearch
-    ? patients
-      .filter((patient) => matchesPatientSearch(patient, normalizedPatientSearch))
-      .slice(0, 8)
-    : []
+  const foundPatients = patientSearchQuery.data?.data ?? []
   const timelineItems = buildTimelineItems({
     selectedPatient,
     newPatientBirthDate,
@@ -438,8 +425,8 @@ export function NotificationForm({
         ? buildPatientSnapshot(selectedPatient)
         : buildNewPatientSnapshot({
           name: newPatientName,
-          document: newPatientDocument,
-          birth_date: newPatientBirthDate,
+          cpf: newPatientCpf,
+          birthDate: newPatientBirthDate,
         })
 
     if (!nextSnapshot) {
@@ -466,7 +453,7 @@ export function NotificationForm({
     selectedType,
     patientMode,
     newPatientBirthDate,
-    newPatientDocument,
+    newPatientCpf,
     newPatientName,
     form,
   ])
@@ -506,6 +493,7 @@ export function NotificationForm({
 
   function handlePatientSelect(patient: Patient) {
     setSubmitErrorMessage(null)
+    setPickedPatient(patient)
     form.setValue("patient_id", patient.id, {
       shouldDirty: true,
       shouldValidate: true,
@@ -552,7 +540,7 @@ export function NotificationForm({
         )
 
         patientId = createdPatient.id
-        setCreatedInlinePatient(createdPatient)
+        setPickedPatient(createdPatient)
         form.setValue("patient_id", createdPatient.id, {
           shouldDirty: true,
           shouldValidate: false,
@@ -647,14 +635,8 @@ export function NotificationForm({
                       onChange={(event) => setPatientSearch(event.currentTarget.value)}
                       placeholder="Digite nome ou CPF do paciente"
                       className="pl-9"
-                      disabled={patientsQuery.isPending}
                     />
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    {patientsQuery.isPending
-                      ? "Carregando pacientes..."
-                      : "A busca usa os pacientes já carregados na tela."}
-                  </p>
                 </div>
 
                 {selectedPatient ? (
@@ -663,18 +645,31 @@ export function NotificationForm({
                       Paciente selecionado: {selectedPatient.name}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      CPF: {selectedPatient.document || "Não informado"}
+                      CPF: {selectedPatient.cpf}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      Nascimento: {selectedPatient.birth_date || "Não informado"}
+                      Nascimento: {formatDateForTimeline(selectedPatient.birthDate)}
                     </p>
                   </div>
                 ) : null}
 
-                {normalizedPatientSearch ? (
-                  filteredPatients.length > 0 ? (
+                {patientSearchTerm ? (
+                  isSearchingPatients ? (
+                    <p
+                      className="text-sm text-muted-foreground"
+                      role="status"
+                    >
+                      Buscando pacientes...
+                    </p>
+                  ) : patientSearchQuery.isError ? (
+                    <ErrorAlert
+                      error={patientSearchQuery.error}
+                      onRetry={() => patientSearchQuery.refetch()}
+                      isRetrying={patientSearchQuery.isFetching}
+                    />
+                  ) : foundPatients.length > 0 ? (
                     <div className="grid gap-2">
-                      {filteredPatients.map((patient) => (
+                      {foundPatients.map((patient) => (
                         <button
                           key={patient.id}
                           type="button"
@@ -685,7 +680,7 @@ export function NotificationForm({
                             {patient.name}
                           </span>
                           <span className="text-sm text-muted-foreground">
-                            CPF: {patient.document || "Não informado"}
+                            CPF: {patient.cpf}
                           </span>
                         </button>
                       ))}
@@ -721,37 +716,10 @@ export function NotificationForm({
                   automaticamente antes do envio da notificação.
                 </p>
 
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                  <InputField
-                    control={form.control}
-                    name={"new_patient.name"}
-                    label="Nome"
-                    placeholder="Nome completo"
-                  />
-                  <InputField
-                    control={form.control}
-                    name={"new_patient.document"}
-                    label="CPF"
-                    placeholder="00000000000"
-                  />
-                  <InputField
-                    control={form.control}
-                    name={"new_patient.sus_card"}
-                    label="Cartão SUS"
-                    placeholder="000000000000000"
-                  />
-                  <DateField
-                    control={form.control}
-                    name={"new_patient.birth_date"}
-                    label="Nascimento"
-                  />
-                  <InputField
-                    control={form.control}
-                    name={"new_patient.phone"}
-                    label="Telefone"
-                    placeholder="(00) 00000-0000"
-                  />
-                </div>
+                <PatientFields
+                  control={form.control}
+                  parentName="new_patient"
+                />
               </div>
             )}
           </div>
@@ -965,7 +933,6 @@ export function NotificationForm({
           disabled={
             isSubmitting ||
             createPatient.isPending ||
-            patientsQuery.isPending ||
             unitsQuery.isPending
           }
         >

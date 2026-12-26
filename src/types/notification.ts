@@ -17,7 +17,7 @@ export const notificationTypeSlugs = Object.keys(
 ) as NotificationTypeSlug[]
 
 type NotificationBaseFields = {
-  patient_id: number
+  patient_id: string
   unit_id: string
   status: NotificationStatus
   notification_date: string

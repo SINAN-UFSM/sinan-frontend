@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 import { CalendarDays, FileText, User } from "lucide-react"
 
+import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
 import {
   Card,
@@ -18,8 +19,13 @@ import {
   formatNotificationDate,
   getNotificationTypeDefinition,
 } from "@/lib/notification-types"
+import {
+  educationLevelLabels,
+  genderLabels,
+  raceColorLabels,
+} from "@/lib/patient-options"
 import { useNotifications } from "@/hooks/use-notifications"
-import { usePatients } from "@/hooks/use-patients"
+import { usePatient } from "@/hooks/use-patients"
 import type {
   NotificationTypeSlug,
   NotificationWithRelations,
@@ -124,15 +130,9 @@ function buildPatientTimeline(
   const items: PatientTimelineItem[] = []
 
   addTimelineItem(items, {
-    date: patient.birth_date,
+    date: patient.birthDate,
     title: "Nascimento",
     description: "Cadastro do paciente",
-  })
-
-  addTimelineItem(items, {
-    date: patient.created_at,
-    title: "Paciente cadastrado",
-    description: "Registro administrativo",
   })
 
   notifications.forEach((notification) => {
@@ -155,19 +155,17 @@ function buildPatientTimeline(
 
 export default function PatientDetailsPage() {
   const params = useParams<{ id: string }>()
-  const patientId = Number(params.id)
-  const patientsQuery = usePatients()
+  const patientQuery = usePatient(params.id)
   const notificationsQuery = useNotifications()
-  const patients = patientsQuery.data?.data ?? []
   const notifications = notificationsQuery.data?.data ?? []
-  const patient = patients.find((item) => item.id === patientId)
+  const patient = patientQuery.data
   const patientNotifications = notifications.filter(
-    (notification) => notification.patient_id === patientId
+    (notification) => notification.patient_id === params.id
   )
   const timelineItems = patient
     ? buildPatientTimeline(patient, patientNotifications)
     : []
-  const isLoading = patientsQuery.isPending || notificationsQuery.isPending
+  const isLoading = patientQuery.isPending || notificationsQuery.isPending
 
   if (isLoading) {
     return (
@@ -177,6 +175,19 @@ export default function PatientDetailsPage() {
           <Skeleton className="h-32 w-full" />
           <Skeleton className="h-72 w-full" />
         </div>
+      </>
+    )
+  }
+
+  if (patientQuery.isError) {
+    return (
+      <>
+        <PageTitle title="Paciente" />
+        <ErrorAlert
+          error={patientQuery.error}
+          onRetry={() => patientQuery.refetch()}
+          isRetrying={patientQuery.isFetching}
+        />
       </>
     )
   }
@@ -215,46 +226,52 @@ export default function PatientDetailsPage() {
           <CardContent>
             <dl className="grid gap-3 text-sm">
               <div className="grid gap-1">
-                <dt className="text-muted-foreground">Documento</dt>
-                <dd className="font-medium">{patient.document ?? "-"}</dd>
+                <dt className="text-muted-foreground">CPF</dt>
+                <dd className="font-medium">{patient.cpf}</dd>
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Cartão SUS</dt>
-                <dd className="font-medium">{patient.sus_card ?? "-"}</dd>
+                <dd className="font-medium">{patient.susCard}</dd>
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Nascimento</dt>
                 <dd className="font-medium">
-                  {formatNotificationDate(patient.birth_date)}
+                  {formatNotificationDate(patient.birthDate)}
                 </dd>
               </div>
               <div className="grid gap-1">
-                <dt className="text-muted-foreground">Cidade de Nascimento</dt>
-                <dd className="font-medium">{patient.birth_city ?? "-"}</dd>
+                <dt className="text-muted-foreground">Cidade de nascimento</dt>
+                <dd className="font-medium">{patient.birthCity}</dd>
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Telefone</dt>
-                <dd className="font-medium">{patient.phone ?? "-"}</dd>
+                <dd className="font-medium">{patient.phone}</dd>
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Endereço</dt>
-                <dd className="font-medium">{patient.current_address ?? "-"}</dd>
+                <dd className="font-medium">{patient.currentAddress}</dd>
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Gênero</dt>
-                <dd className="font-medium">{patient.gender ?? "-"}</dd>
+                <dd className="font-medium">{genderLabels[patient.gender]}</dd>
               </div>
               <div className="grid gap-1">
-                <dt className="text-muted-foreground">Raça/Cor</dt>
-                <dd className="font-medium">{patient.race_color ?? "-"}</dd>
+                <dt className="text-muted-foreground">Raça/cor</dt>
+                <dd className="font-medium">{raceColorLabels[patient.raceColor]}</dd>
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Escolaridade</dt>
-                <dd className="font-medium">{patient.education_level ?? "-"}</dd>
+                <dd className="font-medium">
+                  {educationLevelLabels[patient.educationLevel]}
+                </dd>
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Notificações</dt>
-                <dd className="font-medium">{patientNotifications.length}</dd>
+                <dd className="font-medium">
+                  {notificationsQuery.isError
+                    ? "-"
+                    : patientNotifications.length}
+                </dd>
               </div>
             </dl>
           </CardContent>
@@ -316,7 +333,13 @@ export default function PatientDetailsPage() {
           <CardDescription>Fichas registradas para este paciente.</CardDescription>
         </CardHeader>
         <CardContent>
-          {patientNotifications.length > 0 ? (
+          {notificationsQuery.isError ? (
+            <ErrorAlert
+              error={notificationsQuery.error}
+              onRetry={() => notificationsQuery.refetch()}
+              isRetrying={notificationsQuery.isFetching}
+            />
+          ) : patientNotifications.length > 0 ? (
             <div className="grid gap-3">
               {patientNotifications.map((notification) => (
                 <Link
