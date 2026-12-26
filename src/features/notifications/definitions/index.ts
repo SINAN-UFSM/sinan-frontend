@@ -20,6 +20,7 @@ import { dtaOutbreakNotificationDefinition } from "@/features/notifications/defi
 import { typhoidFeverNotificationDefinition } from "@/features/notifications/definitions/typhoid_fever"
 import { congenitalSyphilisNotificationDefinition } from "@/features/notifications/definitions/congenital_syphilis"
 import { leptospirosisNotificationDefinition } from "@/features/notifications/definitions/leptospirosis"
+import { tuberculosisNotificationDefinition } from "@/features/notifications/definitions/tuberculosis"
 import { pregnantSyphilisNotificationDefinition } from "@/features/notifications/definitions/pregnant_syphilis"
 import { pregnantHivNotificationDefinition } from "@/features/notifications/definitions/pregnant_hiv"
 import { congenitalRubellaNotificationDefinition } from "@/features/notifications/definitions/congenital_rubella"
@@ -65,6 +66,7 @@ export {
   congenitalRubellaNotificationDefinition,
   congenitalSyphilisNotificationDefinition,
   leptospirosisNotificationDefinition,
+  tuberculosisNotificationDefinition,
   dengueChikungunyaNotificationDefinition,
   dtaOutbreakNotificationDefinition,
   typhoidFeverNotificationDefinition,
@@ -130,6 +132,7 @@ export const notificationTypeDefinitionList = [
   typhoidFeverNotificationDefinition,
   congenitalSyphilisNotificationDefinition,
   leptospirosisNotificationDefinition,
+  tuberculosisNotificationDefinition,
   pregnantSyphilisNotificationDefinition,
   pregnantHivNotificationDefinition,
   congenitalRubellaNotificationDefinition,
@@ -187,6 +190,7 @@ export const notificationTypeDefinitions = {
   typhoid_fever: typhoidFeverNotificationDefinition,
   "sifilis-congenita": congenitalSyphilisNotificationDefinition,
   leptospirosis: leptospirosisNotificationDefinition,
+  tuberculosis: tuberculosisNotificationDefinition,
   "sifilis-gestante": pregnantSyphilisNotificationDefinition,
   pregnant_hiv: pregnantHivNotificationDefinition,
   "rubeola-congenita": congenitalRubellaNotificationDefinition,
