@@ -336,7 +336,7 @@ const epidemiologicalbackgroundSection = {
             name: "serological_control",
             label: "Existência de Controle Sorológico na Unidade de Hemoterapia",
             kind: "select",
-            schema: z.string().min(2, "Campo Obrigatório"),
+            schema: z.string().min(1, "Campo Obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Sim", value: "1" },
@@ -349,7 +349,7 @@ const epidemiologicalbackgroundSection = {
             name: "contact_material_cruzi",
             label: "Manipulação/Contato de Material com T. cruzi",
             kind: "select",
-            schema: z.string().min(2, "Campo Obrigatório"),
+            schema: z.string().min(1, "Campo Obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Sim", value: "1" },
@@ -362,7 +362,7 @@ const epidemiologicalbackgroundSection = {
             name: "mother_hagas_disease",
             label: "Menor ou igual a 9 meses de idade: Mãe com Infecção Chagásica",
             kind: "select",
-            schema: z.string().min(2, "Campo Obrigatório"),
+            schema: z.string().min(1, "Campo Obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Sim", value: "1" },
@@ -838,8 +838,8 @@ const treatmentSection = {
             name: "treatment_duration_days",
             label: "Tempo de Tratamento (em dias)",
             kind: "number",
-            schema:  z.string().min(1, "Número obrigatório"),
-            defaultValue: "",
+            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido"),
+            defaultValue: undefined,
         }
     ],    
     
@@ -961,8 +961,9 @@ const conclusionSection = {
             name: "death_date",
             label: "Data do Óbito",
             kind: "date",
-            schema: z.string().min(1, "Data obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [{ field: "case_evolution", values: ["2", "3"] }],
         },
         {
             name: "probable_infection_mode",

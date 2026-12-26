@@ -112,7 +112,7 @@ const sections = [
         name: "occurrence_city",
         label: "Município de Ocorrência",
         kind: "text",
-        schema: z.string(),
+        schema: z.string().min(1, "Município obrigatório"),
         defaultValue: "",
       },
       {

@@ -147,7 +147,7 @@ const sections = [
         name: "occurrence_city",
         label: "Município de Residência / Ocorrência",
         kind: "text",
-        schema: z.string(),
+        schema: z.string().min(1, "Município obrigatório"),
         defaultValue: "",
       },
       {
@@ -259,7 +259,7 @@ const sections = [
         name: "dt_investigation",
         label: "Data da Investigação",
         kind: "date",
-        schema: optionalTextSchema,
+        schema: z.string().min(1, "Data obrigatória"),
         defaultValue: "",
       },
       {

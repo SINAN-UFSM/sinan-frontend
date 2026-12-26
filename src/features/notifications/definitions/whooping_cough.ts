@@ -91,7 +91,7 @@ const complementarySection = {
     description: "Investigação epidemiológica e histórico vacinal.",
     columns: 2,
     fields: [
-        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: z.string().min(1, "Data obrigatória"), defaultValue: "" },
         { name: "occupation", label: "Ocupação", kind: "text", schema: optionalTextSchema, defaultValue: "" },
         { name: "st_sentinel_unit", label: "A Unidade Notificante é Sentinela?", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         {
@@ -136,7 +136,7 @@ const symptomsSection = {
     description: "Manifestações clínicas e possíveis complicações da doença.",
     columns: 3,
     fields: [
-        { name: "dt_first_symptoms", label: "Data dos Primeiros Sintomas", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_first_symptoms", label: "Data dos Primeiros Sintomas", kind: "date", schema: z.string().min(1, "Data obrigatória"), defaultValue: "" },
         { name: "dt_cough_onset", label: "Data do Início da Tosse", kind: "date", schema: optionalTextSchema, defaultValue: "" },
         { name: "st_symptom_cough", label: "Tosse", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "st_symptom_cyanosis", label: "Cianose", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
@@ -282,7 +282,7 @@ const conclusionSection = {
                 { label: "3 - Óbito por outras causas", value: "3" }, { label: "Ignorado", value: "unknown" },
             ],
         },
-        { name: "dt_death", label: "Data do Óbito", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_death", label: "Data do Óbito", kind: "date", schema: optionalTextSchema, defaultValue: "", requiredWhen: [{ field: "tp_evolution", values: ["2", "3"] }] },
         { name: "dt_closing", label: "Data do Encerramento", kind: "date", schema: optionalTextSchema, defaultValue: "" },
         { name: "additional_observations", label: "Informações Complementares e Observações", kind: "text", schema: optionalTextSchema, defaultValue: "" },
     ],

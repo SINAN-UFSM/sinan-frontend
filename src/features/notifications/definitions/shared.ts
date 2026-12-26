@@ -13,6 +13,11 @@ export type NotificationFieldOption = {
   value: string
 }
 
+export type NotificationFieldCondition = {
+  field: string
+  values: readonly string[]
+}
+
 export type NotificationFieldDefinition<
   TName extends string = string,
   TSchema extends z.ZodTypeAny = z.ZodTypeAny,
@@ -25,6 +30,8 @@ export type NotificationFieldDefinition<
   placeholder?: string
   fullWidth?: boolean
   options?: NotificationFieldOption[]
+  // Torna obrigatório um campo opcional quando qualquer uma das condições é atendida.
+  requiredWhen?: readonly NotificationFieldCondition[]
 }
 
 export type NotificationSectionDefinition<
@@ -101,6 +108,53 @@ export function buildNotificationFormSchema<
   return z.object(buildSectionShape(sections))
 }
 
+export function isFieldEmpty(value: unknown) {
+  return (
+    value === undefined ||
+    value === null ||
+    Number.isNaN(value) ||
+    String(value).trim() === ""
+  )
+}
+
+export function isRequiredByCondition(
+  field: NotificationFieldDefinition,
+  formData: Record<string, unknown>
+) {
+  return (field.requiredWhen ?? []).some((condition) =>
+    condition.values.includes(String(formData[condition.field] ?? ""))
+  )
+}
+
+function addConditionalRules<TSchema extends z.ZodTypeAny>(
+  schema: TSchema,
+  sections: readonly NotificationSectionDefinition[]
+) {
+  return sections
+    .flatMap((section) => section.fields)
+    .filter((field) => field.requiredWhen)
+    .reduce(
+      (currentSchema, field) =>
+        currentSchema.refine(
+          (values) => {
+            const formData = values as Record<string, unknown>
+
+            return (
+              !isRequiredByCondition(field, formData) ||
+              !isFieldEmpty(formData[field.name])
+            )
+          },
+          {
+            path: [field.name],
+            message: "Campo obrigatório",
+            // Sem isto, o Zod só avaliaria a regra com todos os outros campos válidos.
+            when: () => true,
+          }
+        ) as TSchema,
+      schema
+    )
+}
+
 export function buildNotificationFormDefaults<
   TSections extends readonly NotificationSectionDefinition[],
 >(sections: TSections) {
@@ -158,7 +212,7 @@ export function defineNotificationType<
     description,
     sections,
     defaultValues: buildNotificationFormDefaults(sections),
-    formSchema,
+    formSchema: addConditionalRules(formSchema, sections),
     draftFormSchema,
   } satisfies NotificationTypeDefinition<
     TSlug,

@@ -320,8 +320,8 @@ const epidemiologicalbackgroundSection = {
             name: "occupation_time_value",
             label: "Tempo de Trabalho na Ocupação (valor)",
             kind: "number",
-            schema: z.string().min(1, "Campo obrigatório"),
-            defaultValue: "",
+            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido"),
+            defaultValue: undefined,
         },
         {
             name: "occupation_time_unit",
@@ -690,8 +690,9 @@ const conclusionSection = {
             name: "death_date",
             label: "Se Óbito, Data do Óbito",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [{ field: "case_evolution", values: ["6", "7"] }],
         },
         {
             name: "cat_issued",

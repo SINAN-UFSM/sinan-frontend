@@ -174,7 +174,7 @@ const sections = [
         name: "residence_city",
         label: "Município de Residência",
         kind: "text",
-        schema: z.string(),
+        schema: z.string().min(1, "Município obrigatório"),
         defaultValue: "",
       },
       {
@@ -721,6 +721,7 @@ const sections = [
         kind: "date",
         schema: optionalTextSchema,
         defaultValue: "",
+        requiredWhen: [{ field: "tp_evolution", values: ["1", "2"] }],
       },
       {
         name: "dt_closing",

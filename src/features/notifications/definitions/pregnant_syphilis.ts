@@ -194,7 +194,7 @@ const sections = [
         name: "residence_city",
         label: "Município de Residência",
         kind: "text",
-        schema: z.string(),
+        schema: z.string().min(1, "Município obrigatório"),
         defaultValue: "",
       },
       {

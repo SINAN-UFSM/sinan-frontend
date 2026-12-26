@@ -83,7 +83,7 @@ npm run check:definitions
 npm run build
 ```
 
-O `check:definitions` falha quando o `defaultValue` de um campo `select` não está entre as `options` dele. Use `""` para deixar o campo sem valor inicial.
+O `check:definitions` falha quando o `defaultValue` de um campo `select` não está entre as `options` dele. Use `""` para deixar o campo sem valor inicial. Falha também quando dois campos do mesmo agravo têm o mesmo `name`, quando um `requiredWhen` aponta para um campo ou uma opção inexistente e quando o `schema` recusa uma das `options` ou, em campos `number`, um número.
 
 Se a mudança afeta a interface, teste o fluxo no navegador com `npm run dev` e descreva os passos na seção Validação do PR.
 

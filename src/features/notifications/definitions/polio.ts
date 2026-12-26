@@ -109,7 +109,7 @@ const epidemiologicalSection = {
     fields: [
         { name: "dt_first_symptoms", label: "Data dos Primeiros Sintomas", kind: "date", schema: z.string().min(1, "Obrigatória"), defaultValue: "" },
         { name: "dt_first_consultation", label: "Data da 1ª Consulta", kind: "date", schema: optionalTextSchema, defaultValue: "" },
-        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: z.string().min(1, "Data obrigatória"), defaultValue: "" },
 
         { name: "polio_vaccine", label: "Tomou Vacina Contra Poliomielite", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "valid_doses", label: "Número de doses válidas", kind: "text", schema: optionalTextSchema, defaultValue: "" },
@@ -543,7 +543,7 @@ const conclusionSection = {
                 { label: "9 - Ignorado", value: "9" },
             ]
         },
-        { name: "dt_death", label: "Data do Óbito", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_death", label: "Data do Óbito", kind: "date", schema: optionalTextSchema, defaultValue: "", requiredWhen: [{ field: "case_evolution", values: ["3", "4"] }] },
         { name: "dt_closing", label: "Data do Encerramento", kind: "date", schema: optionalTextSchema, defaultValue: "" },
     ]
 } satisfies NotificationSectionDefinition;

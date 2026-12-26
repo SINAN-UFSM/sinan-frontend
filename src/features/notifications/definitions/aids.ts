@@ -376,7 +376,7 @@ const evolutionSection = {
         { label: "9 - Ignorado", value: "9" },
       ],
     },
-    { name: "date_death", label: "Data do óbito", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+    { name: "date_death", label: "Data do óbito", kind: "date", schema: optionalTextSchema, defaultValue: "", requiredWhen: [{ field: "case_evolution", values: ["2", "3"] }] },
     {
       name: "death_criteria",
       label: "Declaração de óbito com menção de aids (ou HIV e causa associada), sem classificação por outro critério",

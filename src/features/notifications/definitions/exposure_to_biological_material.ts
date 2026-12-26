@@ -450,6 +450,7 @@ const conclusionSection = {
             kind: "date",
             schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [{ field: "case_evolution", values: ["5", "6"] }],
         },
         {
             name: "cat_issued",

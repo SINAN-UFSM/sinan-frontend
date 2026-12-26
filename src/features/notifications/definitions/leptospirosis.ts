@@ -981,8 +981,9 @@ const conclusionSection = {
             name: "death_date",
             label: "Data do Óbito",
             kind: "date",
-            schema: z.string(),
+            schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [{ field: "case_evolution", values: ["2", "3"] }],
         },
         {
             name: "closure_date",

@@ -243,8 +243,8 @@ const motherSection = {
       name: "age_mother",
       label: "Idade da mãe",
       kind: "number",
-      schema: optionalTextSchema,
-      defaultValue: ""
+      schema: z.number({ error: "Número inválido" }).min(0, "Número inválido").optional(),
+      defaultValue: undefined
     },
     {
       name: "mother_occupation",
@@ -1010,6 +1010,7 @@ const evolutionSection = {
       kind: "date",
       schema: optionalTextSchema,
       defaultValue: "",
+      requiredWhen: [{ field: "case_evolution", values: ["2", "3"] }],
     },
     {
       name: "death_criteria",

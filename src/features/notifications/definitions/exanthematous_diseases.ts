@@ -163,7 +163,7 @@ const complementarySection = {
     description: "Investigação, vacinação e sinais/sintomas do paciente.",
     columns: 3,
     fields: [
-        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_investigation", label: "Data da Investigação", kind: "date", schema: z.string().min(1, "Data obrigatória"), defaultValue: "" },
         { name: "occupation", label: "Ocupação", kind: "text", schema: optionalTextSchema, defaultValue: "" },
         { name: "took_vaccine", label: "Tomou Vacina Contra Sarampo e Rubéola (dupla ou triviral)", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "dt_last_dose", label: "Data da Última Dose", kind: "date", schema: optionalTextSchema, defaultValue: "" },
@@ -391,7 +391,7 @@ const conclusionSection = {
                 { label: "9 - Ignorado", value: "9" },
             ]
         },
-        { name: "dt_death", label: "Data do Óbito", kind: "date", schema: optionalTextSchema, defaultValue: "" },
+        { name: "dt_death", label: "Data do Óbito", kind: "date", schema: optionalTextSchema, defaultValue: "", requiredWhen: [{ field: "case_evolution", values: ["2", "3"] }] },
         { name: "dt_closing", label: "Data do Encerramento", kind: "date", schema: optionalTextSchema, defaultValue: "" },
     ]
 } satisfies NotificationSectionDefinition;
