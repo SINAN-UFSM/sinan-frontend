@@ -3,7 +3,7 @@ import {
   AUTH_TOKEN_KEY,
   AUTH_USER_KEY,
 } from "@/lib/constants"
-import type { AuthResponse } from "@/types/auth"
+import type { AuthResponse, AuthTokens } from "@/types/auth"
 import type { User } from "@/types/user"
 
 function writeTokenCookie(value: string, maxAge: number) {
@@ -35,12 +35,16 @@ export function getStoredUser(): User | null {
   }
 }
 
-export function saveSession({ token, refreshToken, user }: AuthResponse) {
+export function saveTokens({ token, refreshToken }: AuthTokens) {
   window.localStorage.setItem(AUTH_TOKEN_KEY, token)
   window.localStorage.setItem(AUTH_REFRESH_TOKEN_KEY, refreshToken)
-  window.localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user))
   // O proxy.ts só enxerga cookies; o Axios lê o token do localStorage.
   writeTokenCookie(token, 86400)
+}
+
+export function saveSession({ user, ...tokens }: AuthResponse) {
+  saveTokens(tokens)
+  window.localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user))
 }
 
 export function clearSession() {
