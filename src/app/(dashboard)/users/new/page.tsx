@@ -1,7 +1,8 @@
 "use client"
 
-import { AlertCircle, CheckCircle2 } from "lucide-react"
+import { CheckCircle2 } from "lucide-react"
 
+import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
 import { UserForm } from "@/components/users/user-form"
 import { Card, CardContent } from "@/components/ui/card"
@@ -10,7 +11,6 @@ import { useAuth } from "@/hooks/use-auth"
 import { usePermission } from "@/hooks/use-permission"
 import { useCreateUser } from "@/hooks/use-users"
 import type { UserSchema } from "@/schemas/user.schema"
-import { getApiErrorMessage } from "@/services/api"
 
 export default function NewUserPage() {
   const { isLoading } = useAuth()
@@ -51,15 +51,7 @@ export default function NewUserPage() {
             <span>Usuário {createUser.data.name} criado com sucesso.</span>
           </div>
         ) : null}
-        {createUser.isError ? (
-          <div
-            className="flex items-start gap-3 rounded-xl border border-destructive/20 bg-danger-soft px-4 py-3 text-sm text-destructive"
-            role="alert"
-          >
-            <AlertCircle className="mt-0.5 size-4 shrink-0" />
-            <span>{getApiErrorMessage(createUser.error)}</span>
-          </div>
-        ) : null}
+        {createUser.isError ? <ErrorAlert error={createUser.error} /> : null}
         <UserForm onSubmit={handleSubmit} isSubmitting={createUser.isPending} />
       </div>
     )

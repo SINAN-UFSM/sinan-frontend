@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Plus } from "lucide-react"
 
+import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
 import { DataTable, type DataTableColumn } from "@/components/tables/data-table"
 import { Button } from "@/components/ui/button"
@@ -64,16 +65,23 @@ export default function PatientsPage() {
         }
       />
       <Card>
-        <CardContent>
+        <CardContent className="grid gap-4">
+          {patientsQuery.isError ? (
+            <ErrorAlert
+              error={patientsQuery.error}
+              onRetry={() => patientsQuery.refetch()}
+              isRetrying={patientsQuery.isFetching}
+            />
+          ) : null}
           {patientsQuery.isPending ? (
             <Skeleton className="h-32 w-full" />
-          ) : (
+          ) : patientsQuery.data ? (
             <DataTable
-              data={patientsQuery.data?.data ?? []}
+              data={patientsQuery.data.data}
               columns={columns}
               getRowKey={(row) => row.id}
             />
-          )}
+          ) : null}
         </CardContent>
       </Card>
     </>

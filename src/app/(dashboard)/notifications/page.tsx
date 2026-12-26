@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Plus } from "lucide-react"
 
+import { ErrorAlert } from "@/components/feedback/error-alert"
 import { DataTable, type DataTableColumn } from "@/components/tables/data-table"
 import { NotificationStatusBadge } from "@/components/notifications/notification-status-badge"
 import { PageTitle } from "@/components/layout/page-title"
@@ -66,20 +67,27 @@ export default function NotificationsPage() {
         }
       />
       <Card>
-        <CardContent>
+        <CardContent className="grid gap-4">
+          {notificationsQuery.isError ? (
+            <ErrorAlert
+              error={notificationsQuery.error}
+              onRetry={() => notificationsQuery.refetch()}
+              isRetrying={notificationsQuery.isFetching}
+            />
+          ) : null}
           {notificationsQuery.isPending ? (
             <div className="grid gap-3">
               {Array.from({ length: 5 }).map((_, index) => (
                 <Skeleton key={index} className="h-10 w-full" />
               ))}
             </div>
-          ) : (
+          ) : notificationsQuery.data ? (
             <DataTable
-              data={notificationsQuery.data?.data ?? []}
+              data={notificationsQuery.data.data}
               columns={columns}
               getRowKey={(row) => row.id}
             />
-          )}
+          ) : null}
         </CardContent>
       </Card>
     </>
