@@ -5,6 +5,7 @@ import { Bell, CheckCircle2, ClipboardList, Search } from "lucide-react"
 import { DashboardLoadingState } from "@/app/(dashboard)/dashboard/dashboard-loading"
 import { BarChart } from "@/components/charts/bar-chart"
 import { LineChart } from "@/components/charts/line-chart"
+import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
 import { DiseaseMap } from "@/components/maps/disease-map"
 import {
@@ -26,6 +27,9 @@ export default function DashboardPage() {
   const notificationsQuery = useNotifications()
   const unitsQuery = useUnits()
   const summary = dashboardQuery.data
+  const failedMapQueries = [notificationsQuery, unitsQuery].filter(
+    (query) => query.isError
+  )
 
   if (dashboardQuery.isPending && !summary) {
     return <DashboardLoadingState />
@@ -35,79 +39,93 @@ export default function DashboardPage() {
     <>
       <PageTitle title="Dashboard" description="Resumo operacional do sistema." />
 
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <MetricCard
-          title="Notificações"
-          value={summary?.totalNotifications}
-          icon={Bell}
+      {dashboardQuery.isError ? (
+        <ErrorAlert
+          error={dashboardQuery.error}
+          onRetry={() => dashboardQuery.refetch()}
+          isRetrying={dashboardQuery.isFetching}
         />
-        <MetricCard
-          title="Enviadas"
-          value={summary?.submittedNotifications}
-          icon={ClipboardList}
-        />
-        <MetricCard
-          title="Em análise"
-          value={summary?.inReviewNotifications}
-          icon={Search}
-        />
-        <MetricCard
-          title="Concluídas"
-          value={summary?.completedNotifications}
-          icon={CheckCircle2}
-        />
-      </section>
+      ) : null}
+
+      {summary ? (
+        <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <MetricCard
+            title="Notificações"
+            value={summary.totalNotifications}
+            icon={Bell}
+          />
+          <MetricCard
+            title="Enviadas"
+            value={summary.submittedNotifications}
+            icon={ClipboardList}
+          />
+          <MetricCard
+            title="Em análise"
+            value={summary.inReviewNotifications}
+            icon={Search}
+          />
+          <MetricCard
+            title="Concluídas"
+            value={summary.completedNotifications}
+            icon={CheckCircle2}
+          />
+        </section>
+      ) : null}
 
       <DiseaseMap
-        notifications={notificationsQuery.data?.data ?? []}
-        units={unitsQuery.data?.data ?? []}
-        isLoading={notificationsQuery.isPending || unitsQuery.isPending}
+        notifications={notificationsQuery.data?.data}
+        units={unitsQuery.data?.data}
+        error={failedMapQueries[0]?.error}
+        onRetry={() => failedMapQueries.forEach((query) => query.refetch())}
+        isRetrying={failedMapQueries.some((query) => query.isFetching)}
       />
 
-      <section className="grid gap-4 xl:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Evolução mensal</CardTitle>
-            <CardDescription>Notificações registradas por mês.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <LineChart
-              data={summary?.monthly ?? []}
-              xKey="month"
-              className="h-72 w-full"
-              lines={[
-                {
-                  key: "notifications",
-                  label: "Notificações",
-                  color: "var(--chart-1)",
-                },
-                {
-                  key: "completed",
-                  label: "Concluídas",
-                  color: "var(--chart-2)",
-                },
-              ]}
-            />
-          </CardContent>
-        </Card>
+      {summary ? (
+        <section className="grid gap-4 xl:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Evolução mensal</CardTitle>
+              <CardDescription>Notificações registradas por mês.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <LineChart
+                data={summary.monthly}
+                xKey="month"
+                className="h-72 w-full"
+                lines={[
+                  {
+                    key: "notifications",
+                    label: "Notificações",
+                    color: "var(--chart-1)",
+                  },
+                  {
+                    key: "completed",
+                    label: "Concluídas",
+                    color: "var(--chart-2)",
+                  },
+                ]}
+              />
+            </CardContent>
+          </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Status</CardTitle>
-            <CardDescription>Distribuição das notificações.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <BarChart
-              data={summary?.byStatus ?? []}
-              xKey="status"
-              valueKey="total"
-              label="Total"
-              color="var(--chart-3)"
-              className="h-72 w-full"
-            />
-          </CardContent>
-        </Card>
-      </section>
+          <Card>
+            <CardHeader>
+              <CardTitle>Status</CardTitle>
+              <CardDescription>Distribuição das notificações.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <BarChart
+                data={summary.byStatus}
+                xKey="status"
+                valueKey="total"
+                label="Total"
+                color="var(--chart-3)"
+                className="h-72 w-full"
+              />
+            </CardContent>
+          </Card>
+        </section>
+      ) : null}
     </>
   )
 }
@@ -118,7 +136,7 @@ function MetricCard({
   icon: Icon,
 }: {
   title: string
-  value?: number
+  value: number
   icon: React.ComponentType<React.SVGProps<SVGSVGElement>>
 }) {
   return (
@@ -133,7 +151,7 @@ function MetricCard({
       </CardHeader>
       <CardContent>
         <p className="text-3xl font-semibold tracking-tight">
-          {numberFormatter.format(value ?? 0)}
+          {numberFormatter.format(value)}
         </p>
       </CardContent>
     </Card>

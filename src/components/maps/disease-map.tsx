@@ -3,6 +3,7 @@
 import * as React from "react"
 import { MapPin } from "lucide-react"
 
+import { ErrorAlert } from "@/components/feedback/error-alert"
 import {
   Card,
   CardContent,
@@ -10,14 +11,20 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 import type { NotificationWithRelations } from "@/types/notification"
 import type { Unit } from "@/types/unit"
 
-type DiseaseMapProps = {
+type DiseaseMapContentProps = {
   notifications: NotificationWithRelations[]
   units: Unit[]
-  isLoading?: boolean
+}
+
+type DiseaseMapProps = Partial<DiseaseMapContentProps> & {
+  error?: unknown
+  onRetry?: () => void
+  isRetrying?: boolean
 }
 
 type StateSummary = {
@@ -225,11 +232,41 @@ function getDominantDisease(summary: StateSummary) {
   return disease
 }
 
+/** Sem `notifications` ou `units`, mostra o erro ou, se não houver, o carregamento. */
 export function DiseaseMap({
   notifications,
   units,
-  isLoading,
+  error,
+  onRetry,
+  isRetrying,
 }: DiseaseMapProps) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <MapPin className="size-4 text-brand" />
+          Mapa de doenças registradas
+        </CardTitle>
+        <CardDescription>
+          Veja onde os agravos foram registrados e identifique áreas com maior
+          concentração de notificações.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-4">
+        {error ? (
+          <ErrorAlert error={error} onRetry={onRetry} isRetrying={isRetrying} />
+        ) : null}
+        {notifications && units ? (
+          <DiseaseMapContent notifications={notifications} units={units} />
+        ) : error ? null : (
+          <Skeleton className="h-96 w-full" />
+        )}
+      </CardContent>
+    </Card>
+  )
+}
+
+function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
   const [selectedDisease, setSelectedDisease] = React.useState("all")
   const diseaseOptions = buildDiseaseOptions(notifications)
   const stateSummaries = buildStateSummaries(
@@ -256,225 +293,207 @@ export function DiseaseMap({
   const hasPreciseLocations = locationSummaries.length > 0
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <MapPin className="size-4 text-brand" />
-          Mapa de doenças registradas
-        </CardTitle>
-        <CardDescription>
-          Veja onde os agravos foram registrados e identifique áreas com maior
-          concentração de notificações.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
-          <div className="grid gap-3">
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              <button
-                className={cn(
-                  "grid min-h-16 rounded-lg border px-3 py-2 text-left transition-colors",
-                  selectedDisease === "all"
-                    ? "border-brand bg-brand text-brand-foreground"
-                    : "border-border bg-background text-muted-foreground hover:bg-muted"
-                )}
-                type="button"
-                onClick={() => setSelectedDisease("all")}
-              >
-                <span className="text-sm font-medium">Todas</span>
-                <span className="text-xs opacity-80">
-                  {numberFormatter.format(notifications.length)} registros
-                </span>
-              </button>
-              {diseaseOptions.map((disease) => (
-                <button
-                  className={cn(
-                    "grid min-h-16 rounded-lg border px-3 py-2 text-left transition-colors",
-                    selectedDisease === disease.label
-                      ? "border-brand bg-brand text-brand-foreground"
-                      : "border-border bg-background text-muted-foreground hover:bg-muted"
-                  )}
-                  key={disease.label}
-                  type="button"
-                  onClick={() => setSelectedDisease(disease.label)}
-                >
-                  <span className="text-sm font-medium">{disease.label}</span>
-                  <span className="text-xs opacity-80">
-                    {numberFormatter.format(disease.total)} registros
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <div className="relative aspect-[4/3] min-h-80 overflow-hidden rounded-xl border border-border bg-muted/30">
-              <svg
-                className="absolute inset-0 size-full text-border"
-                viewBox="0 0 100 100"
-                aria-hidden="true"
-              >
-                <path
-                  d="M33 7 L48 11 L58 22 L74 28 L86 43 L78 58 L72 73 L62 82 L58 96 L45 90 L37 78 L25 71 L18 58 L8 49 L18 35 L20 20 Z"
-                  fill="currentColor"
-                  opacity="0.42"
-                />
-                <path
-                  d="M33 7 L48 11 L58 22 L74 28 L86 43 L78 58 L72 73 L62 82 L58 96 L45 90 L37 78 L25 71 L18 58 L8 49 L18 35 L20 20 Z"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="0.8"
-                />
-              </svg>
-
-              {isLoading ? (
-                <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">
-                  Carregando mapa...
-                </div>
-              ) : hasPreciseLocations ? (
-                locationSummaries.map((summary) => {
-                  const position = projectCoordinates(
-                    summary.latitude ?? 0,
-                    summary.longitude ?? 0
-                  )
-                  const size = 0.9 + (summary.total / maxTotal) * 1.25
-
-                  return (
-                    <div
-                      className="absolute -translate-x-1/2 -translate-y-1/2"
-                      key={summary.id}
-                      style={{
-                        left: `${position.x}%`,
-                        top: `${position.y}%`,
-                      }}
-                    >
-                      <div
-                        className="grid place-items-center rounded-full border-2 border-background bg-brand text-[0.65rem] font-semibold text-brand-foreground shadow-lg"
-                        title={`${summary.name}: ${summary.total} registro(s)`}
-                        style={{
-                          width: `${size}rem`,
-                          height: `${size}rem`,
-                        }}
-                      >
-                        {summary.total}
-                      </div>
-                      <span className="absolute left-1/2 top-full mt-1 max-w-24 -translate-x-1/2 rounded bg-background/90 px-1 text-center text-[0.65rem] font-medium leading-tight text-foreground shadow-sm">
-                        {summary.city}/{summary.state}
-                      </span>
-                    </div>
-                  )
-                })
-              ) : mappedSummaries.length > 0 ? (
-                mappedSummaries.map((summary) => {
-                  const position = statePositions[summary.state]
-                  const size = 0.9 + (summary.total / maxTotal) * 1.25
-
-                  return (
-                    <div
-                      className="absolute -translate-x-1/2 -translate-y-1/2"
-                      key={summary.state}
-                      style={{
-                        left: `${position.x}%`,
-                        top: `${position.y}%`,
-                      }}
-                    >
-                      <div
-                        className="grid place-items-center rounded-full border-2 border-background bg-brand text-[0.65rem] font-semibold text-brand-foreground shadow-lg"
-                        title={`${summary.state}: ${summary.total} registro(s)`}
-                        style={{
-                          width: `${size}rem`,
-                          height: `${size}rem`,
-                        }}
-                      >
-                        {summary.total}
-                      </div>
-                      <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 rounded bg-background/90 px-1 text-[0.65rem] font-medium text-foreground shadow-sm">
-                        {summary.state}
-                      </span>
-                    </div>
-                  )
-                })
-              ) : (
-                <div className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-muted-foreground">
-                  Nenhum registro com UF encontrada para o filtro selecionado.
-                </div>
+    <div className="grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
+      <div className="grid gap-3">
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <button
+            className={cn(
+              "grid min-h-16 rounded-lg border px-3 py-2 text-left transition-colors",
+              selectedDisease === "all"
+                ? "border-brand bg-brand text-brand-foreground"
+                : "border-border bg-background text-muted-foreground hover:bg-muted"
+            )}
+            type="button"
+            onClick={() => setSelectedDisease("all")}
+          >
+            <span className="text-sm font-medium">Todas</span>
+            <span className="text-xs opacity-80">
+              {numberFormatter.format(notifications.length)} registros
+            </span>
+          </button>
+          {diseaseOptions.map((disease) => (
+            <button
+              className={cn(
+                "grid min-h-16 rounded-lg border px-3 py-2 text-left transition-colors",
+                selectedDisease === disease.label
+                  ? "border-brand bg-brand text-brand-foreground"
+                  : "border-border bg-background text-muted-foreground hover:bg-muted"
               )}
-            </div>
-          </div>
-
-          <div className="grid content-start gap-3">
-            <div className="rounded-xl border border-border p-4">
-              <p className="text-sm text-muted-foreground">Total no filtro</p>
-              <p className="mt-1 text-3xl font-semibold">
-                {numberFormatter.format(
-                  stateSummaries.reduce(
-                    (total, summary) => total + summary.total,
-                    0
-                  )
-                )}
-              </p>
-            </div>
-
-            <div className="grid gap-2">
-              {hasPreciseLocations ? (
-                locationSummaries.map((summary) => (
-                  <div
-                    className="rounded-xl border border-border px-4 py-3"
-                    key={summary.id}
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <p className="font-medium">{summary.name}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {summary.city}/{summary.state}
-                        </p>
-                      </div>
-                      <p className="text-sm font-semibold">
-                        {numberFormatter.format(summary.total)}
-                      </p>
-                    </div>
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      Principal: {getDominantDisease(summary)}
-                    </p>
-                  </div>
-                ))
-              ) : stateSummaries.length > 0 ? (
-                stateSummaries.map((summary) => (
-                  <div
-                    className="rounded-xl border border-border px-4 py-3"
-                    key={summary.state}
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="font-medium">{summary.state}</p>
-                      <p className="text-sm font-semibold">
-                        {numberFormatter.format(summary.total)}
-                      </p>
-                    </div>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Principal: {getDominantDisease(summary)}
-                    </p>
-                  </div>
-                ))
-              ) : (
-                <div className="rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">
-                  Nenhum registro para listar.
-                </div>
-              )}
-            </div>
-
-            {unmappedSummaries.length > 0 ? (
-              <p className="text-xs text-muted-foreground">
-                {unmappedSummaries.length} agrupamento(s) sem posição no mapa
-                por falta de UF válida.
-              </p>
-            ) : null}
-            {!hasPreciseLocations && stateSummaries.length > 0 ? (
-              <p className="text-xs text-muted-foreground">
-                Exibição por UF. Quando o backend enviar latitude/longitude das
-                unidades via CNES, o mapa passa a mostrar os pontos exatos.
-              </p>
-            ) : null}
-          </div>
+              key={disease.label}
+              type="button"
+              onClick={() => setSelectedDisease(disease.label)}
+            >
+              <span className="text-sm font-medium">{disease.label}</span>
+              <span className="text-xs opacity-80">
+                {numberFormatter.format(disease.total)} registros
+              </span>
+            </button>
+          ))}
         </div>
-      </CardContent>
-    </Card>
+
+        <div className="relative aspect-[4/3] min-h-80 overflow-hidden rounded-xl border border-border bg-muted/30">
+          <svg
+            className="absolute inset-0 size-full text-border"
+            viewBox="0 0 100 100"
+            aria-hidden="true"
+          >
+            <path
+              d="M33 7 L48 11 L58 22 L74 28 L86 43 L78 58 L72 73 L62 82 L58 96 L45 90 L37 78 L25 71 L18 58 L8 49 L18 35 L20 20 Z"
+              fill="currentColor"
+              opacity="0.42"
+            />
+            <path
+              d="M33 7 L48 11 L58 22 L74 28 L86 43 L78 58 L72 73 L62 82 L58 96 L45 90 L37 78 L25 71 L18 58 L8 49 L18 35 L20 20 Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="0.8"
+            />
+          </svg>
+
+          {hasPreciseLocations ? (
+            locationSummaries.map((summary) => {
+              const position = projectCoordinates(
+                summary.latitude ?? 0,
+                summary.longitude ?? 0
+              )
+              const size = 0.9 + (summary.total / maxTotal) * 1.25
+
+              return (
+                <div
+                  className="absolute -translate-x-1/2 -translate-y-1/2"
+                  key={summary.id}
+                  style={{
+                    left: `${position.x}%`,
+                    top: `${position.y}%`,
+                  }}
+                >
+                  <div
+                    className="grid place-items-center rounded-full border-2 border-background bg-brand text-[0.65rem] font-semibold text-brand-foreground shadow-lg"
+                    title={`${summary.name}: ${summary.total} registro(s)`}
+                    style={{
+                      width: `${size}rem`,
+                      height: `${size}rem`,
+                    }}
+                  >
+                    {summary.total}
+                  </div>
+                  <span className="absolute left-1/2 top-full mt-1 max-w-24 -translate-x-1/2 rounded bg-background/90 px-1 text-center text-[0.65rem] font-medium leading-tight text-foreground shadow-sm">
+                    {summary.city}/{summary.state}
+                  </span>
+                </div>
+              )
+            })
+          ) : mappedSummaries.length > 0 ? (
+            mappedSummaries.map((summary) => {
+              const position = statePositions[summary.state]
+              const size = 0.9 + (summary.total / maxTotal) * 1.25
+
+              return (
+                <div
+                  className="absolute -translate-x-1/2 -translate-y-1/2"
+                  key={summary.state}
+                  style={{
+                    left: `${position.x}%`,
+                    top: `${position.y}%`,
+                  }}
+                >
+                  <div
+                    className="grid place-items-center rounded-full border-2 border-background bg-brand text-[0.65rem] font-semibold text-brand-foreground shadow-lg"
+                    title={`${summary.state}: ${summary.total} registro(s)`}
+                    style={{
+                      width: `${size}rem`,
+                      height: `${size}rem`,
+                    }}
+                  >
+                    {summary.total}
+                  </div>
+                  <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 rounded bg-background/90 px-1 text-[0.65rem] font-medium text-foreground shadow-sm">
+                    {summary.state}
+                  </span>
+                </div>
+              )
+            })
+          ) : (
+            <div className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-muted-foreground">
+              Nenhum registro com UF encontrada para o filtro selecionado.
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="grid content-start gap-3">
+        <div className="rounded-xl border border-border p-4">
+          <p className="text-sm text-muted-foreground">Total no filtro</p>
+          <p className="mt-1 text-3xl font-semibold">
+            {numberFormatter.format(
+              stateSummaries.reduce(
+                (total, summary) => total + summary.total,
+                0
+              )
+            )}
+          </p>
+        </div>
+
+        <div className="grid gap-2">
+          {hasPreciseLocations ? (
+            locationSummaries.map((summary) => (
+              <div
+                className="rounded-xl border border-border px-4 py-3"
+                key={summary.id}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-medium">{summary.name}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {summary.city}/{summary.state}
+                    </p>
+                  </div>
+                  <p className="text-sm font-semibold">
+                    {numberFormatter.format(summary.total)}
+                  </p>
+                </div>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Principal: {getDominantDisease(summary)}
+                </p>
+              </div>
+            ))
+          ) : stateSummaries.length > 0 ? (
+            stateSummaries.map((summary) => (
+              <div
+                className="rounded-xl border border-border px-4 py-3"
+                key={summary.state}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <p className="font-medium">{summary.state}</p>
+                  <p className="text-sm font-semibold">
+                    {numberFormatter.format(summary.total)}
+                  </p>
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Principal: {getDominantDisease(summary)}
+                </p>
+              </div>
+            ))
+          ) : (
+            <div className="rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">
+              Nenhum registro para listar.
+            </div>
+          )}
+        </div>
+
+        {unmappedSummaries.length > 0 ? (
+          <p className="text-xs text-muted-foreground">
+            {unmappedSummaries.length} agrupamento(s) sem posição no mapa
+            por falta de UF válida.
+          </p>
+        ) : null}
+        {!hasPreciseLocations && stateSummaries.length > 0 ? (
+          <p className="text-xs text-muted-foreground">
+            Exibição por UF. Quando o backend enviar latitude/longitude das
+            unidades via CNES, o mapa passa a mostrar os pontos exatos.
+          </p>
+        ) : null}
+      </div>
+    </div>
   )
 }
