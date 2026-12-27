@@ -1,3 +1,5 @@
+import axios from "axios"
+
 import { USE_MOCKS } from "@/lib/constants"
 import { api } from "@/services/api"
 import type { UnitSchema } from "@/schemas/unit.schema"
@@ -51,6 +53,28 @@ export const unitService = {
     } while (page <= totalPages)
 
     return { data: units } satisfies ApiListResponse<Unit>
+  },
+
+  /** Devolve `null` se a unidade não existe. */
+  async get(id: string): Promise<Unit | null> {
+    if (USE_MOCKS) {
+      return mockUnits.find((unit) => unit.id === id) ?? null
+    }
+
+    try {
+      const { data } = await api.get<Unit>(`/units/${encodeURIComponent(id)}`)
+      return data
+    } catch (error) {
+      // A API responde 400 quando o id não é um UUID.
+      if (
+        axios.isAxiosError(error) &&
+        (error.response?.status === 404 || error.response?.status === 400)
+      ) {
+        return null
+      }
+
+      throw error
+    }
   },
 
   async create(payload: UnitSchema) {
