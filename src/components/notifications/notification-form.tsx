@@ -30,6 +30,7 @@ import {
   isFieldRequired,
   type FormDataError,
 } from "@/features/notifications/validation"
+import { toLocalDateString } from "@/lib/date"
 import {
   getNotificationTypeDefinition,
   notificationStatusOptions,
@@ -336,7 +337,7 @@ export function NotificationForm({
       unit_id: units[0]?.id,
       notification_type_slug: defaultNotificationType,
       status: "pending",
-      notification_date: new Date().toISOString().slice(0, 10),
+      notification_date: toLocalDateString(new Date()),
       occurrence_date: "",
       notes: "",
       form_data: buildFormDataDefaults(defaultNotificationType),

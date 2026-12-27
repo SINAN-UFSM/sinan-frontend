@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ROUTES } from "@/lib/constants"
+import { toLocalDateString } from "@/lib/date"
 import {
   formatNotificationDate,
   getNotificationTypeDefinition,
@@ -54,7 +55,7 @@ function normalizeDate(value?: string) {
     return undefined
   }
 
-  return parsedDate.toISOString().slice(0, 10)
+  return toLocalDateString(parsedDate)
 }
 
 function addTimelineItem(
