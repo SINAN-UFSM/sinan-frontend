@@ -551,6 +551,15 @@ export function NotificationForm({
                       id="patient-search"
                       value={patientSearch}
                       onChange={(event) => setPatientSearch(event.currentTarget.value)}
+                      // Sem isto, o Enter enviaria a notificação inteira.
+                      onKeyDown={(event) => {
+                        if (
+                          event.key === "Enter" &&
+                          !event.nativeEvent.isComposing
+                        ) {
+                          event.preventDefault()
+                        }
+                      }}
                       placeholder="Digite nome ou CPF do paciente"
                       className="pl-9"
                     />
