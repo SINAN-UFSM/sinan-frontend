@@ -1,3 +1,5 @@
+import axios from "axios"
+
 import { USE_MOCKS } from "@/lib/constants"
 import {
   getNotificationTypeId,
@@ -139,15 +141,26 @@ export const notificationService = {
     return response.data
   },
 
-  async get(id: number) {
+  /** Devolve `null` se a notificação não existe. */
+  async get(id: number): Promise<NotificationWithRelations | null> {
     if (USE_MOCKS) {
-      return mockNotifications.find((notification) => notification.id === id)
+      return (
+        mockNotifications.find((notification) => notification.id === id) ?? null
+      )
     }
 
-    const response = await api.get<NotificationWithRelations>(
-      `/notifications/${id}`
-    )
-    return response.data
+    try {
+      const response = await api.get<NotificationWithRelations>(
+        `/notifications/${id}`
+      )
+      return response.data
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 404) {
+        return null
+      }
+
+      throw error
+    }
   },
 
   async create(payload: NotificationSchema) {
