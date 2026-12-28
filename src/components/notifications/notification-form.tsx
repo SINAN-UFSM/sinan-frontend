@@ -26,6 +26,12 @@ import { useCreatePatient, usePatientSearch } from "@/hooks/use-patients"
 import { useUnits } from "@/hooks/use-units"
 import { ufOptions } from "@/features/notifications/definitions/shared"
 import {
+  carryPatientFields,
+  emptyPatientFormData,
+  getPatientFieldUpdates,
+  toPatientFormData,
+} from "@/features/notifications/patient-data"
+import {
   getFormDataErrors,
   isFieldRequired,
   type FormDataError,
@@ -67,12 +73,6 @@ const emptyNewPatient: NotificationFormSchema["new_patient"] = {
   currentAddress: "",
 }
 
-type AidsPatientSnapshot = {
-  patient_name: string
-  patient_cpf: string
-  patient_birth_date: string
-}
-
 type TimelineItem = {
   date: string
   label: string
@@ -82,25 +82,6 @@ type TimelineItem = {
 type NotificationFormProps = {
   onSubmit: (values: NotificationSchema) => void | Promise<void>
   isSubmitting?: boolean
-}
-
-function buildFormDataDefaults(
-  notificationType: NotificationTypeSlug,
-  patient?: Patient
-): NotificationFormSchema["form_data"] {
-  const definition = getNotificationTypeDefinition(notificationType)
-  const defaults = { ...definition.defaultValues }
-
-  if (notificationType === "aids" && patient) {
-    return {
-      ...defaults,
-      patient_name: patient.name,
-      patient_cpf: patient.cpf,
-      patient_birth_date: patient.birthDate,
-    }
-  }
-
-  return defaults
 }
 
 function getSectionGridClass(columns: 1 | 2 | 3 = 2) {
@@ -236,75 +217,6 @@ function buildTimelineItems({
     .sort((left, right) => left.date.localeCompare(right.date))
 }
 
-function buildPatientSnapshot(patient?: Patient): AidsPatientSnapshot | null {
-  if (!patient) {
-    return null
-  }
-
-  return {
-    patient_name: patient.name,
-    patient_cpf: patient.cpf,
-    patient_birth_date: patient.birthDate,
-  }
-}
-
-function buildNewPatientSnapshot(
-  patient: {
-    name: string
-    cpf: string
-    birthDate: string
-  }
-): AidsPatientSnapshot {
-  return {
-    patient_name: patient.name,
-    patient_cpf: patient.cpf,
-    patient_birth_date: patient.birthDate,
-  }
-}
-
-function mergeAidsPatientSnapshot(
-  formData: NotificationFormSchema["form_data"],
-  nextSnapshot: AidsPatientSnapshot,
-  previousSnapshot: AidsPatientSnapshot | null
-) {
-  if (!("patient_name" in formData)) {
-    return formData
-  }
-
-  const patient_name =
-    formData.patient_name === "" ||
-      formData.patient_name === previousSnapshot?.patient_name
-      ? nextSnapshot.patient_name
-      : formData.patient_name
-
-  const patient_cpf =
-    formData.patient_cpf === "" ||
-      formData.patient_cpf === previousSnapshot?.patient_cpf
-      ? nextSnapshot.patient_cpf
-      : formData.patient_cpf
-
-  const patient_birth_date =
-    formData.patient_birth_date === "" ||
-      formData.patient_birth_date === previousSnapshot?.patient_birth_date
-      ? nextSnapshot.patient_birth_date
-      : formData.patient_birth_date
-
-  if (
-    patient_name === formData.patient_name &&
-    patient_cpf === formData.patient_cpf &&
-    patient_birth_date === formData.patient_birth_date
-  ) {
-    return formData
-  }
-
-  return {
-    ...formData,
-    patient_name,
-    patient_cpf,
-    patient_birth_date,
-  }
-}
-
 export function NotificationForm({
   onSubmit,
   isSubmitting,
@@ -324,8 +236,7 @@ export function NotificationForm({
   const patientSearchQuery = usePatientSearch(debouncedPatientSearch)
   const isSearchingPatients =
     patientSearchTerm !== debouncedPatientSearch || patientSearchQuery.isPending
-  const lastSyncedPatientSnapshotRef =
-    React.useRef<AidsPatientSnapshot | null>(null)
+  const syncedPatientRef = React.useRef(emptyPatientFormData)
 
   const form = useForm<NotificationFormSchema>({
     resolver:
@@ -340,7 +251,9 @@ export function NotificationForm({
       notification_date: toLocalDateString(new Date()),
       occurrence_date: "",
       notes: "",
-      form_data: buildFormDataDefaults(defaultNotificationType),
+      form_data: {
+        ...getNotificationTypeDefinition(defaultNotificationType).defaultValues,
+      },
     },
   })
 
@@ -378,6 +291,7 @@ export function NotificationForm({
   })
   const newPatientName = newPatient?.name ?? ""
   const newPatientCpf = newPatient?.cpf ?? ""
+  const newPatientSusCard = newPatient?.susCard ?? ""
   const newPatientBirthDate = newPatient?.birthDate ?? ""
 
   const selectedPatient =
@@ -409,53 +323,39 @@ export function NotificationForm({
   }, [units, form])
 
   React.useEffect(() => {
-    if (selectedType !== "aids") {
-      lastSyncedPatientSnapshotRef.current = null
-      return
-    }
+    let nextPatient = emptyPatientFormData
 
-    const currentFormData = form.getValues("form_data")
-
-    if (!("patient_name" in currentFormData)) {
-      lastSyncedPatientSnapshotRef.current = null
-      return
-    }
-
-    const nextSnapshot =
-      patientMode === "existing"
-        ? buildPatientSnapshot(selectedPatient)
-        : buildNewPatientSnapshot({
-          name: newPatientName,
-          cpf: newPatientCpf,
-          birthDate: newPatientBirthDate,
-        })
-
-    if (!nextSnapshot) {
-      lastSyncedPatientSnapshotRef.current = null
-      return
-    }
-
-    const nextFormData = mergeAidsPatientSnapshot(
-      currentFormData,
-      nextSnapshot,
-      lastSyncedPatientSnapshotRef.current
-    )
-
-    if (nextFormData !== currentFormData) {
-      form.setValue("form_data", nextFormData, {
-        shouldDirty: true,
-        shouldValidate: false,
+    if (patientMode === "new") {
+      nextPatient = toPatientFormData({
+        name: newPatientName,
+        cpf: newPatientCpf,
+        susCard: newPatientSusCard,
+        birthDate: newPatientBirthDate,
       })
+    } else if (selectedPatient) {
+      nextPatient = toPatientFormData(selectedPatient)
     }
 
-    lastSyncedPatientSnapshotRef.current = nextSnapshot
+    getPatientFieldUpdates(
+      form.getValues("form_data"),
+      syncedPatientRef.current,
+      nextPatient
+    ).forEach(({ name, value }) => {
+      form.setValue(`form_data.${name}`, value, { shouldDirty: true })
+
+      if (value) {
+        form.clearErrors(`form_data.${name}`)
+      }
+    })
+
+    syncedPatientRef.current = nextPatient
   }, [
     selectedPatient,
-    selectedType,
     patientMode,
     newPatientBirthDate,
     newPatientCpf,
     newPatientName,
+    newPatientSusCard,
     form,
   ])
 
@@ -746,9 +646,11 @@ export function NotificationForm({
                 form.clearErrors("form_data")
                 form.setValue(
                   "form_data",
-                  buildFormDataDefaults(
-                    value as NotificationTypeSlug,
-                    patientMode === "existing" ? selectedPatient : undefined
+                  carryPatientFields(
+                    getNotificationTypeDefinition(value as NotificationTypeSlug)
+                      .defaultValues,
+                    form.getValues("form_data"),
+                    syncedPatientRef.current
                   ),
                   {
                     shouldDirty: true,
