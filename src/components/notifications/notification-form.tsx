@@ -249,7 +249,8 @@ export function NotificationForm({
       unit_id: activeUnits[0]?.id ?? "",
       notification_type_slug: defaultNotificationType,
       status: "pending",
-      notification_date: toLocalDateString(new Date()),
+      // Preenchida no navegador: a página é gerada no build, com a data daquele dia.
+      notification_date: "",
       occurrence_date: "",
       notes: "",
       form_data: {
@@ -312,6 +313,12 @@ export function NotificationForm({
     sections: definition.sections,
     formData,
   })
+
+  React.useEffect(() => {
+    if (!form.getValues("notification_date")) {
+      form.setValue("notification_date", toLocalDateString(new Date()))
+    }
+  }, [form])
 
   React.useEffect(() => {
     const selectedUnitId = form.getValues("unit_id")
