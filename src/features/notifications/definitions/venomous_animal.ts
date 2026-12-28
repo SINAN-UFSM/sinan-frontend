@@ -542,7 +542,7 @@ const accidentDataSection = {
     },
     {
       name: "spider_type",
-      label: "Serpente - Tipo de Acidente",
+      label: "Aranha - Tipo de Acidente",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "9",
@@ -556,7 +556,7 @@ const accidentDataSection = {
     },
     {
       name: "caterpillar_type",
-      label: "Serpente - Tipo de Acidente",
+      label: "Lagarta - Tipo de Acidente",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "9",
