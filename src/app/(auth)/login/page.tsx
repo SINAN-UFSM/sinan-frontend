@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 
 import { useAuth } from "@/hooks/use-auth"
+import { USE_MOCKS } from "@/lib/constants"
 import { getPostLoginPath } from "@/lib/routes"
 import { loginSchema, type LoginSchema } from "@/schemas/auth.schema"
 import { getApiErrorMessage } from "@/services/api"
@@ -34,10 +35,10 @@ export default function LoginPage() {
 
   const form = useForm<LoginSchema>({
     resolver: zodResolver(loginSchema),
-    defaultValues: {
-      email: "admin@sissaude.local",
-      password: "123456",
-    },
+    // Os mocks aceitam qualquer credencial, então o preenchimento só poupa digitação.
+    defaultValues: USE_MOCKS
+      ? { email: "admin@sinan.local", password: "123456" }
+      : { email: "", password: "" },
   })
 
   async function handleSubmit(values: LoginSchema) {
@@ -102,20 +103,12 @@ export default function LoginPage() {
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between gap-4">
-                <label
-                  className="block text-sm font-medium text-foreground"
-                  htmlFor="password"
-                >
-                  Senha
-                </label>
-                <a
-                  className="text-xs font-medium text-brand transition-colors hover:text-brand-hover"
-                  href="#"
-                >
-                  Esqueci minha senha
-                </a>
-              </div>
+              <label
+                className="block text-sm font-medium text-foreground"
+                htmlFor="password"
+              >
+                Senha
+              </label>
 
               <div className="relative">
                 <input
@@ -154,22 +147,13 @@ export default function LoginPage() {
               </div>
             ) : null}
 
-            <div className="space-y-3 pt-1">
-              <button
-                className="w-full rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-70"
-                type="submit"
-                disabled={isLoading}
-              >
-                {isLoading ? "Autenticando..." : "Entrar"}
-              </button>
-
-              <button
-                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
-                type="button"
-              >
-                Entrar com gov.br
-              </button>
-            </div>
+            <button
+              className="w-full rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-70"
+              type="submit"
+              disabled={isLoading}
+            >
+              {isLoading ? "Autenticando..." : "Entrar"}
+            </button>
 
             <p className="text-center text-sm text-muted-foreground">
               Ainda não tem acesso? Solicite seu cadastro a um administrador.
@@ -177,27 +161,13 @@ export default function LoginPage() {
           </form>
         </section>
 
-        <div className="mt-6 flex flex-col items-center gap-4 text-center">
-          <Image
-            className="h-6 w-auto object-contain opacity-50 grayscale"
-            alt="Ministério da Saúde"
-            src={MINISTRY_LOGO_URL}
-            width={170}
-            height={34}
-          />
-
-          <div className="flex flex-wrap justify-center gap-4 text-xs text-muted-foreground">
-            <a className="transition-colors hover:text-foreground" href="#">
-              Termos de Uso
-            </a>
-            <a className="transition-colors hover:text-foreground" href="#">
-              Privacidade
-            </a>
-            <a className="transition-colors hover:text-foreground" href="#">
-              Suporte
-            </a>
-          </div>
-        </div>
+        <Image
+          className="mx-auto mt-6 h-6 w-auto object-contain opacity-50 grayscale"
+          alt="Ministério da Saúde"
+          src={MINISTRY_LOGO_URL}
+          width={170}
+          height={34}
+        />
       </main>
     </div>
   )
