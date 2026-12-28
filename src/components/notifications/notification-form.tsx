@@ -56,10 +56,8 @@ import type {
   NotificationTypeSlug,
 } from "@/types/notification"
 import type { Patient } from "@/types/patient"
-import type { Unit } from "@/types/unit"
 
 const defaultNotificationType = "aids" satisfies NotificationTypeSlug
-const emptyUnits: Unit[] = []
 const emptyNewPatient: NotificationFormSchema["new_patient"] = {
   name: "",
   cpf: "",
@@ -223,7 +221,10 @@ export function NotificationForm({
 }: NotificationFormProps) {
   const createPatient = useCreatePatient()
   const unitsQuery = useUnits()
-  const units = unitsQuery.data?.data ?? emptyUnits
+  const activeUnits = React.useMemo(
+    () => (unitsQuery.data?.data ?? []).filter((unit) => unit.isActive),
+    [unitsQuery.data]
+  )
   const [patientSearch, setPatientSearch] = React.useState("")
   const [submitErrorMessage, setSubmitErrorMessage] = React.useState<
     string | null
@@ -245,7 +246,7 @@ export function NotificationForm({
       patient_id: undefined,
       patient_mode: "existing",
       new_patient: emptyNewPatient,
-      unit_id: units[0]?.id,
+      unit_id: activeUnits[0]?.id ?? "",
       notification_type_slug: defaultNotificationType,
       status: "pending",
       notification_date: toLocalDateString(new Date()),
@@ -313,14 +314,22 @@ export function NotificationForm({
   })
 
   React.useEffect(() => {
-    if (units.length === 0) {
+    const selectedUnitId = form.getValues("unit_id")
+
+    if (!selectedUnitId) {
+      if (activeUnits.length > 0) {
+        form.setValue("unit_id", activeUnits[0].id)
+        form.clearErrors("unit_id")
+      }
+
       return
     }
 
-    if (!form.getValues("unit_id")) {
-      form.setValue("unit_id", units[0].id)
+    // A unidade escolhida foi desativada: limpa o campo em vez de trocá-la sem avisar.
+    if (!activeUnits.some((unit) => unit.id === selectedUnitId)) {
+      form.setValue("unit_id", "", { shouldValidate: true })
     }
-  }, [units, form])
+  }, [activeUnits, form])
 
   React.useEffect(() => {
     let nextPatient = emptyPatientFormData
@@ -359,10 +368,11 @@ export function NotificationForm({
     form,
   ])
 
-  const unitOptions = units.map((unit) => ({
+  const unitOptions = activeUnits.map((unit) => ({
     label: `${unit.name} - ${unit.city}/${unit.state}`,
-    value: String(unit.id),
+    value: unit.id,
   }))
+  const hasNoActiveUnits = unitsQuery.isSuccess && activeUnits.length === 0
 
   const submitLabel =
     createPatient.isPending
@@ -625,18 +635,31 @@ export function NotificationForm({
             )}
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            <SelectField
-              control={form.control}
-              name="unit_id"
-              label="Unidade notificadora"
-              placeholder="Selecione uma unidade"
-              options={unitOptions}
-              disabled={unitsQuery.isPending}
-              description={
-                unitsQuery.isPending ? "Carregando unidades..." : undefined
-              }
-            />
+          <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-2">
+              <SelectField
+                control={form.control}
+                name="unit_id"
+                label="Unidade notificadora"
+                placeholder="Selecione uma unidade"
+                options={unitOptions}
+                disabled={unitOptions.length === 0}
+                description={
+                  unitsQuery.isPending
+                    ? "Carregando unidades..."
+                    : hasNoActiveUnits
+                      ? "Nenhuma unidade ativa. Cadastre uma unidade antes de notificar."
+                      : undefined
+                }
+              />
+              {unitsQuery.isLoadingError ? (
+                <ErrorAlert
+                  error={unitsQuery.error}
+                  onRetry={() => unitsQuery.refetch()}
+                  isRetrying={unitsQuery.isFetching}
+                />
+              ) : null}
+            </div>
             <SelectField
               control={form.control}
               name="notification_type_slug"
