@@ -451,6 +451,7 @@ function BrazilMap({ markers, maxTotal, groupNoun }: BrazilMapProps) {
 
           {groups.map((group) => {
             const isSelected = group === selectedGroup
+            const isGroup = group.members.length > 1
             const description = `${group.name}: ${numberFormatter.format(group.total)} registro(s)`
 
             return (
@@ -464,7 +465,8 @@ function BrazilMap({ markers, maxTotal, groupNoun }: BrazilMapProps) {
               >
                 <button
                   className={cn(
-                    "grid place-items-center rounded-full border-2 border-background bg-brand text-[0.65rem] font-semibold text-brand-foreground shadow-lg outline-none hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-ring",
+                    "grid place-items-center rounded-full border-background bg-brand text-[0.65rem] font-semibold text-brand-foreground shadow-lg outline-none hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-ring",
+                    isGroup ? "border-6 border-double" : "border-2",
                     isSelected && "bg-brand-strong ring-2 ring-ring"
                   )}
                   type="button"
@@ -493,9 +495,7 @@ function BrazilMap({ markers, maxTotal, groupNoun }: BrazilMapProps) {
                       marginTop: group.label.offsetY,
                     }}
                   >
-                    {group.members.length > 1
-                      ? group.name
-                      : group.anchor.label}
+                    {isGroup ? group.name : group.anchor.label}
                   </span>
                 ) : null}
               </div>
@@ -509,6 +509,16 @@ function BrazilMap({ markers, maxTotal, groupNoun }: BrazilMapProps) {
           ) : null}
         </div>
       </div>
+
+      {groups.some((group) => group.members.length > 1) ? (
+        <p className="flex items-center gap-2 text-xs text-muted-foreground">
+          <span
+            className="size-5 shrink-0 rounded-full border-6 border-double border-background bg-brand"
+            aria-hidden="true"
+          />
+          Anel duplo: soma de várias {groupNoun} próximas.
+        </p>
+      ) : null}
 
       <div id={detailsId} aria-live="polite">
         {selectedGroup ? (

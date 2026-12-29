@@ -237,9 +237,13 @@ const MARKER_LABEL_PADDING = 8
 const MARKER_MIN_SIZE = 24
 const MARKER_SIZE_RANGE = 12
 const MARKER_DIGIT_WIDTH = 7
+const MARKER_GAP = 2
+// Espaço que o anel duplo de um grupo tira do texto.
+const GROUP_RING_SIZE = 8
 
 const numberFormatter = new Intl.NumberFormat("pt-BR")
 
+type Circle = { x: number; y: number; radius: number }
 type Box = { left: number; right: number; top: number; bottom: number }
 
 function buildGroup(
@@ -248,6 +252,8 @@ function buildGroup(
   { maxTotal, getGroupName }: GroupMarkersOptions
 ): MarkerGroup {
   const total = members.reduce((sum, member) => sum + member.total, 0)
+  const textWidth =
+    numberFormatter.format(total).length * MARKER_DIGIT_WIDTH + 8
 
   return {
     anchor,
@@ -256,7 +262,7 @@ function buildGroup(
     name: members.length > 1 ? getGroupName(members.length) : anchor.name,
     size: Math.max(
       MARKER_MIN_SIZE + Math.min(1, total / maxTotal) * MARKER_SIZE_RANGE,
-      numberFormatter.format(total).length * MARKER_DIGIT_WIDTH + 8
+      members.length > 1 ? textWidth + GROUP_RING_SIZE : textWidth
     ),
   }
 }
@@ -270,13 +276,26 @@ function getBox(x: number, y: number, width: number, height: number): Box {
   }
 }
 
-function getMarkerBox({ anchor, size }: MarkerGroup, mapWidth: number) {
-  return getBox(
-    (anchor.x / 100) * mapWidth,
-    (anchor.y / 100) * mapWidth,
-    size,
-    size
+function getCircle({ anchor, size }: MarkerGroup, mapWidth: number): Circle {
+  return {
+    x: (anchor.x / 100) * mapWidth,
+    y: (anchor.y / 100) * mapWidth,
+    radius: size / 2,
+  }
+}
+
+function circlesOverlap(left: Circle, right: Circle) {
+  return (
+    Math.hypot(left.x - right.x, left.y - right.y) <
+    left.radius + right.radius + MARKER_GAP
   )
+}
+
+function boxOverlapsCircle(box: Box, { x, y, radius }: Circle) {
+  const nearestX = Math.max(box.left, Math.min(box.right, x))
+  const nearestY = Math.max(box.top, Math.min(box.bottom, y))
+
+  return Math.hypot(x - nearestX, y - nearestY) < radius
 }
 
 function boxesOverlap(left: Box, right: Box) {
@@ -290,7 +309,8 @@ function boxesOverlap(left: Box, right: Box) {
 
 /** Procura espaço para cada etiqueta, primeiro para as de maior total. */
 function placeLabels(groups: MarkerGroup[], mapWidth: number): MarkerGroup[] {
-  const occupied = groups.map((group) => getMarkerBox(group, mapWidth))
+  const circles = groups.map((group) => getCircle(group, mapWidth))
+  const labelBoxes: Box[] = []
 
   return [...groups]
     .sort((left, right) => right.total - left.total)
@@ -300,8 +320,7 @@ function placeLabels(groups: MarkerGroup[], mapWidth: number): MarkerGroup[] {
         MARKER_LABEL_MAX_WIDTH,
         text.length * MARKER_LABEL_CHARACTER_WIDTH + MARKER_LABEL_PADDING
       )
-      const x = (group.anchor.x / 100) * mapWidth
-      const y = (group.anchor.y / 100) * mapWidth
+      const { x, y } = getCircle(group, mapWidth)
       const distanceX = (group.size + width) / 2 + MARKER_LABEL_GAP
       const distanceY =
         (group.size + MARKER_LABEL_HEIGHT) / 2 + MARKER_LABEL_GAP
@@ -318,12 +337,13 @@ function placeLabels(groups: MarkerGroup[], mapWidth: number): MarkerGroup[] {
           box.right <= mapWidth &&
           box.top >= 0 &&
           box.bottom <= mapWidth &&
-          !occupied.some((other) => boxesOverlap(box, other))
+          !circles.some((circle) => boxOverlapsCircle(box, circle)) &&
+          !labelBoxes.some((other) => boxesOverlap(box, other))
         )
       })
 
       if (label) {
-        occupied.push(
+        labelBoxes.push(
           getBox(
             x + label.offsetX,
             y + label.offsetY,
@@ -355,10 +375,7 @@ export function groupMarkers(
     // O grupo muda de tamanho e de posição ao crescer, então compara de novo.
     while (
       (overlappingIndex = groups.findIndex((other) =>
-        boxesOverlap(
-          getMarkerBox(group, mapWidth),
-          getMarkerBox(other, mapWidth)
-        )
+        circlesOverlap(getCircle(group, mapWidth), getCircle(other, mapWidth))
       )) !== -1
     ) {
       const [other] = groups.splice(overlappingIndex, 1)
