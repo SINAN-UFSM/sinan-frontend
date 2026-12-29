@@ -50,6 +50,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     window.addEventListener("storage", handleSessionChange)
+    // A sessão pode ter mudado antes de o evento ser ouvido.
+    handleSessionChange()
 
     return () => window.removeEventListener("storage", handleSessionChange)
   }, [user])
