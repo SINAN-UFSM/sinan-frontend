@@ -15,7 +15,7 @@ Abra `http://localhost:3000`.
 
 ## API
 
-Por padrao o app usa mocks locais:
+Por padrão o app usa mocks locais:
 
 ```env
 NEXT_PUBLIC_USE_MOCKS=true
@@ -31,16 +31,18 @@ NEXT_PUBLIC_USE_MOCKS=false
 `API_URL` é a origem do backend, sem caminho. O Next repassa `/api/v1/*` para ela
 (`rewrites` em `next.config.ts`), o que dispensa CORS. O valor é fixado no build.
 
-Por enquanto, só o login e o logout seguem o contrato do backend.
+Já seguem o contrato do backend: login, logout, renovação da sessão, criação de
+usuários, unidades e pacientes. Notificações, dashboard e relatórios ainda usam o
+formato antigo e só funcionam com os mocks.
 
-O cliente Axios fica em `src/services/api.ts`. O token e enviado via
-`Authorization: Bearer <token>` quando existe sessao salva.
+O cliente Axios fica em `src/services/api.ts`. O token é enviado via
+`Authorization: Bearer <token>` quando existe sessão salva.
 
 ## Tema
 
 As cores do sistema ficam centralizadas em `src/styles/theme.css`.
 
-Use tokens semanticos nos componentes, por exemplo:
+Use tokens semânticos nos componentes, por exemplo:
 
 - `bg-brand`
 - `hover:bg-brand-hover`
@@ -50,7 +52,7 @@ Use tokens semanticos nos componentes, por exemplo:
 - `from-brand-hero-from`
 - `to-brand-hero-to`
 
-Para mudar a identidade visual, altere as variaveis CSS desse arquivo em vez de
+Para mudar a identidade visual, altere as variáveis CSS desse arquivo em vez de
 usar classes diretas como `blue-600` ou valores hexadecimais nos componentes.
 
 ## Rotas iniciais
