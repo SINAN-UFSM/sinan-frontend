@@ -57,6 +57,16 @@ function redirectToLogin() {
   }
 }
 
+/** O redirecionamento recarrega a página e perderia as revogações em andamento. */
+function redirectAfterRevocations() {
+  void waitForRevocations().then(() => {
+    // Com um novo login em andamento ou concluído, não há o que redirecionar.
+    if (!getAccessToken()) {
+      redirectToLogin()
+    }
+  })
+}
+
 function isUnauthorized(error: unknown) {
   return axios.isAxiosError(error) && error.response?.status === 401
 }
@@ -165,12 +175,12 @@ api.interceptors.response.use(
         const refreshToken = getRefreshToken()
 
         clearSession()
-        // O redirecionamento recarrega a página e perderia as novas tentativas.
-        void discardRefreshToken(refreshToken).then(() => {
-          if (!getAccessToken()) {
-            redirectToLogin()
-          }
-        })
+
+        if (refreshToken) {
+          discardRefreshToken(refreshToken)
+        }
+
+        redirectAfterRevocations()
       }
 
       return Promise.reject(error)
@@ -179,14 +189,7 @@ api.interceptors.response.use(
     const token = await renewAccessToken(rejectedToken)
 
     if (!token) {
-      // O redirecionamento recarrega a página e perderia essas revogações.
-      void waitForRevocations().then(() => {
-        // Com um novo login em andamento ou concluído, não há o que redirecionar.
-        if (!getAccessToken()) {
-          redirectToLogin()
-        }
-      })
-
+      redirectAfterRevocations()
       return Promise.reject(error)
     }
 

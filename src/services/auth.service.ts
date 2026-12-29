@@ -60,7 +60,7 @@ export const authService = {
 
       return { ...tokens, user } satisfies AuthResponse
     } catch {
-      void discardRefreshToken(tokens.refreshToken)
+      discardRefreshToken(tokens.refreshToken)
 
       throw new Error(
         "Não foi possível carregar os dados do usuário. Tente novamente."

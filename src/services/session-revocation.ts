@@ -13,6 +13,8 @@ const listeners = new Set<() => void>()
 // resultado das anteriores deixa de afetar o aviso.
 let pending = new Set<Promise<void>>()
 let hasFailed = false
+// Revogações sem aviso, também aguardadas antes de recarregar a página.
+const silentRevocations = new Set<Promise<unknown>>()
 
 function notifyListeners() {
   listeners.forEach((listener) => listener())
@@ -42,7 +44,7 @@ export function dismissLogoutWarning() {
 
 /** Aguarda as revogações em andamento, que uma recarga da página perderia. */
 export async function waitForRevocations() {
-  await Promise.all(pending)
+  await Promise.all([...pending, ...silentRevocations])
 }
 
 function isTransientFailure(error: unknown) {
@@ -87,10 +89,12 @@ async function requestRevocation(refreshToken: string) {
  * Revoga um refresh token que a pessoa não chegou a usar ou que a API deixou de
  * aceitar. Ela não clicou em "Sair", então uma falha não vira aviso.
  */
-export async function discardRefreshToken(refreshToken: string | null) {
-  if (refreshToken) {
-    await requestRevocation(refreshToken)
-  }
+export function discardRefreshToken(refreshToken: string) {
+  const revocation = requestRevocation(refreshToken).finally(() =>
+    silentRevocations.delete(revocation)
+  )
+
+  silentRevocations.add(revocation)
 }
 
 /**
