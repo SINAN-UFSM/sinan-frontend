@@ -188,6 +188,13 @@ function getDominantDisease(summary: StateSummary) {
   return disease
 }
 
+function listMemberNames(members: Array<{ name: string }>) {
+  const names = members.slice(0, 3).map((member) => member.name)
+  const hiddenCount = members.length - names.length
+
+  return `${names.join(", ")}${hiddenCount > 0 ? ` e mais ${hiddenCount}` : ""}`
+}
+
 /** Sem `notifications` ou `units`, mostra o erro ou, se não houver, o carregamento. */
 export function DiseaseMap({
   notifications,
@@ -452,7 +459,10 @@ function BrazilMap({ markers, maxTotal, groupNoun }: BrazilMapProps) {
           {groups.map((group) => {
             const isSelected = group === selectedGroup
             const isGroup = group.members.length > 1
-            const description = `${group.name}: ${numberFormatter.format(group.total)} registro(s)`
+            const place = isGroup
+              ? `${group.name} (${listMemberNames(group.members)})`
+              : group.name
+            const description = `${place}: ${numberFormatter.format(group.total)} registro(s)`
 
             return (
               <div
