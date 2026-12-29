@@ -467,7 +467,7 @@ function BrazilMap({ markers, maxTotal, groupNoun }: BrazilMapProps) {
                   className={cn(
                     "grid place-items-center rounded-full border-background bg-brand text-[0.65rem] font-semibold text-brand-foreground shadow-lg outline-none hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-ring",
                     isGroup ? "border-6 border-double" : "border-2",
-                    isSelected && "bg-brand-strong ring-2 ring-ring"
+                    isSelected && "bg-brand-strong"
                   )}
                   type="button"
                   title={description}
