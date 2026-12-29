@@ -9,6 +9,7 @@ import {
   saveTokens,
 } from "@/lib/session"
 import {
+  discardRefreshToken,
   revokeRefreshToken,
   waitForRevocations,
 } from "@/services/session-revocation"
@@ -153,7 +154,14 @@ api.interceptors.response.use(
 
     // O token recém-renovado também foi recusado: não adianta insistir.
     if (config.isAuthRetry) {
+      const refreshToken = getRefreshToken()
+
       clearSession()
+
+      if (refreshToken) {
+        void discardRefreshToken(refreshToken)
+      }
+
       redirectToLogin()
       return Promise.reject(error)
     }

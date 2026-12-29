@@ -2,7 +2,10 @@ import axios from "axios"
 
 import { USE_MOCKS } from "@/lib/constants"
 import { api } from "@/services/api"
-import { revokeRefreshToken } from "@/services/session-revocation"
+import {
+  discardRefreshToken,
+  revokeRefreshToken,
+} from "@/services/session-revocation"
 import type {
   AuthResponse,
   AuthTokens,
@@ -57,6 +60,8 @@ export const authService = {
 
       return { ...tokens, user } satisfies AuthResponse
     } catch {
+      void discardRefreshToken(tokens.refreshToken)
+
       throw new Error(
         "Não foi possível carregar os dados do usuário. Tente novamente."
       )
