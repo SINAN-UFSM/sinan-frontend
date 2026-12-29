@@ -5,6 +5,14 @@ import { MapPin } from "lucide-react"
 
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import {
+  brazilOutlinePath,
+  groupMarkers,
+  MARKER_LABEL_HEIGHT,
+  projectCoordinates,
+  statePositions,
+  type MapMarker,
+} from "@/components/maps/brazil-map"
+import {
   Card,
   CardContent,
   CardDescription,
@@ -44,43 +52,7 @@ type LocationSummary = {
   diseases: Record<string, number>
 }
 
-const statePositions: Record<string, { x: number; y: number }> = {
-  AC: { x: 13, y: 54 },
-  AL: { x: 78, y: 52 },
-  AM: { x: 25, y: 32 },
-  AP: { x: 48, y: 13 },
-  BA: { x: 69, y: 61 },
-  CE: { x: 76, y: 37 },
-  DF: { x: 58, y: 63 },
-  ES: { x: 73, y: 75 },
-  GO: { x: 55, y: 64 },
-  MA: { x: 62, y: 35 },
-  MG: { x: 64, y: 72 },
-  MS: { x: 45, y: 75 },
-  MT: { x: 43, y: 60 },
-  PA: { x: 48, y: 27 },
-  PB: { x: 80, y: 42 },
-  PE: { x: 80, y: 47 },
-  PI: { x: 68, y: 42 },
-  PR: { x: 55, y: 86 },
-  RJ: { x: 69, y: 80 },
-  RN: { x: 82, y: 38 },
-  RO: { x: 29, y: 58 },
-  RR: { x: 33, y: 14 },
-  RS: { x: 55, y: 96 },
-  SC: { x: 58, y: 91 },
-  SE: { x: 78, y: 56 },
-  SP: { x: 60, y: 80 },
-  TO: { x: 58, y: 48 },
-}
-
 const numberFormatter = new Intl.NumberFormat("pt-BR")
-const brazilBounds = {
-  minLatitude: -33.8,
-  maxLatitude: 5.3,
-  minLongitude: -73.9,
-  maxLongitude: -34.7,
-}
 
 function normalizeState(state?: string) {
   const normalized = state?.trim().toUpperCase()
@@ -138,22 +110,6 @@ function hasCoordinates(
     typeof unit.longitude === "number" &&
     Number.isFinite(unit.longitude)
   )
-}
-
-function projectCoordinates(latitude: number, longitude: number) {
-  const x =
-    ((longitude - brazilBounds.minLongitude) /
-      (brazilBounds.maxLongitude - brazilBounds.minLongitude)) *
-    100
-  const y =
-    ((brazilBounds.maxLatitude - latitude) /
-      (brazilBounds.maxLatitude - brazilBounds.minLatitude)) *
-    100
-
-  return {
-    x: Math.min(100, Math.max(0, x)),
-    y: Math.min(100, Math.max(0, y)),
-  }
 }
 
 function buildLocationSummaries(
@@ -331,94 +287,30 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
           ))}
         </div>
 
-        <div className="relative aspect-[4/3] min-h-80 overflow-hidden rounded-xl border border-border bg-muted/30">
-          <svg
-            className="absolute inset-0 size-full text-border"
-            viewBox="0 0 100 100"
-            aria-hidden="true"
-          >
-            <path
-              d="M33 7 L48 11 L58 22 L74 28 L86 43 L78 58 L72 73 L62 82 L58 96 L45 90 L37 78 L25 71 L18 58 L8 49 L18 35 L20 20 Z"
-              fill="currentColor"
-              opacity="0.42"
-            />
-            <path
-              d="M33 7 L48 11 L58 22 L74 28 L86 43 L78 58 L72 73 L62 82 L58 96 L45 90 L37 78 L25 71 L18 58 L8 49 L18 35 L20 20 Z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="0.8"
-            />
-          </svg>
-
-          {hasPreciseLocations ? (
-            locationSummaries.map((summary) => {
-              const position = projectCoordinates(
-                summary.latitude ?? 0,
-                summary.longitude ?? 0
-              )
-              const size = 0.9 + (summary.total / maxTotal) * 1.25
-
-              return (
-                <div
-                  className="absolute -translate-x-1/2 -translate-y-1/2"
-                  key={summary.id}
-                  style={{
-                    left: `${position.x}%`,
-                    top: `${position.y}%`,
-                  }}
-                >
-                  <div
-                    className="grid place-items-center rounded-full border-2 border-background bg-brand text-[0.65rem] font-semibold text-brand-foreground shadow-lg"
-                    title={`${summary.name}: ${summary.total} registro(s)`}
-                    style={{
-                      width: `${size}rem`,
-                      height: `${size}rem`,
-                    }}
-                  >
-                    {summary.total}
-                  </div>
-                  <span className="absolute left-1/2 top-full mt-1 max-w-24 -translate-x-1/2 rounded bg-background/90 px-1 text-center text-[0.65rem] font-medium leading-tight text-foreground shadow-sm">
-                    {summary.city}/{summary.state}
-                  </span>
-                </div>
-              )
-            })
-          ) : mappedSummaries.length > 0 ? (
-            mappedSummaries.map((summary) => {
-              const position = statePositions[summary.state]
-              const size = 0.9 + (summary.total / maxTotal) * 1.25
-
-              return (
-                <div
-                  className="absolute -translate-x-1/2 -translate-y-1/2"
-                  key={summary.state}
-                  style={{
-                    left: `${position.x}%`,
-                    top: `${position.y}%`,
-                  }}
-                >
-                  <div
-                    className="grid place-items-center rounded-full border-2 border-background bg-brand text-[0.65rem] font-semibold text-brand-foreground shadow-lg"
-                    title={`${summary.state}: ${summary.total} registro(s)`}
-                    style={{
-                      width: `${size}rem`,
-                      height: `${size}rem`,
-                    }}
-                  >
-                    {summary.total}
-                  </div>
-                  <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 rounded bg-background/90 px-1 text-[0.65rem] font-medium text-foreground shadow-sm">
-                    {summary.state}
-                  </span>
-                </div>
-              )
-            })
-          ) : (
-            <div className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-muted-foreground">
-              Nenhum registro com UF encontrada para o filtro selecionado.
-            </div>
-          )}
-        </div>
+        <BrazilMap
+          markers={
+            hasPreciseLocations
+              ? locationSummaries.map((summary) => ({
+                  id: summary.id,
+                  name: summary.name,
+                  label: `${summary.city}/${summary.state}`,
+                  total: summary.total,
+                  ...projectCoordinates(
+                    summary.latitude ?? 0,
+                    summary.longitude ?? 0
+                  ),
+                }))
+              : mappedSummaries.map((summary) => ({
+                  id: summary.state,
+                  name: summary.state,
+                  label: summary.state,
+                  total: summary.total,
+                  ...statePositions[summary.state],
+                }))
+          }
+          maxTotal={maxTotal}
+          groupNoun={hasPreciseLocations ? "unidades" : "UFs"}
+        />
       </div>
 
       <div className="grid content-start gap-3">
@@ -491,6 +383,162 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
           <p className="text-xs text-muted-foreground">
             Exibição por UF. Quando o backend enviar latitude/longitude das
             unidades via CNES, o mapa passa a mostrar os pontos exatos.
+          </p>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+type BrazilMapProps = {
+  markers: MapMarker[]
+  maxTotal: number
+  groupNoun: string
+}
+
+function BrazilMap({ markers, maxTotal, groupNoun }: BrazilMapProps) {
+  const mapRef = React.useRef<HTMLDivElement>(null)
+  const detailsId = React.useId()
+  const [mapWidth, setMapWidth] = React.useState(320)
+  const [selectedMarkerId, setSelectedMarkerId] = React.useState<string>()
+
+  React.useEffect(() => {
+    const element = mapRef.current
+
+    if (!element) {
+      return
+    }
+
+    const observer = new ResizeObserver(([entry]) => {
+      setMapWidth(entry.contentRect.width)
+    })
+
+    observer.observe(element)
+
+    return () => observer.disconnect()
+  }, [])
+
+  const groups = groupMarkers(markers, {
+    mapWidth,
+    maxTotal,
+    getGroupName: (count) => `${numberFormatter.format(count)} ${groupNoun}`,
+  })
+  const selectedGroup = groups.find((group) =>
+    group.members.some((member) => member.id === selectedMarkerId)
+  )
+
+  return (
+    <div className="grid gap-3">
+      <div className="overflow-hidden rounded-xl border border-border bg-muted/30">
+        <div
+          className="relative mx-auto aspect-square w-full max-w-lg"
+          ref={mapRef}
+        >
+          <svg
+            className="absolute inset-0 size-full text-border"
+            viewBox="0 0 100 100"
+            aria-hidden="true"
+          >
+            <path
+              d={brazilOutlinePath}
+              fill="currentColor"
+              fillOpacity="0.42"
+              stroke="currentColor"
+              strokeWidth="0.8"
+              strokeLinejoin="round"
+            />
+          </svg>
+
+          {groups.map((group) => {
+            const isSelected = group === selectedGroup
+            const description = `${group.name}: ${numberFormatter.format(group.total)} registro(s)`
+
+            return (
+              <div
+                className="absolute -translate-x-1/2 -translate-y-1/2"
+                key={group.anchor.id}
+                style={{
+                  left: `${group.anchor.x}%`,
+                  top: `${group.anchor.y}%`,
+                }}
+              >
+                <button
+                  className={cn(
+                    "grid place-items-center rounded-full border-2 border-background bg-brand text-[0.65rem] font-semibold text-brand-foreground shadow-lg outline-none hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-ring",
+                    isSelected && "bg-brand-strong ring-2 ring-ring"
+                  )}
+                  type="button"
+                  title={description}
+                  aria-label={description}
+                  aria-expanded={isSelected}
+                  aria-controls={detailsId}
+                  style={{ width: group.size, height: group.size }}
+                  onClick={() =>
+                    setSelectedMarkerId(
+                      isSelected ? undefined : group.anchor.id
+                    )
+                  }
+                >
+                  {numberFormatter.format(group.total)}
+                </button>
+                {group.label ? (
+                  <span
+                    className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 truncate rounded bg-background/90 px-1 text-center text-[0.65rem] font-medium text-foreground shadow-sm"
+                    aria-hidden="true"
+                    style={{
+                      width: group.label.width,
+                      height: MARKER_LABEL_HEIGHT,
+                      lineHeight: `${MARKER_LABEL_HEIGHT}px`,
+                      marginLeft: group.label.offsetX,
+                      marginTop: group.label.offsetY,
+                    }}
+                  >
+                    {group.members.length > 1
+                      ? group.name
+                      : group.anchor.label}
+                  </span>
+                ) : null}
+              </div>
+            )
+          })}
+
+          {groups.length === 0 ? (
+            <div className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-muted-foreground">
+              Nenhum registro com UF encontrada para o filtro selecionado.
+            </div>
+          ) : null}
+        </div>
+      </div>
+
+      <div id={detailsId} aria-live="polite">
+        {selectedGroup ? (
+          <ul
+            className="grid max-h-56 gap-2 overflow-y-auto rounded-xl border border-border px-4 py-3 text-sm"
+            aria-label="Registros do marcador selecionado"
+            tabIndex={0}
+          >
+            {selectedGroup.members.map((member) => (
+              <li
+                className="flex items-start justify-between gap-3"
+                key={member.id}
+              >
+                <span className="min-w-0 wrap-anywhere">
+                  {member.name}
+                  {member.label !== member.name ? (
+                    <span className="block text-xs text-muted-foreground">
+                      {member.label}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="font-semibold">
+                  {numberFormatter.format(member.total)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : groups.length > 0 ? (
+          <p className="text-xs text-muted-foreground">
+            Selecione um marcador para ver os nomes e os totais.
           </p>
         ) : null}
       </div>
