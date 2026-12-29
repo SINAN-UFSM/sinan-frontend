@@ -2,6 +2,7 @@ import axios from "axios"
 
 import { USE_MOCKS } from "@/lib/constants"
 import { api } from "@/services/api"
+import { revokeRefreshToken } from "@/services/session-revocation"
 import type {
   AuthResponse,
   AuthTokens,
@@ -67,12 +68,6 @@ export const authService = {
       return
     }
 
-    await api.post(
-      "/auth/logout",
-      { refresh: refreshToken },
-      // Um 401 aqui não pode acionar o interceptor, que apagaria uma sessão
-      // iniciada enquanto a revogação ainda estava pendente.
-      { validateStatus: () => true }
-    )
+    await revokeRefreshToken(refreshToken)
   },
 }

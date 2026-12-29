@@ -11,6 +11,7 @@ import {
   saveSession,
 } from "@/lib/session"
 import { authService } from "@/services/auth.service"
+import { dismissLogoutWarning } from "@/services/session-revocation"
 import type { AuthResponse, LoginCredentials } from "@/types/auth"
 import type { User } from "@/types/user"
 
@@ -35,8 +36,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const persistSession = React.useCallback((response: AuthResponse) => {
-    // Descarta dados em cache do usuário anterior.
+    // Descarta dados em cache e o aviso de logout do usuário anterior.
     queryClient.clear()
+    dismissLogoutWarning()
     saveSession(response)
     setUser(response.user)
   }, [queryClient])
@@ -60,7 +62,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null)
 
     // A sessão local já foi encerrada: não espera a API nem depende dela.
-    authService.logout(refreshToken).catch(() => undefined)
+    void authService.logout(refreshToken)
   }, [queryClient])
 
   const value = React.useMemo<AuthContextValue>(
