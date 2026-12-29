@@ -41,7 +41,7 @@ const workflowCopy: Record<
   pending: {
     stage: "Editando",
     description:
-      "A notificação ainda esta em preenchimento e pode receber complementos.",
+      "A notificação ainda está em preenchimento e pode receber complementos.",
     actions: [
       {
         label: "Enviar para análise",
@@ -152,7 +152,7 @@ export default function NotificationDetailsPage() {
   return (
     <>
       <PageTitle
-        title={`Notificacao #${params.id}`}
+        title={`Notificação #${params.id}`}
         description="Acompanhe a evolução da notificação e os dados específicos do formulário."
       />
       {notificationQuery.isError ? (

@@ -19,7 +19,7 @@ const optionalTextSchema = z.string().optional();
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Capture o retrato do paciente na notificação, mesmo quando ele ja existe no cadastro geral.",
+    description: "Capture o retrato do paciente na notificação, mesmo quando ele já existe no cadastro geral.",
     columns: 3,
     fields: [
         {
@@ -172,9 +172,9 @@ const clinicalSection = {
         { name: "symptom_fever", label: "Febre", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "fever_temperature", label: "Febre - Temperatura °C", kind: "text", schema: optionalTextSchema, defaultValue: "" },
 
-        { name: "symptom_diarrhea", label: "Diarréia", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
-        { name: "diarrhea_episodes", label: "Diarréia - N.º de episódios/24 horas", kind: "text", schema: optionalTextSchema, defaultValue: "" },
-        { name: "diarrhea_duration", label: "Diarréia - Duração (dias)", kind: "text", schema: optionalTextSchema, defaultValue: "" },
+        { name: "symptom_diarrhea", label: "Diarreia", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
+        { name: "diarrhea_episodes", label: "Diarreia - N.º de episódios/24 horas", kind: "text", schema: optionalTextSchema, defaultValue: "" },
+        { name: "diarrhea_duration", label: "Diarreia - Duração (dias)", kind: "text", schema: optionalTextSchema, defaultValue: "" },
 
         { name: "blood_in_stool", label: "Presença de sangue nas fezes", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
 
@@ -283,7 +283,7 @@ const conclusionSection = {
         },
         {
             name: "isolated_case",
-            label: "Diarréia por rotavírus: Caso isolado",
+            label: "Diarreia por rotavírus: Caso isolado",
             kind: "select",
             schema: optionalTextSchema,
             defaultValue: "",

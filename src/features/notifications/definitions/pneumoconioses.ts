@@ -26,7 +26,7 @@ const smokingHabitOptions = [
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Capture o retrato do paciente na notificação, mesmo quando ele ja existe no cadastro geral.",
+    description: "Capture o retrato do paciente na notificação, mesmo quando ele já existe no cadastro geral.",
     columns: 3,
     fields: [
         {
@@ -263,7 +263,7 @@ const epidemiologicalBackgroundSection = {
         { name: "associated_cancer", label: "Agravos Assoc.: Câncer", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "associated_thyroiditis", label: "Agravos Assoc.: Tireoidite", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "associated_tuberculosis", label: "Agravos Assoc.: Tuberculose", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
-        { name: "associated_rheumatoid_arthritis", label: "Agravos Assoc.: Artrite reumatóide", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
+        { name: "associated_rheumatoid_arthritis", label: "Agravos Assoc.: Artrite reumatoide", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "associated_others", label: "Agravos Assoc.: Outras", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "associated_others_specify", label: "Outras (Especifique)", kind: "text", schema: optionalTextSchema, defaultValue: "" },
 

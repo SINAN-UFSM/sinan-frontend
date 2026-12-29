@@ -29,16 +29,16 @@ const mockPatients: Patient[] = [
     cpf: "12345678900",
     susCard: "898001234567890",
     birthDate: "1990-02-12",
-    birthCity: "Sao Paulo",
+    birthCity: "São Paulo",
     phone: "11999990000",
     gender: "FEMALE",
     raceColor: "MIXED",
     educationLevel: "COMPLETE_SECONDARY",
-    currentAddress: "Rua das Flores, 123, Sao Paulo - SP",
+    currentAddress: "Rua das Flores, 123, São Paulo - SP",
   },
   {
     id: "00000000-0000-4000-8000-000000000002",
-    name: "Joao Santos",
+    name: "João Santos",
     cpf: "98765432100",
     susCard: "898009876543210",
     birthDate: "1984-07-21",
@@ -47,7 +47,7 @@ const mockPatients: Patient[] = [
     gender: "MALE",
     raceColor: "WHITE",
     educationLevel: "COMPLETE_HIGHER_EDUCATION",
-    currentAddress: "Avenida Norte, 456, Sao Paulo - SP",
+    currentAddress: "Avenida Norte, 456, São Paulo - SP",
   },
   {
     id: "00000000-0000-4000-8000-000000000003",
@@ -60,7 +60,7 @@ const mockPatients: Patient[] = [
     gender: "FEMALE",
     raceColor: "BLACK",
     educationLevel: "COMPLETE_PRIMARY",
-    currentAddress: "Estrada Rural, km 7, Sao Paulo - SP",
+    currentAddress: "Estrada Rural, km 7, São Paulo - SP",
   },
 ]
 

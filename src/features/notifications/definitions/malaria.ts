@@ -17,7 +17,7 @@ const optionalTextSchema = z.string().optional();
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -72,7 +72,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -166,7 +166,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -372,7 +372,7 @@ const laboratoryDataSection = {
             options: [
             { value: "1",  label: "Negativo" },
             { value: "2",  label: "F" },
-            { value: "3",  label: "F+FG " },
+            { value: "3",  label: "F+FG" },
             { value: "4",  label: "V" },
             { value: "5",  label: "F+V" },
             { value: "6",  label: "V+FG" },
@@ -559,6 +559,6 @@ export const malariaNotificationDefinition = defineNotificationType({
     id: 127,
     slug: "malaria",
     label: "Malária",
-    description: "CASO SUSPEITO (área não endêmica):Toda pessoa residente ou que tenha se deslocado para área onde haja transmissão de malária, no período de 8 a 30 dias anterior à data dos primeiros sintomas, e que apresente febre acompanhada ou não dos seguintes sintomas: cefaléia, calafrios, sudorese, cansaço, mialgia; ou toda pessoa testada para malária durante investigação epidemiológica.",
+    description: "CASO SUSPEITO (área não endêmica): Toda pessoa residente ou que tenha se deslocado para área onde haja transmissão de malária, no período de 8 a 30 dias anterior à data dos primeiros sintomas, e que apresente febre acompanhada ou não dos seguintes sintomas: cefaleia, calafrios, sudorese, cansaço, mialgia; ou toda pessoa testada para malária durante investigação epidemiológica.",
     sections,
 });

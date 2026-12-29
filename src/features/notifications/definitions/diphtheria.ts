@@ -17,7 +17,7 @@ const optionalTextSchema = z.string().optional();
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -72,7 +72,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -166,7 +166,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -331,7 +331,7 @@ const epidemiologicalbackgroundSection = {
         },
         {
             name: "doses_number",
-            label: "Nº de Doses da Vacina Tríplice (DTP)ou Tetravalente (DTP+Hib) ou Dupla (DT ou dT)",
+            label: "Nº de Doses da Vacina Tríplice (DTP) ou Tetravalente (DTP+Hib) ou Dupla (DT ou dT)",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
@@ -360,12 +360,12 @@ const clinicalDataSection = {
     columns: 3,
     fields: [
         // Sinais e sintomas
-        { name: "sign_lymph_node_edema", label: "Sinais e Sintomas: Edema Ganglionar", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "sign_prostration", label: "Sinais e Sintomas: Prostração", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "sign_neck_edema", label: "Sinais e Sintomas: Edema de Pescoço", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "sign_pseudomembrane", label: "Sinais e Sintomas: Pseudomembrana", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "sign_fever", label: "Sinais e Sintomas: Febre", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "sign_pallor", label: "Sinais e Sintomas: Palidez", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "sign_lymph_node_edema", label: "Sinais e Sintomas: Edema Ganglionar", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "sign_prostration", label: "Sinais e Sintomas: Prostração", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "sign_neck_edema", label: "Sinais e Sintomas: Edema de Pescoço", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "sign_pseudomembrane", label: "Sinais e Sintomas: Pseudomembrana", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "sign_fever", label: "Sinais e Sintomas: Febre", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "sign_pallor", label: "Sinais e Sintomas: Palidez", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
         {
             name: "body_temperature",
             label: "Temperatura Corporal",
@@ -374,25 +374,25 @@ const clinicalDataSection = {
             defaultValue: undefined,
         },
         // Localização da pseudomembrana (placas)
-        { name: "pseudomembrane_nasal_cavity", label: "Localização da Pseudomembrana: Cavidade Nasal", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "pseudomembrane_tonsils", label: "Localização da Pseudomembrana: Amígdalas", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "pseudomembrane_genitals", label: "Localização da Pseudomembrana: Órgãos Genitais", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "pseudomembrane_palate", label: "Localização da Pseudomembrana: Palato", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "pseudomembrane_larynx", label: "Localização da Pseudomembrana: Laringe", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "pseudomembrane_ear_canal", label: "Localização da Pseudomembrana: Conduto Auditivo", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "pseudomembrane_pharynx", label: "Localização da Pseudomembrana: Faringe", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "pseudomembrane_trachea", label: "Localização da Pseudomembrana: Traqueia", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "pseudomembrane_skin", label: "Localização da Pseudomembrana: Pele", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "pseudomembrane_conjunctiva", label: "Localização da Pseudomembrana: Conjuntiva", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "pseudomembrane_nasal_cavity", label: "Localização da Pseudomembrana: Cavidade Nasal", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "pseudomembrane_tonsils", label: "Localização da Pseudomembrana: Amígdalas", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "pseudomembrane_genitals", label: "Localização da Pseudomembrana: Órgãos Genitais", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "pseudomembrane_palate", label: "Localização da Pseudomembrana: Palato", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "pseudomembrane_larynx", label: "Localização da Pseudomembrana: Laringe", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "pseudomembrane_ear_canal", label: "Localização da Pseudomembrana: Conduto Auditivo", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "pseudomembrane_pharynx", label: "Localização da Pseudomembrana: Faringe", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "pseudomembrane_trachea", label: "Localização da Pseudomembrana: Traqueia", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "pseudomembrane_skin", label: "Localização da Pseudomembrana: Pele", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "pseudomembrane_conjunctiva", label: "Localização da Pseudomembrana: Conjuntiva", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
         // Complicações
-        { name: "complications", label: "Complicações: Existiram", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "complication_myocarditis", label: "Complicação: Miocardite", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "complication_nephritis", label: "Complicação: Nefrite", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "complication_extremities_paralysis", label: "Complicação: Paralisia Bilateral e Simétrica das Extremidades", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "complication_palate_paralysis", label: "Complicação: Paralisia do Palato (Regurgitação, Líquido Pelo Nariz, Voz Anasalada)", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "complication_arrhythmia", label: "Complicação: Arritmias Cardíacas", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "complication_respiratory_muscles_paralysis", label: "Complicação: Paralisia dos Músculos Intercostais e Diafragma", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
-        { name: "complication_other", label: "Complicação: Outras", kind: "select", schema: z.string().min(1, "Campo obrigatorio"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "complications", label: "Complicações: Existiram", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "complication_myocarditis", label: "Complicação: Miocardite", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "complication_nephritis", label: "Complicação: Nefrite", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "complication_extremities_paralysis", label: "Complicação: Paralisia Bilateral e Simétrica das Extremidades", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "complication_palate_paralysis", label: "Complicação: Paralisia do Palato (Regurgitação, Líquido Pelo Nariz, Voz Anasalada)", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "complication_arrhythmia", label: "Complicação: Arritmias Cardíacas", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "complication_respiratory_muscles_paralysis", label: "Complicação: Paralisia dos Músculos Intercostais e Diafragma", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
+        { name: "complication_other", label: "Complicação: Outras", kind: "select", schema: z.string().min(1, "Campo obrigatório"), defaultValue: "", options: yesNoUnknownOptions },
         {
             name: "hospitalization_occurred",
             label: "Ocorreu Hospitalização",
@@ -446,7 +446,7 @@ const laboratoryDataSection = {
             name: "collect_material",
             label: "Material Coletado",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatorio"),
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options:  [
                 { label: "1 - Orofaringe", value: "1" },
@@ -467,7 +467,7 @@ const laboratoryDataSection = {
             name: "diphteria_culture",
             label: "Cultura para Difteria",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatorio"),
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options:  [
                 { label: "1- Positiva", value: "1" },
@@ -480,7 +480,7 @@ const laboratoryDataSection = {
             name: "toxic_prove",
             label: "Provas de Toxigenicidade",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatorio"),
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options:  [
                 { label: "1- Positiva", value: "1" },
@@ -543,7 +543,7 @@ const controlMeasureSection = {
             name: "close_communicants",
             label: "Realizada Identificação dos Comunicantes Íntimos",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatorio"),
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: yesNoUnknownOptions,
         },
@@ -558,7 +558,7 @@ const controlMeasureSection = {
             name: "second_cases_confirmed",
             label: "Quantos Casos Secundários Foram Confirmados entre os Comunicantes",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatorio"),
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options:  [
                 { label: "0- nenhum", value: "0" },
@@ -569,9 +569,9 @@ const controlMeasureSection = {
         },
         {
             name: "second_communicants_material",
-            label: "Realizada Coleta de Materialdos Comunicantes",
+            label: "Realizada Coleta de Material dos Comunicantes",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatorio"),
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: yesNoUnknownOptions,
         },
@@ -593,7 +593,7 @@ const controlMeasureSection = {
             name: "control_measures",
             label: "Medidas de prevenção/controle",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatorio"),
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options:  [
                 { label: "1- Bloqueio Vacinal", value: "1" },
@@ -621,7 +621,7 @@ const conclusionSection = {
             name: "final_classification",
             label: "Classificação Final",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatorio"),
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options:  [
                 { label: "1- Confirmado", value: "1" },
@@ -632,7 +632,7 @@ const conclusionSection = {
             name: "confirmation_criteria",
             label: "Critério de Confirmação/Descarte",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatorio"),
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options:  [
                 { label: "1-Cultura c/ Prova de Toxigenicidade", value: "1" },
@@ -647,7 +647,7 @@ const conclusionSection = {
             name: "work_disease",
             label: "Doença Relacionada ao Trabalho",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatorio"),
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: yesNoUnknownOptions,
         },
@@ -655,13 +655,13 @@ const conclusionSection = {
             name: "evolution",
             label: "Evolução",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatorio"),
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options:  [
                 { label: "1 - Cura com Sequela", value: "1" },
                 { label: "2 - Cura sem Sequela", value: "2" },
                 { label: "3 - Óbito por difteria", value: "3" },
-                { label: "4 - Óbito por outras causas ", value: "4" },
+                { label: "4 - Óbito por outras causas", value: "4" },
                 { label: "9 - Ignorado", value: "9"},
             ],
         },
@@ -708,6 +708,6 @@ export const diphtheriaNotificationDefinition = defineNotificationType({
     id: 124,
     slug: "diphtheria",
     label: "Difteria",
-    description: "Toda pessoa que, independente da idade e estado vacinal, apresenta quadro agudo de infecção da orofaringe,com presença de placas aderentes ocupando as amígdalas, com ou sem invasão de outras áreas da faringe(pálato e úvula), ou outras localizações (ocular, nasal, vaginal, pele, etc), com comprometimento do estado geral e febre moderada",
+    description: "Toda pessoa que, independente da idade e estado vacinal, apresenta quadro agudo de infecção da orofaringe, com presença de placas aderentes ocupando as amígdalas, com ou sem invasão de outras áreas da faringe (palato e úvula), ou outras localizações (ocular, nasal, vaginal, pele, etc), com comprometimento do estado geral e febre moderada",
     sections,
 });

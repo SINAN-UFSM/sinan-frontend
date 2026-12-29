@@ -17,7 +17,7 @@ const optionalTextSchema = z.string().optional();
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -72,7 +72,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -166,7 +166,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -1093,6 +1093,6 @@ export const chagasNotificationDefinition = defineNotificationType({
     id: 123,
     slug: "chagas_disease",
     label: "Doença de Chagas",
-    description: "CASO SUSPEITO: - Febre prolongada (>7 dias) e quadro clínico sugestivo de DCA, na presença de dados epidemiológicos compatíveis, como: residente ou visitante de área com ocorrência de triatomíneos; ou antecedente recente de transfusão sanguínea ou transplante de órgão; ou ingestão de alimento suspeito de contaminação pelo T.cruzi; ou recém nascido de mãe infectada. CASO CONFIRMADO: a- Critério laboratorial: paciente com exame parasitológico direto positivo com ou sem sintomas OU sorologia positiva com anticorpos anti T. cruzi classe IgM no sangue periférico OU sorologia positiva com anticorpos da classe IgG, com alteração na concentração de pelo menos três títulos em um intervalo mínimo de 21 dias em amostras pareadas OU achados necroscópicos positivos. b- Critério clínico-epidemiológico: vínculo epidemiológico com casos confirmados de DCA em surtos da doença",
+    description: "CASO SUSPEITO: - Febre prolongada (>7 dias) e quadro clínico sugestivo de DCA, na presença de dados epidemiológicos compatíveis, como: residente ou visitante de área com ocorrência de triatomíneos; ou antecedente recente de transfusão sanguínea ou transplante de órgão; ou ingestão de alimento suspeito de contaminação pelo T. cruzi; ou recém nascido de mãe infectada. CASO CONFIRMADO: a- Critério laboratorial: paciente com exame parasitológico direto positivo com ou sem sintomas OU sorologia positiva com anticorpos anti T. cruzi classe IgM no sangue periférico OU sorologia positiva com anticorpos da classe IgG, com alteração na concentração de pelo menos três títulos em um intervalo mínimo de 21 dias em amostras pareadas OU achados necroscópicos positivos. b- Critério clínico-epidemiológico: vínculo epidemiológico com casos confirmados de DCA em surtos da doença",
     sections,
 });
