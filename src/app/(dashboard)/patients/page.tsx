@@ -29,16 +29,6 @@ const columns: DataTableColumn<Patient>[] = [
     ),
   },
   {
-    key: "actions",
-    header: "",
-    cell: (row) => (
-      <Button variant="outline" size="sm" asChild>
-        <Link href={`${ROUTES.patients}/${row.id}`}>Ver cronologia</Link>
-      </Button>
-    ),
-    className: "text-right",
-  },
-  {
     key: "cpf",
     header: "CPF",
     cell: (row) => row.cpf,
@@ -47,6 +37,16 @@ const columns: DataTableColumn<Patient>[] = [
     key: "phone",
     header: "Telefone",
     cell: (row) => row.phone,
+  },
+  {
+    key: "actions",
+    header: "Ações",
+    cell: (row) => (
+      <Button variant="outline" size="sm" asChild>
+        <Link href={`${ROUTES.patients}/${row.id}`}>Ver cronologia</Link>
+      </Button>
+    ),
+    className: "text-right",
   },
 ]
 
