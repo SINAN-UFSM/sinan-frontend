@@ -22,7 +22,7 @@ export function UnitForm({ onSubmit, isSubmitting }: UnitFormProps) {
     defaultValues: {
       name: "",
       city: "",
-      state: "AC",
+      state: "",
     },
   })
 
