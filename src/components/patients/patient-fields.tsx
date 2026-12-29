@@ -1,6 +1,7 @@
 import type { Control, FieldPath, FieldValues } from "react-hook-form"
 
 import { DateField } from "@/components/forms/date-field"
+import { FieldGrid } from "@/components/forms/field-grid"
 import { InputField } from "@/components/forms/input-field"
 import { SelectField } from "@/components/forms/select-field"
 import {
@@ -25,7 +26,7 @@ export function PatientFields<TFieldValues extends FieldValues>({
     (parentName ? `${parentName}.${name}` : name) as FieldPath<TFieldValues>
 
   return (
-    <div className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <FieldGrid className="sm:grid-cols-2 xl:grid-cols-3">
       <InputField
         control={control}
         name={getName("name")}
@@ -84,6 +85,6 @@ export function PatientFields<TFieldValues extends FieldValues>({
         label="Endereço atual *"
         placeholder="Rua, número, bairro, cidade - UF"
       />
-    </div>
+    </FieldGrid>
   )
 }

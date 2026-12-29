@@ -34,26 +34,28 @@ export function InputField<TFieldValues extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel>{label}</FormLabel>
-          <FormControl>
-            <Input
-              type={type}
-              placeholder={placeholder}
-              autoComplete={autoComplete}
-              {...field}
-              value={field.value ?? ""}
-              onChange={(event) => {
-                field.onChange(
-                  type === "number"
-                    ? event.currentTarget.value === ""
-                      ? undefined
-                      : event.currentTarget.valueAsNumber
-                    : event.currentTarget.value
-                )
-              }}
-            />
-          </FormControl>
-          <FormMessage />
+          <FormLabel className="self-end">{label}</FormLabel>
+          <div className="grid min-w-0 gap-2 self-start">
+            <FormControl>
+              <Input
+                type={type}
+                placeholder={placeholder}
+                autoComplete={autoComplete}
+                {...field}
+                value={field.value ?? ""}
+                onChange={(event) => {
+                  field.onChange(
+                    type === "number"
+                      ? event.currentTarget.value === ""
+                        ? undefined
+                        : event.currentTarget.valueAsNumber
+                      : event.currentTarget.value
+                  )
+                }}
+              />
+            </FormControl>
+            <FormMessage />
+          </div>
         </FormItem>
       )}
     />

@@ -50,30 +50,32 @@ export function SelectField<TFieldValues extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel>{label}</FormLabel>
-          <Select
-            onValueChange={(value) => {
-              field.onChange(parseValue ? parseValue(value) : value)
-              onValueChange?.(value)
-            }}
-            value={field.value ? String(field.value) : ""}
-            disabled={disabled}
-          >
-            <FormControl>
-              <SelectTrigger className="w-full min-w-0 text-left whitespace-normal data-[size=default]:h-auto data-[size=default]:min-h-8 data-[size=default]:py-1 *:data-[slot=select-value]:line-clamp-none">
-                <SelectValue placeholder={placeholder} />
-              </SelectTrigger>
-            </FormControl>
-            <SelectContent>
-              {options.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {description ? <FormDescription>{description}</FormDescription> : null}
-          <FormMessage />
+          <FormLabel className="self-end">{label}</FormLabel>
+          <div className="grid min-w-0 gap-2 self-start">
+            <Select
+              onValueChange={(value) => {
+                field.onChange(parseValue ? parseValue(value) : value)
+                onValueChange?.(value)
+              }}
+              value={field.value ? String(field.value) : ""}
+              disabled={disabled}
+            >
+              <FormControl>
+                <SelectTrigger className="w-full min-w-0 text-left whitespace-normal data-[size=default]:h-auto data-[size=default]:min-h-8 data-[size=default]:py-1 *:data-[slot=select-value]:line-clamp-none">
+                  <SelectValue placeholder={placeholder} />
+                </SelectTrigger>
+              </FormControl>
+              <SelectContent>
+                {options.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            {description ? <FormDescription>{description}</FormDescription> : null}
+            <FormMessage />
+          </div>
         </FormItem>
       )}
     />
