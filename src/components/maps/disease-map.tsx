@@ -54,6 +54,10 @@ type LocationSummary = {
 
 const numberFormatter = new Intl.NumberFormat("pt-BR")
 
+function formatRecordCount(total: number) {
+  return `${numberFormatter.format(total)} ${total === 1 ? "registro" : "registros"}`
+}
+
 function normalizeState(state?: string) {
   const normalized = state?.trim().toUpperCase()
 
@@ -263,7 +267,7 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
           >
             <span className="text-sm font-medium">Todas</span>
             <span className="text-xs opacity-80">
-              {numberFormatter.format(notifications.length)} registros
+              {formatRecordCount(notifications.length)}
             </span>
           </button>
           {diseaseOptions.map((disease) => (
@@ -280,7 +284,7 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
             >
               <span className="text-sm font-medium">{disease.label}</span>
               <span className="text-xs opacity-80">
-                {numberFormatter.format(disease.total)} registros
+                {formatRecordCount(disease.total)}
               </span>
             </button>
           ))}
