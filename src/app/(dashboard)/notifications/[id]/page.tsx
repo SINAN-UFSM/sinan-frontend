@@ -19,6 +19,7 @@ import { useUpdateNotificationStatus } from "@/hooks/use-notifications"
 import {
   formatNotificationDate,
   formatNotificationFieldValue,
+  getNotificationStatusLabel,
   getNotificationTypeDefinition,
   type NotificationFieldDefinition,
   type NotificationSectionDefinition,
@@ -29,7 +30,6 @@ import type { NotificationStatus } from "@/types/notification"
 const workflowCopy: Record<
   NotificationStatus,
   {
-    stage: string
     description: string
     actions: Array<{
       label: string
@@ -39,7 +39,6 @@ const workflowCopy: Record<
   }
 > = {
   pending: {
-    stage: "Editando",
     description:
       "A notificação ainda esta em preenchimento e pode receber complementos.",
     actions: [
@@ -50,7 +49,6 @@ const workflowCopy: Record<
     ],
   },
   in_review: {
-    stage: "Completando",
     description:
       "A equipe está revisando dados laboratoriais, classificação e desfecho.",
     actions: [
@@ -59,19 +57,18 @@ const workflowCopy: Record<
         nextStatus: "resolved",
       },
       {
-        label: "Voltar para pendente",
+        label: `Voltar para ${getNotificationStatusLabel("pending").toLowerCase()}`,
         nextStatus: "pending",
         variant: "outline",
       },
     ],
   },
   resolved: {
-    stage: "Finalizada",
     description:
       "Caso consolidado. Use a reabertura apenas quando surgir nova informação clínica.",
     actions: [
       {
-        label: "Reabrir em análise",
+        label: `Reabrir ${getNotificationStatusLabel("in_review").toLowerCase()}`,
         nextStatus: "in_review",
         variant: "outline",
       },
@@ -208,7 +205,9 @@ export default function NotificationDetailsPage() {
 
                 <div className="grid gap-3 rounded-2xl border border-border bg-card p-4">
                   <div className="grid gap-1">
-                    <p className="text-sm font-medium">{workflow.stage}</p>
+                    <p className="text-sm font-medium">
+                      {getNotificationStatusLabel(notification.status)}
+                    </p>
                     <p className="text-sm text-muted-foreground">
                       {workflow.description}
                     </p>

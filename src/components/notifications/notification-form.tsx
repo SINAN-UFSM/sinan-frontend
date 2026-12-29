@@ -38,6 +38,7 @@ import {
 } from "@/features/notifications/validation"
 import { toLocalDateString } from "@/lib/date"
 import {
+  getNotificationStatusLabel,
   getNotificationTypeDefinition,
   notificationStatusOptions,
   notificationTypeOptions,
@@ -390,7 +391,7 @@ export function NotificationForm({
           ? "Finalizar notificação"
           : status === "in_review"
             ? "Salvar e enviar para análise"
-            : "Salvar pendente"
+            : `Salvar ${getNotificationStatusLabel("pending").toLowerCase()}`
 
   function handlePatientModeChange(mode: NotificationFormSchema["patient_mode"]) {
     setSubmitErrorMessage(null)

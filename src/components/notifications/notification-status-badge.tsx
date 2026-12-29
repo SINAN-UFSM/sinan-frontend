@@ -1,25 +1,14 @@
 import { Badge } from "@/components/ui/badge"
+import { getNotificationStatusLabel } from "@/lib/notification-types"
 import type { NotificationStatus } from "@/types/notification"
 
-const statusMap: Record<
+const statusVariants: Record<
   NotificationStatus,
-  {
-    label: string
-    variant: "default" | "secondary" | "outline" | "destructive"
-  }
+  "default" | "secondary" | "outline" | "destructive"
 > = {
-  pending: {
-    label: "Pendente",
-    variant: "outline",
-  },
-  in_review: {
-    label: "Em análise",
-    variant: "default",
-  },
-  resolved: {
-    label: "Resolvida",
-    variant: "secondary",
-  },
+  pending: "outline",
+  in_review: "default",
+  resolved: "secondary",
 }
 
 export function NotificationStatusBadge({
@@ -27,7 +16,9 @@ export function NotificationStatusBadge({
 }: {
   status: NotificationStatus
 }) {
-  const config = statusMap[status]
-
-  return <Badge variant={config.variant}>{config.label}</Badge>
+  return (
+    <Badge variant={statusVariants[status]}>
+      {getNotificationStatusLabel(status)}
+    </Badge>
+  )
 }
