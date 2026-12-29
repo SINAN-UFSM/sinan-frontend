@@ -6,3 +6,10 @@ export function toLocalDateString(date: Date) {
 
   return `${year}-${month}-${day}`
 }
+
+/** Compara datas `AAAA-MM-DD`. O `<input type="date">` aceita anos com mais de 4 dígitos. */
+export function isDateAfter(date: string, reference: string) {
+  return date.length === reference.length
+    ? date > reference
+    : date.length > reference.length
+}

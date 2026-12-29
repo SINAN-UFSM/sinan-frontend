@@ -320,6 +320,15 @@ export function NotificationForm({
     }
   }, [form])
 
+  const { isSubmitted } = form.formState
+
+  // O erro da ocorrência também depende da data da notificação.
+  React.useEffect(() => {
+    if (isSubmitted) {
+      void form.trigger("occurrence_date")
+    }
+  }, [form, isSubmitted, notificationDate])
+
   React.useEffect(() => {
     const selectedUnitId = form.getValues("unit_id")
 
