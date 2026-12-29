@@ -76,16 +76,20 @@ function toPatient(patient: Patient): Patient {
   return { ...patient, birthDate: patient.birthDate.slice(0, 10) }
 }
 
+function toSearchable(value: string) {
+  return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
+}
+
 function listMockPatients(
   page: number,
   limit: number,
   search: string
 ): ApiPaginatedResponse<Patient> {
-  const term = search.toLowerCase()
+  const term = toSearchable(search)
   const matches = mockPatients
     .filter((patient) =>
       [patient.name, patient.cpf, patient.susCard].some((value) =>
-        value.toLowerCase().includes(term)
+        toSearchable(value).includes(term)
       )
     )
     .sort((left, right) => left.name.localeCompare(right.name))
