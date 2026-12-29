@@ -706,7 +706,7 @@ export function NotificationForm({
             />
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid items-start gap-4 md:grid-cols-2">
             <DateField
               control={form.control}
               name="notification_date"
@@ -781,7 +781,7 @@ export function NotificationForm({
               </p>
             </div>
 
-            <div className={`grid gap-4 ${getSectionGridClass(section.columns)}`}>
+            <div className={`grid items-start gap-4 ${getSectionGridClass(section.columns)}`}>
               {section.fields.map((field: NotificationFieldDefinition) => {
                 const name = `form_data.${field.name}` as never
                 const shouldRenderUfSelect = isUfTextField(field)
