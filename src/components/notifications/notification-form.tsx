@@ -1,9 +1,8 @@
 "use client"
 
-import { zodResolver } from "@hookform/resolvers/zod"
 import { ClipboardList, Save, Search, UserPlus } from "lucide-react"
 import * as React from "react"
-import { useForm, useWatch, type Resolver } from "react-hook-form"
+import { useForm, useWatch } from "react-hook-form"
 
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import { DateField } from "@/components/forms/date-field"
@@ -25,6 +24,7 @@ import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { useCreatePatient, usePatientSearch } from "@/hooks/use-patients"
 import { useUnits } from "@/hooks/use-units"
 import { ufOptions } from "@/features/notifications/definitions/shared"
+import { notificationFormResolver } from "@/features/notifications/form-resolver"
 import {
   carryPatientFields,
   emptyPatientFormData,
@@ -238,10 +238,12 @@ export function NotificationForm({
   const isSearchingPatients =
     patientSearchTerm !== debouncedPatientSearch || patientSearchQuery.isPending
   const syncedPatientRef = React.useRef(emptyPatientFormData)
+  const formRef = React.useRef<HTMLFormElement>(null)
 
   const form = useForm<NotificationFormSchema>({
-    resolver:
-      zodResolver(notificationFormSchema) as unknown as Resolver<NotificationFormSchema>,
+    resolver: notificationFormResolver,
+    // O foco padrão segue a ordem de registro dos campos, que não é a da tela.
+    shouldFocusError: false,
     defaultValues: {
       patient_id: undefined,
       patient_mode: "existing",
@@ -291,6 +293,7 @@ export function NotificationForm({
     control: form.control,
     name: "form_data",
   })
+  const { errors, submitCount } = form.formState
   const newPatientName = newPatient?.name ?? ""
   const newPatientCpf = newPatient?.cpf ?? ""
   const newPatientSusCard = newPatient?.susCard ?? ""
@@ -375,6 +378,19 @@ export function NotificationForm({
     form,
   ])
 
+  React.useEffect(() => {
+    if (submitCount === 0) {
+      return
+    }
+
+    const firstInvalidField = formRef.current?.querySelector<HTMLElement>(
+      '[aria-invalid="true"]'
+    )
+
+    firstInvalidField?.scrollIntoView({ block: "center" })
+    firstInvalidField?.focus({ preventScroll: true })
+  }, [submitCount])
+
   const unitOptions = activeUnits.map((unit) => ({
     label: `${unit.name} - ${unit.city}/${unit.state}`,
     value: unit.id,
@@ -424,32 +440,24 @@ export function NotificationForm({
     setPatientSearch("")
   }
 
+  function handleInvalidSubmit() {
+    const values = form.getValues()
+
+    setSubmitErrorMessage(
+      buildFormDataErrorMessage(
+        getFormDataErrors(
+          getNotificationTypeDefinition(values.notification_type_slug),
+          values.form_data
+        )
+      )
+    )
+  }
+
   async function handleSubmit(values: NotificationFormSchema) {
     setSubmitErrorMessage(null)
 
     try {
       const parsedValues = notificationFormSchema.parse(values)
-      const selectedDefinition = getNotificationTypeDefinition(
-        parsedValues.notification_type_slug
-      )
-      const formDataErrors = getFormDataErrors(
-        selectedDefinition,
-        parsedValues.form_data
-      )
-
-      form.clearErrors("form_data")
-
-      if (formDataErrors.length > 0) {
-        formDataErrors.forEach((fieldError) => {
-          form.setError(`form_data.${fieldError.name}` as never, {
-            type: fieldError.type,
-            message: fieldError.message,
-          })
-        })
-        setSubmitErrorMessage(buildFormDataErrorMessage(formDataErrors))
-        return
-      }
-
       let patientId = parsedValues.patient_id
 
       if (parsedValues.patient_mode === "new") {
@@ -489,7 +497,11 @@ export function NotificationForm({
 
   return (
     <Form {...form}>
-      <form className="grid gap-6" onSubmit={form.handleSubmit(handleSubmit)}>
+      <form
+        ref={formRef}
+        className="grid gap-6"
+        onSubmit={form.handleSubmit(handleSubmit, handleInvalidSubmit)}
+      >
         <section className="grid gap-4 rounded-2xl border border-border bg-muted/30 p-5">
           <div className="flex items-start gap-3">
             <div className="rounded-2xl bg-brand-soft p-2 text-brand">
@@ -507,7 +519,7 @@ export function NotificationForm({
           <div className="grid gap-4 rounded-2xl border border-border bg-card p-4">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
               <div className="grid gap-1">
-                <h3 className="text-base font-semibold">Paciente</h3>
+                <h3 className="text-base font-semibold">Paciente *</h3>
                 <p className="text-sm text-muted-foreground">
                   Pesquise por nome ou CPF para localizar rapidamente o cadastro
                   correto. Se não encontrar, crie o paciente neste fluxo.
@@ -560,6 +572,10 @@ export function NotificationForm({
                           event.preventDefault()
                         }
                       }}
+                      aria-invalid={!!errors.patient_id}
+                      aria-describedby={
+                        errors.patient_id ? "patient-search-error" : undefined
+                      }
                       placeholder="Digite nome ou CPF do paciente"
                       className="pl-9"
                     />
@@ -630,9 +646,12 @@ export function NotificationForm({
                   </div>
                 ) : null}
 
-                {form.formState.errors.patient_id ? (
-                  <p className="text-sm text-destructive">
-                    {String(form.formState.errors.patient_id.message ?? "")}
+                {errors.patient_id ? (
+                  <p
+                    id="patient-search-error"
+                    className="text-sm text-destructive"
+                  >
+                    {String(errors.patient_id.message ?? "")}
                   </p>
                 ) : null}
               </div>
@@ -656,7 +675,7 @@ export function NotificationForm({
               <SelectField
                 control={form.control}
                 name="unit_id"
-                label="Unidade notificadora"
+                label="Unidade notificadora *"
                 placeholder="Selecione uma unidade"
                 options={unitOptions}
                 disabled={unitOptions.length === 0}
@@ -679,7 +698,7 @@ export function NotificationForm({
             <SelectField
               control={form.control}
               name="notification_type_slug"
-              label="Tipo de formulário"
+              label="Tipo de formulário *"
               options={notificationTypeOptions}
               onValueChange={(value) => {
                 form.clearErrors("form_data")
@@ -693,7 +712,7 @@ export function NotificationForm({
                   ),
                   {
                     shouldDirty: true,
-                    shouldValidate: true,
+                    shouldValidate: false,
                   }
                 )
               }}
@@ -701,7 +720,7 @@ export function NotificationForm({
             <SelectField
               control={form.control}
               name="status"
-              label="Status do fluxo"
+              label="Status do fluxo *"
               options={notificationStatusOptions}
             />
           </div>
@@ -710,12 +729,12 @@ export function NotificationForm({
             <DateField
               control={form.control}
               name="notification_date"
-              label="Data da notificação"
+              label="Data da notificação *"
             />
             <DateField
               control={form.control}
               name="occurrence_date"
-              label="Data da ocorrência"
+              label="Data da ocorrência *"
             />
           </div>
 
