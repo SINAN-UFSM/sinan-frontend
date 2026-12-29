@@ -85,3 +85,27 @@ export function getFormDataErrors(
     ]
   })
 }
+
+/**
+ * Campos cujo erro exibido não corresponde mais às respostas, porque a regra deles
+ * depende de outro campo (`requiredWhen`, por exemplo). Erros novos só contam se
+ * `includeNewErrors`: antes de tentar salvar, a ficha não acusa o que falta preencher.
+ */
+export function getOutdatedErrorFields(
+  definition: Pick<NotificationTypeDefinition, "sections" | "formSchema">,
+  formData: Record<string, unknown>,
+  shownErrors: Record<string, unknown>,
+  includeNewErrors: boolean
+) {
+  const invalidFields = new Set(
+    getFormDataErrors(definition, formData).map((error) => error.name)
+  )
+
+  return definition.sections
+    .flatMap((section) => section.fields.map((field) => field.name))
+    .filter((name) =>
+      shownErrors[name]
+        ? !invalidFields.has(name)
+        : includeNewErrors && invalidFields.has(name)
+    )
+}
