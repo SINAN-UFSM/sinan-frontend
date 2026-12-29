@@ -549,7 +549,7 @@ const cdcCriteriaSection = {
   fields: [
     // Doenças, sinais ou sintomas de caráter leve
     {
-      name: "cdc_mod_chronic_parotid ",
+      name: "cdc_mod_chronic_parotid",
       label: "Aumento crônico de parótida",
       kind: "select",
       schema: optionalTextSchema,
@@ -557,7 +557,7 @@ const cdcCriteriaSection = {
       options: yesNoUnknownOptions,
     },
     {
-      name: "cdc_persistent dermatitis",
+      name: "cdc_persistent_dermatitis",
       label: "Dermatite persistente",
       kind: "select",
       schema: optionalTextSchema,
