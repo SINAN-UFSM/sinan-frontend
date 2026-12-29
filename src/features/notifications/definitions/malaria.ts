@@ -438,7 +438,7 @@ const treatmentSection = {
             { value: "9",  label: "Mista Pv+Pf com Quinina 3 dias + Doxiciclina 5 dias + Primaquina 7 dias" },
             { value: "10", label: "Prevenção de recaída de Pv com Cloroquina semanal 3 meses" },
             { value: "11", label: "Malária grave e complicada" },
-            { value: "12", label: "Pf com Artemeter+Lumerfantrina 3 dias" },
+            { value: "12", label: "Pf com Artemeter+Lumefantrina 3 dias" },
             { value: "99", label: "Outro esquema (por médico)" },
             ],
         },

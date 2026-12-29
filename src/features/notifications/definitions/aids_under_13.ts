@@ -291,7 +291,7 @@ const transmissionModeSection = {
   id: "transmission",
   title: "Modo de Transmissão",
   description:
-    "Registre os modods de transmissão",
+    "Registre os modos de transmissão",
   columns: 3,
   fields: [
     {

@@ -352,7 +352,7 @@ const sections = [
       },
       {
         name: "vaccine_hepatitis_b",
-        label: "Tomou vacina para Hepatitis B",
+        label: "Tomou vacina para Hepatite B",
         kind: "select",
         schema: optionalTextSchema,
         defaultValue: "",

@@ -328,7 +328,7 @@ const sections = [
           { label: "Empregado registrado com carteira assinada", value: "01" },
           { label: "Empregado não registrado", value: "02" },
           { label: "Autônomo/conta própria", value: "03" },
-          { label: "Servidor público estatuário", value: "04" },
+          { label: "Servidor público estatutário", value: "04" },
           { label: "Servidor público celetista", value: "05" },
           { label: "Aposentado", value: "06" },
           { label: "Desempregado", value: "07" },
