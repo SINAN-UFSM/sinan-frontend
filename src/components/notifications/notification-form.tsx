@@ -296,9 +296,9 @@ export function NotificationForm({
     name: "form_data",
   })
   const { errors, submitCount } = form.formState
-  // Tentativas de salvar feitas antes de trocar para a ficha atual.
-  const [previousFormAttempts, setPreviousFormAttempts] = React.useState(0)
-  const hasTriedToSubmitForm = submitCount > previousFormAttempts
+  // Vale só para a ficha atual: trocar de agravo recomeça as tentativas. O
+  // `submitCount` não serve para isso porque só aumenta quando o envio termina.
+  const [hasTriedToSubmitForm, setHasTriedToSubmitForm] = React.useState(false)
   const newPatientName = newPatient?.name ?? ""
   const newPatientCpf = newPatient?.cpf ?? ""
   const newPatientSusCard = newPatient?.susCard ?? ""
@@ -526,9 +526,12 @@ export function NotificationForm({
       <form
         ref={formRef}
         className="grid gap-6"
-        onSubmit={form.handleSubmit(handleSubmit, () =>
-          setSubmitErrorMessage(null)
-        )}
+        onSubmit={(event) => {
+          setHasTriedToSubmitForm(true)
+          void form.handleSubmit(handleSubmit, () =>
+            setSubmitErrorMessage(null)
+          )(event)
+        }}
       >
         <section className="grid gap-4 rounded-2xl border border-border bg-muted/30 p-5">
           <div className="flex items-start gap-3">
@@ -729,7 +732,7 @@ export function NotificationForm({
               label="Tipo de formulário *"
               options={notificationTypeOptions}
               onValueChange={(value) => {
-                setPreviousFormAttempts(submitCount)
+                setHasTriedToSubmitForm(false)
                 form.clearErrors("form_data")
                 form.setValue(
                   "form_data",
