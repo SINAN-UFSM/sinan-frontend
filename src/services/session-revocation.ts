@@ -87,8 +87,10 @@ async function requestRevocation(refreshToken: string) {
  * Revoga um refresh token que a pessoa não chegou a usar ou que a API deixou de
  * aceitar. Ela não clicou em "Sair", então uma falha não vira aviso.
  */
-export async function discardRefreshToken(refreshToken: string) {
-  await requestRevocation(refreshToken)
+export async function discardRefreshToken(refreshToken: string | null) {
+  if (refreshToken) {
+    await requestRevocation(refreshToken)
+  }
 }
 
 /**

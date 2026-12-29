@@ -152,25 +152,29 @@ api.interceptors.response.use(
       return Promise.reject(error)
     }
 
-    // O token recém-renovado também foi recusado: não adianta insistir.
-    if (config.isAuthRetry) {
-      const refreshToken = getRefreshToken()
-
-      clearSession()
-
-      if (refreshToken) {
-        void discardRefreshToken(refreshToken)
-      }
-
-      redirectToLogin()
-      return Promise.reject(error)
-    }
-
     const authorization = config.headers.get("Authorization")
     const rejectedToken =
       typeof authorization === "string"
         ? authorization.replace(/^Bearer /, "")
         : null
+
+    // O token recém-renovado também foi recusado: não adianta insistir.
+    if (config.isAuthRetry) {
+      // Um login feito durante a espera, nesta ou em outra aba, não é afetado.
+      if (getAccessToken() === rejectedToken) {
+        const refreshToken = getRefreshToken()
+
+        clearSession()
+        // O redirecionamento recarrega a página e perderia as novas tentativas.
+        void discardRefreshToken(refreshToken).then(() => {
+          if (!getAccessToken()) {
+            redirectToLogin()
+          }
+        })
+      }
+
+      return Promise.reject(error)
+    }
 
     const token = await renewAccessToken(rejectedToken)
 
