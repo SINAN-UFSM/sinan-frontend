@@ -30,7 +30,7 @@ export function UnitForm({ onSubmit, isSubmitting }: UnitFormProps) {
     <Form {...form}>
       <form className="grid gap-4" onSubmit={form.handleSubmit(onSubmit)}>
         <InputField control={form.control} name="name" label="Nome" />
-        <div className="grid gap-4 sm:grid-cols-[1fr_160px]">
+        <div className="grid items-start gap-4 sm:grid-cols-[1fr_160px]">
           <InputField control={form.control} name="city" label="Cidade" />
           <SelectField control={form.control} name="state" label="UF" options={ufOptions} />
         </div>
