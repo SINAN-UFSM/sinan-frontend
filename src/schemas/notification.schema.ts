@@ -1,5 +1,6 @@
 import { z } from "zod"
 
+import { isDateAfter, toLocalDateString } from "@/lib/date"
 import { patientSchema } from "@/schemas/patient.schema"
 import {
   notificationStatuses,
@@ -16,12 +17,23 @@ const notificationTypeSlugSchema = z.custom<NotificationTypeSlug>(
   "Tipo de notificação inválido"
 )
 
+// "Hoje" é calculado a cada validação: a página pode ficar aberta de um dia para o outro.
+function isNotFutureDate(value: string) {
+  return !isDateAfter(value, toLocalDateString(new Date()))
+}
+
 const notificationBaseSchema = z.object({
   patient_id: z.string().min(1, "Paciente obrigatório"),
   unit_id: z.string().min(1, "Unidade obrigatória"),
   status: z.enum(notificationStatuses),
-  notification_date: z.string().min(1, "Data da notificação obrigatória"),
-  occurrence_date: z.string().min(1, "Data da ocorrência obrigatória"),
+  notification_date: z
+    .string()
+    .min(1, "Data da notificação obrigatória")
+    .refine(isNotFutureDate, "A data da notificação não pode ser futura"),
+  occurrence_date: z
+    .string()
+    .min(1, "Data da ocorrência obrigatória")
+    .refine(isNotFutureDate, "A data da ocorrência não pode ser futura"),
   notes: optionalTextSchema,
 })
 
@@ -57,6 +69,18 @@ export const notificationFormSchema = notificationFormBaseSchema
     form_data: formDataSchema,
   })
   .superRefine((values, ctx) => {
+    if (
+      values.notification_date &&
+      isDateAfter(values.occurrence_date, values.notification_date)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["occurrence_date"],
+        message:
+          "A data da ocorrência não pode ser posterior à data da notificação",
+      })
+    }
+
     if (values.patient_mode === "existing") {
       if (!values.patient_id) {
         ctx.addIssue({
