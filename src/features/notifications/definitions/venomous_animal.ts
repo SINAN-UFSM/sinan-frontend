@@ -13,13 +13,13 @@ import {
 const optionalTextSchema = z.string().optional()
 
 const timeToCareHoursSchema = z
-  .number({ error: "Informe o tempo ate o atendimento" })
+  .number({ error: "Informe o tempo até o atendimento" })
   .min(0, "Tempo inválido")
 
 const antivenomAmpoulesSchema = z
   .number({ error: "Número de ampolas inválido" })
   .int("Use um número inteiro de ampolas")
-  .positive("Quantidade de ampolas invalida")
+  .positive("Quantidade de ampolas inválida")
   .optional()
 
 // -----------------------------------------------------------------------------
@@ -28,7 +28,7 @@ const antivenomAmpoulesSchema = z
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -83,7 +83,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -170,7 +170,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -324,14 +324,14 @@ const investigationInfoSection = {
     },
     {
       name: "city_accident",
-      label: "Município de Ocorrênciado Acidente",
+      label: "Município de Ocorrência do Acidente",
       kind: "text",
       schema: z.string().min(1, "Município obrigatório"),
       defaultValue: "",
     },
     {
       name: "local_accident",
-      label: "Localidade de Ocorrência doAcidente",
+      label: "Localidade de Ocorrência do Acidente",
       kind: "text",
       schema: z.string().min(1, "Localidade obrigatória"),
       defaultValue: "",
@@ -351,7 +351,7 @@ const investigationInfoSection = {
     },
     {
       name: "time_to_care_hours",
-      label: "Tempo Decorrido Picada/Atendimento(horas)", //Tempo ate o atendimento 
+      label: "Tempo Decorrido Picada/Atendimento (horas)", //Tempo ate o atendimento 
       kind: "number",
       schema: timeToCareHoursSchema,
       defaultValue: undefined,
@@ -447,7 +447,7 @@ id: "accident",
     },
     {
       name: "neuroparalytics",
-      label: "Manifestações Sistêmicas: neuroparalíticas (ptosepalpebral, turvação visual)",
+      label: "Manifestações Sistêmicas: neuroparalíticas (ptose palpebral, turvação visual)",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -455,7 +455,7 @@ id: "accident",
     },
     {
       name: "myolitic",
-      label: "Manifestações Sistêmicas: miolíticas/hemolíticas (mialgia,anemia, urina escura)",
+      label: "Manifestações Sistêmicas: miolíticas/hemolíticas (mialgia, anemia, urina escura)",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -463,7 +463,7 @@ id: "accident",
     },
     {
       name: "hemorrhagic",
-      label: "Manifestações Sistêmicas: hemorrágicas (gengivorragia,outros sangramentos)",
+      label: "Manifestações Sistêmicas: hemorrágicas (gengivorragia, outros sangramentos)",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -479,7 +479,7 @@ id: "accident",
     },
     {
       name: "vagal",
-      label: "Manifestações Sistêmicas: vagais (vômitos,diarréias)",
+      label: "Manifestações Sistêmicas: vagais (vômitos, diarreias)",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -610,7 +610,7 @@ const treatmentSection = {
     },
     {
       name: "local_complications",
-      label: "Complicacoes locais",
+      label: "Complicações locais",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -658,7 +658,7 @@ const treatmentSection = {
     },
     {
       name: "systemic_complications",
-      label: "Complicacoes sistemicas",
+      label: "Complicações sistêmicas",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -711,7 +711,7 @@ const conclusionSection = {
     fields: [
     {
       name: "work_accident",
-      label: "Acidente Relacionadoao Trabalho",
+      label: "Acidente Relacionado ao Trabalho",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",

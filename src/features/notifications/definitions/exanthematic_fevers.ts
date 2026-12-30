@@ -787,6 +787,6 @@ export const exanthematicFeversNotificationDefinition = defineNotificationType({
   id: 70,
   slug: "doencas-exantematicas",
   label: "Doenças Exantemáticas Febris",
-  description: `CASO SUSPEITO DE SARAMPO: Todo paciente que apresentar febre e exantema maculopapular, acompanhados de um ou maisdos seguintes sinais e sintomas: tosse e/ou coriza e/ou conjuntivite, independente da idade e da situação vacinal.CASO SUSPEITO DE RUBÉOLA: Todo paciente que apresente febre e exantema maculopapular, acompanhado delinfoadenopatia retroaurícular, occipital e cervical, independente da idade e da situação vacinal.`,
+  description: `CASO SUSPEITO DE SARAMPO: Todo paciente que apresentar febre e exantema maculopapular, acompanhados de um ou mais dos seguintes sinais e sintomas: tosse e/ou coriza e/ou conjuntivite, independente da idade e da situação vacinal. CASO SUSPEITO DE RUBÉOLA: Todo paciente que apresente febre e exantema maculopapular, acompanhado de linfoadenopatia retroauricular, occipital e cervical, independente da idade e da situação vacinal.`,
   sections,
 })

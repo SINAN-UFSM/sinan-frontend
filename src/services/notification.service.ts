@@ -48,9 +48,9 @@ const mockNotifications: NotificationWithRelations[] = [
       screening_test_result: "positive",
       ministry_protocol_status: "confirmed",
       hiv_lab_evidence:
-        "Carga viral detectavel e sorologia reagente em testes confirmatorios.",
+        "Carga viral detectável e sorologia reagente em testes confirmatórios.",
       treatment_performed:
-        "Inicio de terapia antirretroviral e acolhimento pela equipe.",
+        "Início de terapia antirretroviral e acolhimento pela equipe.",
       health_outcome: "stable",
       outcome_details: "Retorno agendado para 30 dias.",
     },
@@ -59,7 +59,7 @@ const mockNotifications: NotificationWithRelations[] = [
   {
     id: 2,
     patient_id: "00000000-0000-4000-8000-000000000002",
-    patient_name: "Joao Santos",
+    patient_name: "João Santos",
     unit_id: "00000000-0000-4000-8000-000000000002",
     unit_name: "UPA Norte",
     notification_type_id: 2,
@@ -69,14 +69,14 @@ const mockNotifications: NotificationWithRelations[] = [
     notification_date: "2026-04-13",
     occurrence_date: "2026-04-11",
     notes:
-      "Observacao mantida por 24 horas devido a sintomas sistêmicos leves.",
+      "Observação mantida por 24 horas devido a sintomas sistêmicos leves.",
     form_data: {
       accident_type: "scorpion",
       accident_location: "Residência do paciente",
-      bite_site: "Pe direito",
+      bite_site: "Pé direito",
       time_to_care_hours: 1,
       local_symptoms: "Dor intensa, edema discreto e parestesia local.",
-      systemic_symptoms: "Nauseas e sudorese.",
+      systemic_symptoms: "Náuseas e sudorese.",
       antivenom_administered: "yes",
       antivenom_ampoules: 2,
       case_classification: "moderate",
@@ -102,11 +102,11 @@ const mockNotifications: NotificationWithRelations[] = [
     notes: "Caso encerrado sem sequelas.",
     form_data: {
       accident_type: "snake",
-      accident_location: "Area rural",
+      accident_location: "Área rural",
       bite_site: "Perna esquerda",
       time_to_care_hours: 3,
       local_symptoms: "Edema progressivo, dor e equimose.",
-      systemic_symptoms: "Sem hemorragias ou insuficiencia renal.",
+      systemic_symptoms: "Sem hemorragias ou insuficiência renal.",
       antivenom_administered: "yes",
       antivenom_ampoules: 8,
       case_classification: "severe",
@@ -114,7 +114,7 @@ const mockNotifications: NotificationWithRelations[] = [
       systemic_complications: "",
       final_diagnosis: "cured",
       outcome_details:
-        "Evoluiu com melhora clinica e sem necessidade de amputacao.",
+        "Evoluiu com melhora clínica e sem necessidade de amputação.",
     },
     created_at: "2026-04-14T09:35:00.000Z",
   },

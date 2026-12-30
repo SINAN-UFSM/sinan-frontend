@@ -17,7 +17,7 @@ const optionalTextSchema = z.string().optional();
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -83,7 +83,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -177,7 +177,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -632,7 +632,7 @@ const clinicalDataSection = {
     fields: [
         {
             name: "symptom_headache",
-            label: "Cefaléia",
+            label: "Cefaleia",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
@@ -1240,6 +1240,6 @@ export const meningitisNotificationDefinition = defineNotificationType({
     id: 128,
     slug: "meningitis",
     label: "Meningite",
-    description: "CASO SUSPEITO: Criança acima de nove meses e/ou adulto com febre, cefaléia, vômitos, rigidez de nuca, outros sinais deirritação meníngea (Kernig e Brudzinski), convulsão, sufusões hemorrágicas (petéquias) e torpor.Crianças abaixo de nove meses observar também irritabilidade (choro persistente) ou abaulamento de fontanela.",
+    description: "CASO SUSPEITO: Criança acima de nove meses e/ou adulto com febre, cefaleia, vômitos, rigidez de nuca, outros sinais de irritação meníngea (Kernig e Brudzinski), convulsão, sufusões hemorrágicas (petéquias) e torpor. Crianças abaixo de nove meses observar também irritabilidade (choro persistente) ou abaulamento de fontanela.",
     sections,
 });

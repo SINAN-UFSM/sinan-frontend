@@ -29,16 +29,16 @@ const mockPatients: Patient[] = [
     cpf: "12345678900",
     susCard: "898001234567890",
     birthDate: "1990-02-12",
-    birthCity: "Sao Paulo",
+    birthCity: "São Paulo",
     phone: "11999990000",
     gender: "FEMALE",
     raceColor: "MIXED",
     educationLevel: "COMPLETE_SECONDARY",
-    currentAddress: "Rua das Flores, 123, Sao Paulo - SP",
+    currentAddress: "Rua das Flores, 123, São Paulo - SP",
   },
   {
     id: "00000000-0000-4000-8000-000000000002",
-    name: "Joao Santos",
+    name: "João Santos",
     cpf: "98765432100",
     susCard: "898009876543210",
     birthDate: "1984-07-21",
@@ -47,7 +47,7 @@ const mockPatients: Patient[] = [
     gender: "MALE",
     raceColor: "WHITE",
     educationLevel: "COMPLETE_HIGHER_EDUCATION",
-    currentAddress: "Avenida Norte, 456, Sao Paulo - SP",
+    currentAddress: "Avenida Norte, 456, São Paulo - SP",
   },
   {
     id: "00000000-0000-4000-8000-000000000003",
@@ -60,7 +60,7 @@ const mockPatients: Patient[] = [
     gender: "FEMALE",
     raceColor: "BLACK",
     educationLevel: "COMPLETE_PRIMARY",
-    currentAddress: "Estrada Rural, km 7, Sao Paulo - SP",
+    currentAddress: "Estrada Rural, km 7, São Paulo - SP",
   },
 ]
 
@@ -76,16 +76,20 @@ function toPatient(patient: Patient): Patient {
   return { ...patient, birthDate: patient.birthDate.slice(0, 10) }
 }
 
+function toSearchable(value: string) {
+  return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
+}
+
 function listMockPatients(
   page: number,
   limit: number,
   search: string
 ): ApiPaginatedResponse<Patient> {
-  const term = search.toLowerCase()
+  const term = toSearchable(search)
   const matches = mockPatients
     .filter((patient) =>
       [patient.name, patient.cpf, patient.susCard].some((value) =>
-        value.toLowerCase().includes(term)
+        toSearchable(value).includes(term)
       )
     )
     .sort((left, right) => left.name.localeCompare(right.name))

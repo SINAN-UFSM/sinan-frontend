@@ -17,7 +17,7 @@ const optionalTextSchema = z.string().optional();
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -72,7 +72,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -166,7 +166,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -502,7 +502,7 @@ const clinicalDataSection = {
         },
         {
             name: "symptom_headache",
-            label: "Cefaléia",
+            label: "Cefaleia",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
@@ -542,7 +542,7 @@ const clinicalDataSection = {
         },
         {
             name: "symptom_diarrhea",
-            label: "Diarréia",
+            label: "Diarreia",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",

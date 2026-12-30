@@ -17,7 +17,7 @@ const optionalTextSchema = z.string().optional();
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -72,7 +72,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -166,7 +166,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -328,7 +328,7 @@ const clinicalDataSection = {
         },
         {
             name: "skin_mucosal",
-            label: "Em Caso de Presença de Lesão Mucosa,Há Presença de Cicatrizes Cutâneas?",
+            label: "Em Caso de Presença de Lesão Mucosa, Há Presença de Cicatrizes Cutâneas?",
             kind: "select",
             schema: z.string().min(2, "Campo obrigatório"),
             defaultValue: "",
@@ -523,13 +523,13 @@ const conclusionSection = {
     fields: [
         {
             name: "confirmed_criteria",
-            label: "Criterio de Confirmação",
+            label: "Critério de Confirmação",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
                 { label: "1 - Laboratorial", value: "1" },
-                { label: "2 - Clinico-Epidemiologico", value: "2" },
+                { label: "2 - Clínico-Epidemiológico", value: "2" },
             ],
         },
         {
@@ -606,7 +606,7 @@ const conclusionSection = {
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
-                { label: "1-Cura ", value: "1" },
+                { label: "1-Cura", value: "1" },
                 { label: "2-Abandono", value: "2" },
                 { label: "3-Óbito por LTA", value: "3" },
                 { label: "4-Óbito por outras causas", value: "4" },
@@ -651,6 +651,6 @@ export const americanLeishmaniasisNotificationDefinition = defineNotificationTyp
     id: 121,
     slug: "american_leishmaniasis",
     label: "Leishmaniose Tegumentar Americana",
-    description: "CASO CONFIRMADO:Leishmainiose cutânea: todo indivíduo com presença de úlcera cutânea, com fundo granuloso e bordas infiltradas em moldura,com confirmação por diagnóstico laboratorial ou clínico epidemiológico.Leishmaniose mucosa: todo indivíduo com presença de úlcera na mucosa nasal, com ou sem perfuração ou perda do septonasal, podendo atingir lábios e boca (palato e nasofaringe), com confirmação por diagnóstico laboratorial ou clínico epidemiológico.",
+    description: "CASO CONFIRMADO: Leishmainiose cutânea: todo indivíduo com presença de úlcera cutânea, com fundo granuloso e bordas infiltradas em moldura, com confirmação por diagnóstico laboratorial ou clínico epidemiológico. Leishmaniose mucosa: todo indivíduo com presença de úlcera na mucosa nasal, com ou sem perfuração ou perda do septo nasal, podendo atingir lábios e boca (palato e nasofaringe), com confirmação por diagnóstico laboratorial ou clínico epidemiológico.",
     sections,
 });

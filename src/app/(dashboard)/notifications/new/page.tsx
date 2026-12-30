@@ -22,7 +22,7 @@ export default function NewNotificationPage() {
     <>
       <PageTitle
         title="Nova notificação"
-        description="Escolha o formulário epidemiologico e preencha os blocos dinamicos do agravo."
+        description="Escolha o formulário epidemiológico e preencha os blocos dinâmicos do agravo."
       />
       <Card>
         <CardContent>

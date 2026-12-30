@@ -13,7 +13,7 @@ const mockUnits: Unit[] = [
   {
     id: "00000000-0000-4000-8000-000000000001",
     name: "UBS Centro",
-    city: "Sao Paulo",
+    city: "São Paulo",
     state: "SP",
     isActive: true,
     latitude: -23.55052,
@@ -22,7 +22,7 @@ const mockUnits: Unit[] = [
   {
     id: "00000000-0000-4000-8000-000000000002",
     name: "UPA Norte",
-    city: "Sao Paulo",
+    city: "São Paulo",
     state: "SP",
     isActive: true,
     latitude: -23.4801,

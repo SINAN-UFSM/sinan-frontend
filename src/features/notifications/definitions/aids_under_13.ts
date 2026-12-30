@@ -273,7 +273,7 @@ const motherSection = {
       name: "investigation_type",
       label: "Tipo de investigação",
       kind: "text",
-      schema: z.string().min(1, "Obrigatoria"),
+      schema: z.string().min(1, "Obrigatória"),
       defaultValue: "Aids em menores de 13 anos",
     }
   ],
@@ -318,7 +318,7 @@ const transmissionModeSection = {
     },
     {
       name: "injecting_drug_use",
-      label: "Uso de drogas injetaveis",
+      label: "Uso de drogas injetáveis",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -342,7 +342,7 @@ const transmissionModeSection = {
     },
     {
       name: "biological_material",
-      label: "Acidente com material biológico composterior soroconversão até 6 meses",
+      label: "Acidente com material biológico com posterior soroconversão até 6 meses",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -415,14 +415,14 @@ const laboratorySection = {
   fields: [
     {
       name: "nucleic_acid_test_1_date",
-      label: "Data da coleta — 1º teste de detecção de ácido nucléico (Antes dos 18 meses de vida)",
+      label: "Data da coleta — 1º teste de detecção de ácido nucleico (Antes dos 18 meses de vida)",
       kind: "date",
       schema: optionalTextSchema,
       defaultValue: "",
     },
     {
       name: "nucleic_acid_test_1_result",
-      label: "Resultado — 1º teste de detecção de ácido nucléico (Antes dos 18 meses de vida)",
+      label: "Resultado — 1º teste de detecção de ácido nucleico (Antes dos 18 meses de vida)",
       kind: "select",
       schema: optionalTextSchema,
       defaultValue: "",
@@ -430,14 +430,14 @@ const laboratorySection = {
     },
     {
       name: "nucleic_acid_test_2_date",
-      label: "Data da coleta — 2º teste de detecção de ácido nucléico (Antes dos 18 meses de vida)",
+      label: "Data da coleta — 2º teste de detecção de ácido nucleico (Antes dos 18 meses de vida)",
       kind: "date",
       schema: optionalTextSchema,
       defaultValue: "",
     },
     {
       name: "nucleic_acid_test_2_result",
-      label: "Resultado — 2º teste de detecção de ácido nucléico (Antes dos 18 meses de vida)",
+      label: "Resultado — 2º teste de detecção de ácido nucleico (Antes dos 18 meses de vida)",
       kind: "select",
       schema: optionalTextSchema,
       defaultValue: "",
@@ -445,14 +445,14 @@ const laboratorySection = {
     },
     {
       name: "nucleic_acid_test_3_date",
-      label: "Data da coleta — 3º teste de detecção de ácido nucléico (Antes dos 18 meses de vida)",
+      label: "Data da coleta — 3º teste de detecção de ácido nucleico (Antes dos 18 meses de vida)",
       kind: "date",
       schema: optionalTextSchema,
       defaultValue: "",
     },
     {
       name: "nucleic_acid_test_3_result",
-      label: "Resultado — 3º teste de detecção de ácido nucléico (Antes dos 18 meses de vida)",
+      label: "Resultado — 3º teste de detecção de ácido nucleico (Antes dos 18 meses de vida)",
       kind: "select",
       schema: optionalTextSchema,
       defaultValue: "",
@@ -615,7 +615,7 @@ const cdcCriteriaSection = {
     },
     {
       name: "cdc_mod_tracheal_candidiasis",
-      label: "Candidose de traquéia, brônquios ou pulmões",
+      label: "Candidose de traqueia, brônquios ou pulmões",
       kind: "select",
       schema: optionalTextSchema,
       defaultValue: "",
@@ -647,7 +647,7 @@ const cdcCriteriaSection = {
     },
     {
       name: "cdc_mod_cryptosporidiosis_1m",
-      label: "Criptosporidiose com diarréia > 1 mês",
+      label: "Criptosporidiose com diarreia > 1 mês",
       kind: "select",
       schema: optionalTextSchema,
       defaultValue: "",
@@ -655,7 +655,7 @@ const cdcCriteriaSection = {
     },
     {
       name: "cdc_mod_recurrent_diarrhea",
-      label: "Diarréia recorrente ou crônica",
+      label: "Diarreia recorrente ou crônica",
       kind: "select",
       schema: optionalTextSchema,
       defaultValue: "",
@@ -727,7 +727,7 @@ const cdcCriteriaSection = {
     },
     {
       name: "cdc_mod_recurrent_bacterial_infections",
-      label: "Infecções bacterianas de repetição/múltiplas (sepse, pneumonia, meningite, ósteoartrites, abcessos em órgãos internos)",
+      label: "Infecções bacterianas de repetição/múltiplas (sepse, pneumonia, meningite, osteoartrites, abcessos em órgãos internos)",
       kind: "select",
       schema: optionalTextSchema,
       defaultValue: "",
@@ -831,7 +831,7 @@ const cdcCriteriaSection = {
     },
     {
       name: "cdc_mod_lymphoid_interstitial_pneumonia",
-      label: "Pneumonia linfóide intersticial",
+      label: "Pneumonia linfoide intersticial",
       kind: "select",
       schema: optionalTextSchema,
       defaultValue: "",
@@ -847,7 +847,7 @@ const cdcCriteriaSection = {
     },
     {
       name: "cdc_mod_recurrent_salmonella",
-      label: "Salmonelose (sepse recorrente não-tifóide)",
+      label: "Salmonelose (sepse recorrente não-tifoide)",
       kind: "select",
       schema: optionalTextSchema,
       defaultValue: "",
@@ -920,7 +920,7 @@ const cdcCriteriaSection = {
     // Achados laboratoriais (contagem de linfócitos T CD4+ definidora de imunodeficiência de acordo com a idade)
     {
       name: "cdc_mod_cont_linf_15",
-      label: "contagem de linfócitos T CD4+ definidora de imunodeficiência de acordo com a idade : < 1.500 células por mm3 (<25%)",
+      label: "contagem de linfócitos T CD4+ definidora de imunodeficiência de acordo com a idade: < 1.500 células por mm3 (<25%)",
       kind: "select",
       schema: optionalTextSchema,
       defaultValue: "",
@@ -928,7 +928,7 @@ const cdcCriteriaSection = {
     },
     {
       name: "cdc_mod_cont_linf_10",
-      label: "contagem de linfócitos T CD4+ definidora de imunodeficiência de acordo com a idade : < 1.000 células por mm3 (<25%)",
+      label: "contagem de linfócitos T CD4+ definidora de imunodeficiência de acordo com a idade: < 1.000 células por mm3 (<25%)",
       kind: "select",
       schema: optionalTextSchema,
       defaultValue: "",
@@ -964,14 +964,14 @@ const treatementSection = {
     },
     {
       name: "city_treatment",
-      label: "Município onde se realiza otratamento",
+      label: "Município onde se realiza o tratamento",
       kind: "text",
       schema: z.string().min(1, "Município obrigatório"),
       defaultValue: "",
     },
     {
       name: "health_unit_name_treatment",
-      label: "Unidade de saúde onde se realiza otratamento",
+      label: "Unidade de saúde onde se realiza o tratamento",
       kind: "text",
       schema: z.string().min(1, "Unidade obrigatória"),
       defaultValue: "",
@@ -1014,7 +1014,7 @@ const evolutionSection = {
     },
     {
       name: "death_criteria",
-      label: "Declaração de óbito com menção de aids, ou HIV e causa de morte associada àimunodeficiência, sem classificação por outro critério após investigação",
+      label: "Declaração de óbito com menção de aids, ou HIV e causa de morte associada à imunodeficiência, sem classificação por outro critério após investigação",
       kind: "select",
       schema: optionalTextSchema,
       defaultValue: "",
