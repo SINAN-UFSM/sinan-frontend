@@ -101,15 +101,8 @@ function buildStateSummaries(
   })
 }
 
-function hasCoordinates(
-  unit?: Unit
-): unit is Unit & { latitude: number; longitude: number } {
-  return (
-    typeof unit?.latitude === "number" &&
-    Number.isFinite(unit.latitude) &&
-    typeof unit.longitude === "number" &&
-    Number.isFinite(unit.longitude)
-  )
+function hasCoordinates({ latitude, longitude }: LocationSummary) {
+  return Number.isFinite(latitude) && Number.isFinite(longitude)
 }
 
 function buildLocationSummaries(
@@ -128,19 +121,14 @@ function buildLocationSummaries(
     }
 
     const unit = unitsById.get(notification.unit_id)
-
-    if (!hasCoordinates(unit)) {
-      return
-    }
-
-    const id = String(unit.id)
+    const id = String(notification.unit_id)
     const current = summaries.get(id) ?? {
       id,
-      name: unit.name,
-      city: unit.city,
-      state: normalizeState(unit.state),
-      latitude: unit.latitude,
-      longitude: unit.longitude,
+      name: unit?.name || notification.unit_name || "Unidade não identificada",
+      city: unit?.city || "Cidade não informada",
+      state: normalizeState(unit?.state),
+      latitude: unit?.latitude,
+      longitude: unit?.longitude,
       total: 0,
       diseases: {},
     }
@@ -237,11 +225,15 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
     units,
     selectedDisease
   )
-  const locationSummaries = buildLocationSummaries(
+  const unitSummaries = buildLocationSummaries(
     notifications,
     units,
     selectedDisease
   )
+  const locationSummaries = unitSummaries.filter(hasCoordinates)
+  const unlocatedTotal = unitSummaries
+    .filter((summary) => !hasCoordinates(summary))
+    .reduce((total, summary) => total + summary.total, 0)
   const mappedSummaries = stateSummaries.filter(
     (summary) => statePositions[summary.state]
   )
@@ -331,11 +323,17 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
               )
             )}
           </p>
+          {hasPreciseLocations && unlocatedTotal > 0 ? (
+            <p className="mt-1 text-xs text-muted-foreground">
+              {numberFormatter.format(unlocatedTotal)} registro(s) fora do mapa
+              por falta de coordenadas da unidade.
+            </p>
+          ) : null}
         </div>
 
         <div className="grid gap-2">
           {hasPreciseLocations ? (
-            locationSummaries.map((summary) => (
+            unitSummaries.map((summary) => (
               <div
                 className="rounded-xl border border-border px-4 py-3"
                 key={summary.id}
@@ -346,6 +344,11 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
                     <p className="text-xs text-muted-foreground">
                       {summary.city}/{summary.state}
                     </p>
+                    {hasCoordinates(summary) ? null : (
+                      <p className="mt-1 text-xs font-medium">
+                        Fora do mapa (sem coordenadas)
+                      </p>
+                    )}
                   </div>
                   <p className="text-sm font-semibold">
                     {numberFormatter.format(summary.total)}
@@ -380,7 +383,7 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
           )}
         </div>
 
-        {unmappedSummaries.length > 0 ? (
+        {!hasPreciseLocations && unmappedSummaries.length > 0 ? (
           <p className="text-xs text-muted-foreground">
             {unmappedSummaries.length} agrupamento(s) sem posição no mapa
             por falta de UF válida.
