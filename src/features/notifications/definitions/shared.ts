@@ -107,6 +107,10 @@ function withDocumentRule(field: NotificationFieldDefinition): z.ZodTypeAny {
     return field.schema
   }
 
+  // O valor é salvo como foi digitado, então só pode ter dígitos e pontuação.
+  const isValidDocument = (value: string) =>
+    /^[\d.\-\s]+$/.test(value) && rule.isValid(value.replace(/\D/g, ""))
+
   return z.unknown().superRefine((value, ctx) => {
     if (isFieldEmpty(value)) {
       field.schema
@@ -114,7 +118,7 @@ function withDocumentRule(field: NotificationFieldDefinition): z.ZodTypeAny {
         .error?.issues.forEach(({ message }) =>
           ctx.addIssue({ code: "custom", message })
         )
-    } else if (!rule.isValid(String(value).replace(/\D/g, ""))) {
+    } else if (!isValidDocument(String(value))) {
       ctx.addIssue({ code: "custom", message: `${rule.label} inválido` })
     }
   })
