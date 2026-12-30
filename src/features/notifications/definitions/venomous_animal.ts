@@ -384,9 +384,9 @@ const investigationInfoSection = {
 // ----------------------------------------------------------------------------- 
 
 const clinicalDataSection = {
-id: "accident",
-    title: "Dados do Acidente",
-    description: "Informações sobre o acidente",
+id: "clinical_data",
+    title: "Dados Clínicos",
+    description: "Manifestações locais e sistêmicas e tempo de coagulação",
     columns: 3,
     fields: [
     {
