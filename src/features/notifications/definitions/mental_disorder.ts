@@ -177,7 +177,7 @@ const complementarySection = {
                 { label: "01 - Empregado registrado com carteira assinada", value: "01" },
                 { label: "02 - Empregado não registrado", value: "02" },
                 { label: "03 - Autônomo/conta própria", value: "03" },
-                { label: "04 - Servidor público estatuário", value: "04" },
+                { label: "04 - Servidor público estatutário", value: "04" },
                 { label: "05 - Servidor público celetista", value: "05" },
                 { label: "06 - Aposentado", value: "06" },
                 { label: "07 - Desempregado", value: "07" },

@@ -651,6 +651,6 @@ export const americanLeishmaniasisNotificationDefinition = defineNotificationTyp
     id: 121,
     slug: "american_leishmaniasis",
     label: "Leishmaniose Tegumentar Americana",
-    description: "CASO CONFIRMADO: Leishmainiose cutânea: todo indivíduo com presença de úlcera cutânea, com fundo granuloso e bordas infiltradas em moldura, com confirmação por diagnóstico laboratorial ou clínico epidemiológico. Leishmaniose mucosa: todo indivíduo com presença de úlcera na mucosa nasal, com ou sem perfuração ou perda do septo nasal, podendo atingir lábios e boca (palato e nasofaringe), com confirmação por diagnóstico laboratorial ou clínico epidemiológico.",
+    description: "CASO CONFIRMADO: Leishmaniose cutânea: todo indivíduo com presença de úlcera cutânea, com fundo granuloso e bordas infiltradas em moldura, com confirmação por diagnóstico laboratorial ou clínico epidemiológico. Leishmaniose mucosa: todo indivíduo com presença de úlcera na mucosa nasal, com ou sem perfuração ou perda do septo nasal, podendo atingir lábios e boca (palato e nasofaringe), com confirmação por diagnóstico laboratorial ou clínico epidemiológico.",
     sections,
 });

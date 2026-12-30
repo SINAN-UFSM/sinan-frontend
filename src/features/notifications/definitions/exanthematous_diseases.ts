@@ -194,7 +194,7 @@ const complementarySection = {
         { name: "symptom_cough", label: "Tosse", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "symptom_arthralgia", label: "Artralgia/Artrite", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "symptom_coryza", label: "Coriza", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
-        { name: "symptom_ganglia", label: "Presença de Gânglios Retroauriculares/Occiptais", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
+        { name: "symptom_ganglia", label: "Presença de Gânglios Retroauriculares/Occipitais", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "symptom_conjunctivitis", label: "Conjuntivite", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "symptom_retro_ocular_pain", label: "Dor Retro-Ocular", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
     ],

@@ -425,7 +425,7 @@ const sections = [
       { name: "symptom_acute_respiratory_failure", label: "Insuficiência Respiratória Aguda", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_headache", label: "Cefaleia", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_generalized_myalgia", label: "Mialgia Generalizada", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
-      { name: "symptom_back_pain", label: "Dor Lombar (região dos rims)", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
+      { name: "symptom_back_pain", label: "Dor Lombar (região dos rins)", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_abdominal_pain", label: "Dor Abdominal", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_hypotension", label: "Hipotensão", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_shock", label: "Choque", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
@@ -758,7 +758,7 @@ const sections = [
       },
       {
         name: "nu_lpi_km",
-        label: "Kilômetros até a Sede",
+        label: "Quilômetros até a Sede",
         kind: "text",
         schema: optionalTextSchema,
         defaultValue: "",

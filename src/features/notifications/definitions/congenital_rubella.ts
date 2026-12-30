@@ -358,7 +358,7 @@ const sections = [
       { name: "symptom_psychomotor_retardation", label: "Retardo Psico-Motor", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_microcephaly", label: "Microcefalia", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_meningoencephalitis", label: "Meningoencefalite", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
-      { name: "symptom_hepatosplenomegaly", label: "Hepatoesplenomegaly", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
+      { name: "symptom_hepatosplenomegaly", label: "Hepatoesplenomegalia", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_jaundice", label: "Icterícia", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_purpura", label: "Púrpura", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_bone_alterations", label: "Alterações Ósseas", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
