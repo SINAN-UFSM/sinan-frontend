@@ -3,12 +3,13 @@
 import type { CSSProperties } from "react"
 import { useState } from "react"
 import Image from "next/image"
-import { AlertCircle, Eye, EyeOff } from "lucide-react"
+import { AlertCircle, Eye, EyeOff, X } from "lucide-react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 
 import { useAuth } from "@/hooks/use-auth"
+import { useLogoutWarning } from "@/hooks/use-logout-warning"
 import { USE_MOCKS } from "@/lib/constants"
 import { getPostLoginPath } from "@/lib/routes"
 import { loginSchema, type LoginSchema } from "@/schemas/auth.schema"
@@ -30,6 +31,7 @@ const cardStyle: CSSProperties = {
 export default function LoginPage() {
   const router = useRouter()
   const { login, isLoading } = useAuth()
+  const logoutWarning = useLogoutWarning()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [showPassword, setShowPassword] = useState(false)
 
@@ -74,6 +76,28 @@ export default function LoginPage() {
             Use suas credenciais institucionais para entrar no portal.
           </p>
         </div>
+
+        {logoutWarning.isVisible ? (
+          <div
+            className="mb-6 flex items-start gap-3 rounded-xl border border-destructive/20 bg-danger-soft px-4 py-3 text-sm text-destructive"
+            role="alert"
+          >
+            <AlertCircle className="mt-0.5 size-4 shrink-0" />
+            <span className="flex-1">
+              Você saiu do sistema neste navegador, mas não foi possível
+              confirmar o encerramento da sessão no servidor. Ela pode continuar
+              ativa por algum tempo.
+            </span>
+            <button
+              className="-m-1 shrink-0 rounded-md p-1 transition-colors hover:bg-destructive/10 focus-visible:outline-2 focus-visible:outline-destructive"
+              type="button"
+              aria-label="Fechar aviso"
+              onClick={logoutWarning.dismiss}
+            >
+              <X className="size-4" />
+            </button>
+          </div>
+        ) : null}
 
         <section
           className="rounded-3xl border border-border bg-card p-6 sm:p-8"

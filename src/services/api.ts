@@ -8,6 +8,10 @@ import {
   getRefreshToken,
   saveTokens,
 } from "@/lib/session"
+import {
+  revokeRefreshToken,
+  waitForRevocations,
+} from "@/services/session-revocation"
 import type { ApiErrorResponse } from "@/types/api"
 import type { AuthTokens } from "@/types/auth"
 
@@ -92,13 +96,7 @@ async function refreshTokens(rejectedToken: string | null) {
     }
 
     // O logout revogou só o token antigo; o novo precisa ser revogado aqui.
-    api
-      .post(
-        "/auth/logout",
-        { refresh: data.refreshToken },
-        { skipAuthRefresh: true }
-      )
-      .catch(() => undefined)
+    void revokeRefreshToken(data.refreshToken)
   } catch (error) {
     if (!isUnauthorized(error)) {
       throw error
@@ -169,10 +167,13 @@ api.interceptors.response.use(
     const token = await renewAccessToken(rejectedToken)
 
     if (!token) {
-      // Com um novo login em andamento ou concluído, não há o que redirecionar.
-      if (!getAccessToken()) {
-        redirectToLogin()
-      }
+      // O redirecionamento recarrega a página e perderia essas revogações.
+      void waitForRevocations().then(() => {
+        // Com um novo login em andamento ou concluído, não há o que redirecionar.
+        if (!getAccessToken()) {
+          redirectToLogin()
+        }
+      })
 
       return Promise.reject(error)
     }
