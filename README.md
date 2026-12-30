@@ -32,8 +32,8 @@ NEXT_PUBLIC_USE_MOCKS=false
 (`rewrites` em `next.config.ts`), o que dispensa CORS. O valor é fixado no build.
 
 Já seguem o contrato do backend: login, logout, renovação da sessão, criação de
-usuários, unidades e pacientes. Notificações, dashboard e relatórios ainda usam o
-formato antigo e só funcionam com os mocks.
+usuários e listagem, detalhe e criação de unidades e pacientes. Notificações,
+dashboard e relatórios ainda usam o formato antigo e só funcionam com os mocks.
 
 O cliente Axios fica em `src/services/api.ts`. O token é enviado via
 `Authorization: Bearer <token>` quando existe sessão salva.
