@@ -342,7 +342,7 @@ const patientDataSection = {
         },
         {
             name: "has_disability_or_disorder",
-            label: "Possui algum tipo de deficiência/ transtorno?",
+            label: "Possui algum tipo de deficiência/transtorno?",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
@@ -420,7 +420,7 @@ const patientDataSection = {
 const occurrenceSection = {
     id: "occurrence",
     title: "Dados da Ocorrência",
-    description: " Circunstanciais da ocorrência",
+    description: "Circunstâncias da ocorrência",
     columns: 3,
     fields: [
         {

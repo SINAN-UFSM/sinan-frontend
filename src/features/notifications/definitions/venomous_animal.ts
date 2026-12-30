@@ -536,7 +536,7 @@ const accidentDataSection = {
         { label: "2 - Crotálico", value: "2" },
         { label: "3 - Elapídico", value: "3" },
         { label: "4 - Laquético", value: "4" },
-        { label: "5 -Serpente Não Peçonhenta", value: "5" },
+        { label: "5 - Serpente Não Peçonhenta", value: "5" },
         { label: "9 - Ignorado", value: "9" },
       ],
     },
@@ -674,7 +674,7 @@ const treatmentSection = {
     },
     {
       name: "respiratory_failure",
-      label: "Insuficiência Respiratória /Edema Pulmonar Agudo",
+      label: "Insuficiência Respiratória/Edema Pulmonar Agudo",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",

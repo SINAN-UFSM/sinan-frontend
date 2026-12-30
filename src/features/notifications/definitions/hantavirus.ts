@@ -344,7 +344,7 @@ const sections = [
       },
       {
         name: "exposure_grain_milling",
-        label: "Moagem e/ ou armazenamento de grãos, fardos de lenha ou capim",
+        label: "Moagem e/ou armazenamento de grãos, fardos de lenha ou capim",
         kind: "select",
         schema: z.string(),
         defaultValue: "",

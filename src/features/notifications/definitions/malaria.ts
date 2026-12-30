@@ -326,9 +326,9 @@ const epidemiologicalbackgroundSection = {
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
-            { value: "1", label: "1- BP" },
-            { value: "2", label: "2- BA" },
-            { value: "3", label: "3- LVC" },
+            { value: "1", label: "1 - BP" },
+            { value: "2", label: "2 - BA" },
+            { value: "3", label: "3 - LVC" },
             ],
         },
         {
