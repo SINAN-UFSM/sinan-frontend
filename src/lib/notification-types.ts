@@ -22,10 +22,12 @@ export const notificationTypeRegistry = notificationTypeDefinitions
 
 export const notificationTypeOptions = Object.values(
   notificationTypeDefinitions
-).map((definition) => ({
-  label: definition.label,
-  value: definition.slug,
-}))
+)
+  .map((definition) => ({
+    label: definition.label,
+    value: definition.slug,
+  }))
+  .sort((left, right) => left.label.localeCompare(right.label, "pt-BR"))
 
 export function getNotificationTypeDefinition<Slug extends NotificationTypeSlug>(
   slug: Slug
