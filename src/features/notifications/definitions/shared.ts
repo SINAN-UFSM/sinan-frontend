@@ -1,5 +1,7 @@
 import { z } from "zod"
 
+import { isValidCpf, isValidSusCard } from "@/lib/patient-documents"
+
 export type NotificationFieldKind =
   | "text"
   | "textarea"
@@ -88,6 +90,40 @@ export type NotificationTypeDefinition<
   draftFormSchema: TDraftFormSchema
 }
 
+// Vale para toda ficha que usa estes nomes, com as regras do cadastro de paciente.
+const documentRules = new Map<
+  string,
+  { label: string; isValid: (digits: string) => boolean }
+>([
+  ["patient_cpf", { label: "CPF", isValid: isValidCpf }],
+  ["sus_card_number", { label: "Cartão SUS", isValid: isValidSusCard }],
+])
+
+/** O schema do campo continua decidindo se ele pode ficar em branco. */
+function withDocumentRule(field: NotificationFieldDefinition): z.ZodTypeAny {
+  const rule = documentRules.get(field.name)
+
+  if (!rule) {
+    return field.schema
+  }
+
+  // O valor é salvo como foi digitado, então só pode ter dígitos e pontuação.
+  const isValidDocument = (value: string) =>
+    /^[\d.\-\s]+$/.test(value) && rule.isValid(value.replace(/\D/g, ""))
+
+  return z.unknown().superRefine((value, ctx) => {
+    if (isFieldEmpty(value)) {
+      field.schema
+        .safeParse(value)
+        .error?.issues.forEach(({ message }) =>
+          ctx.addIssue({ code: "custom", message })
+        )
+    } else if (!isValidDocument(String(value))) {
+      ctx.addIssue({ code: "custom", message: `${rule.label} inválido` })
+    }
+  })
+}
+
 function buildSectionShape<TSections extends readonly NotificationSectionDefinition[]>(
   sections: TSections
 ) {
@@ -95,7 +131,7 @@ function buildSectionShape<TSections extends readonly NotificationSectionDefinit
 
   sections.forEach((section) => {
     section.fields.forEach((field) => {
-      shape[field.name] = field.schema
+      shape[field.name] = withDocumentRule(field)
     })
   })
 
