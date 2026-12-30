@@ -7,6 +7,7 @@ import { useForm, useWatch, type Resolver } from "react-hook-form"
 
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import { DateField } from "@/components/forms/date-field"
+import { FieldGrid } from "@/components/forms/field-grid"
 import { InputField } from "@/components/forms/input-field"
 import { SelectField } from "@/components/forms/select-field"
 import { TextareaField } from "@/components/forms/textarea-field"
@@ -715,7 +716,7 @@ export function NotificationForm({
             />
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <FieldGrid className="md:grid-cols-2">
             <DateField
               control={form.control}
               name="notification_date"
@@ -726,7 +727,7 @@ export function NotificationForm({
               name="occurrence_date"
               label="Data da ocorrência"
             />
-          </div>
+          </FieldGrid>
 
           <div className="rounded-2xl border border-brand/20 bg-card p-4">
             <p className="text-sm font-medium text-brand">{definition.label}</p>
@@ -790,7 +791,7 @@ export function NotificationForm({
               </p>
             </div>
 
-            <div className={`grid gap-4 ${getSectionGridClass(section.columns)}`}>
+            <FieldGrid className={getSectionGridClass(section.columns)}>
               {section.fields.map((field: NotificationFieldDefinition) => {
                 const name = `form_data.${field.name}` as never
                 const shouldRenderUfSelect = isUfTextField(field)
@@ -859,7 +860,7 @@ export function NotificationForm({
                   </div>
                 )
               })}
-            </div>
+            </FieldGrid>
           </section>
         ))}
 
