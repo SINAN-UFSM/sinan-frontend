@@ -441,21 +441,21 @@ const occurrenceSection = {
             name: "occurrence_district",
             label: "Distrito",
             kind: "text",
-            schema:  z.string().min(1, "Campo obrigatório"),
+            schema: z.string().optional(),
             defaultValue: "",
         },
         {
             name: "occurrence_neighborhood",
             label: "Bairro",
             kind: "text",
-            schema:  z.string().min(1, "Campo obrigatório"),
+            schema: z.string().optional(),
             defaultValue: "",
         },
         {
             name: "occurrence_address",
             label: "Logradouro (rua, avenida,...)",
             kind: "text",
-            schema:  z.string().min(1, "Campo obrigatório"),
+            schema: z.string().optional(),
             defaultValue: "",
         },
         {
@@ -510,7 +510,7 @@ const occurrenceSection = {
             name: "occurrence_time",
             label: "Hora da ocorrência (00:00 - 23:59)",
             kind: "text",
-            schema:  z.string().min(1, "Campo obrigatório"), 
+            schema: z.string().optional(),
             defaultValue: "",
         },
         {
