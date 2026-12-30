@@ -19,6 +19,7 @@ import {
 import { useDashboard } from "@/hooks/use-dashboard"
 import { useNotifications } from "@/hooks/use-notifications"
 import { useUnits } from "@/hooks/use-units"
+import { getNotificationStatusLabel } from "@/lib/notification-types"
 
 const numberFormatter = new Intl.NumberFormat("pt-BR")
 
@@ -55,18 +56,18 @@ export default function DashboardPage() {
             icon={Bell}
           />
           <MetricCard
-            title="Enviadas"
-            value={summary.submittedNotifications}
+            title={getNotificationStatusLabel("pending")}
+            value={summary.pendingNotifications}
             icon={ClipboardList}
           />
           <MetricCard
-            title="Em análise"
+            title={getNotificationStatusLabel("in_review")}
             value={summary.inReviewNotifications}
             icon={Search}
           />
           <MetricCard
-            title="Concluídas"
-            value={summary.completedNotifications}
+            title={getNotificationStatusLabel("resolved")}
+            value={summary.resolvedNotifications}
             icon={CheckCircle2}
           />
         </section>
@@ -99,8 +100,8 @@ export default function DashboardPage() {
                     color: "var(--chart-1)",
                   },
                   {
-                    key: "completed",
-                    label: "Concluídas",
+                    key: "resolved",
+                    label: getNotificationStatusLabel("resolved"),
                     color: "var(--chart-2)",
                   },
                 ]}
@@ -115,7 +116,10 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
               <BarChart
-                data={summary.byStatus}
+                data={summary.byStatus.map(({ status, total }) => ({
+                  status: getNotificationStatusLabel(status),
+                  total,
+                }))}
                 xKey="status"
                 valueKey="total"
                 label="Total"

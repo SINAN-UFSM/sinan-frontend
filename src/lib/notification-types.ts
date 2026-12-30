@@ -3,7 +3,10 @@ import {
   type NotificationFieldDefinition,
   type NotificationSectionDefinition,
 } from "@/features/notifications/definitions"
-import type { NotificationTypeSlug } from "@/types/notification"
+import type {
+  NotificationStatus,
+  NotificationTypeSlug,
+} from "@/types/notification"
 
 export type { NotificationFieldDefinition, NotificationSectionDefinition }
 
@@ -17,6 +20,13 @@ export const notificationStatusOptions = [
   { label: "Em análise", value: "in_review" },
   { label: "Resolvida", value: "resolved" },
 ] as const
+
+export function getNotificationStatusLabel(status: NotificationStatus) {
+  return (
+    notificationStatusOptions.find((option) => option.value === status)
+      ?.label ?? status
+  )
+}
 
 export const notificationTypeRegistry = notificationTypeDefinitions
 
