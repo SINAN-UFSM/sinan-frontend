@@ -93,13 +93,6 @@ const sections = [
         defaultValue: "",
       },
       {
-        name: "nu_sus_card",
-        label: "Número do Cartão SUS",
-        kind: "text",
-        schema: optionalTextSchema,
-        defaultValue: "",
-      },
-      {
         name: "residence_city",
         label: "Município",
         kind: "text",
