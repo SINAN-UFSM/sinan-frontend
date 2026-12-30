@@ -58,7 +58,12 @@ for (const definition of definitions) {
         errors.push(`${fieldPath}: o schema de um campo number recusa números`)
       }
 
-      for (const condition of field.requiredWhen ?? []) {
+      const conditions = (field.requiredWhen ?? []).flatMap((condition) => [
+        condition,
+        ...(condition.and ?? []),
+      ])
+
+      for (const condition of conditions) {
         const options = fieldsByName.get(condition.field)?.options ?? []
         const unknownValues = condition.values.filter(
           (value) => !options.some((option) => option.value === value)

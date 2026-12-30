@@ -492,6 +492,19 @@ id: "accident",
       kind: "text",
       schema: optionalTextSchema,
       defaultValue: "",
+      requiredWhen: [
+        {
+          field: "sist_manif",
+          values: ["yes"],
+          and: [
+            { field: "neuroparalytics", values: ["no"] },
+            { field: "myolitic", values: ["no"] },
+            { field: "hemorrhagic", values: ["no"] },
+            { field: "kidney", values: ["no"] },
+            { field: "vagal", values: ["no"] },
+          ],
+        },
+      ],
     },
     {
       name: "coag_time",

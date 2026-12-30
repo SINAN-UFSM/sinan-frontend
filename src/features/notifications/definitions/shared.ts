@@ -18,6 +18,8 @@ export type NotificationFieldOption = {
 export type NotificationFieldCondition = {
   field: string
   values: readonly string[]
+  // Condições que também precisam ser atendidas.
+  and?: readonly Omit<NotificationFieldCondition, "and">[]
 }
 
 export type NotificationFieldDefinition<
@@ -158,7 +160,9 @@ export function isRequiredByCondition(
   formData: Record<string, unknown>
 ) {
   return (field.requiredWhen ?? []).some((condition) =>
-    condition.values.includes(String(formData[condition.field] ?? ""))
+    [condition, ...(condition.and ?? [])].every(({ field: name, values }) =>
+      values.includes(String(formData[name] ?? ""))
+    )
   )
 }
 
