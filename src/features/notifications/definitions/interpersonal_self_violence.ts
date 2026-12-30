@@ -9,7 +9,7 @@ import {
     type NotificationSectionDefinition,
 } from "@/features/notifications/definitions/shared"
 
-const optionalTextSchema = z.string().min(1, "Campo obrigatório");
+const optionalTextSchema = z.string().optional();
 
 // -----------------------------------------------------------------------------
 // 1. DADOS GERAIS (Campos 1 a 7)
@@ -86,7 +86,7 @@ const patientSection = {
             name: "patient_birth_date",
             label: "Data de Nascimento",
             kind: "date",
-            schema: optionalTextSchema,
+            schema: z.string().min(1, "Data obrigatória"),
             defaultValue: "",
         },
         {
@@ -108,7 +108,7 @@ const patientSection = {
             name: "pregnant",
             label: "Gestante",
             kind: "select",
-            schema: optionalTextSchema,
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "6",
             options: [
                 { label: "1 - 1º Trimestre", value: "1" },
