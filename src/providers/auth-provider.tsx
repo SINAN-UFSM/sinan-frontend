@@ -35,6 +35,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(false)
   }, [])
 
+  // O evento "storage" só chega às outras abas, não à que mudou a sessão.
+  React.useEffect(() => {
+    if (!user) {
+      return
+    }
+
+    function handleSessionChange() {
+      // Recarregar descarta o cache e os pedidos em andamento da conta anterior.
+      // Sem sessão, o proxy leva para o login.
+      if (getStoredUser()?.id !== user?.id) {
+        window.location.reload()
+      }
+    }
+
+    window.addEventListener("storage", handleSessionChange)
+    // A sessão pode ter mudado antes de o evento ser ouvido.
+    handleSessionChange()
+
+    return () => window.removeEventListener("storage", handleSessionChange)
+  }, [user])
+
   const persistSession = React.useCallback((response: AuthResponse) => {
     // Descarta dados em cache e o aviso de logout do usuário anterior.
     queryClient.clear()
