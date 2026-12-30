@@ -415,8 +415,8 @@ const caseSection = {
             options: [
                 { label: "1 - Caso Novo", value: "1" },
                 { label: "2 - Recidiva", value: "2" },
-                { label: "3-Transferência", value: "3" },
-                { label: "9- Ignorado", value: "9" },
+                { label: "3 - Transferência", value: "3" },
+                { label: "9 - Ignorado", value: "9" },
             ],
         },
         {
@@ -428,7 +428,7 @@ const caseSection = {
             options: [
                 { label: "1 - Cutânea", value: "1" },
                 { label: "2 - Mucosa", value: "2" },
-                { label: "9- Ignorado", value: "9" },
+                { label: "9 - Ignorado", value: "9" },
             ],
         },
     ],
@@ -606,12 +606,12 @@ const conclusionSection = {
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
-                { label: "1-Cura", value: "1" },
-                { label: "2-Abandono", value: "2" },
-                { label: "3-Óbito por LTA", value: "3" },
-                { label: "4-Óbito por outras causas", value: "4" },
-                { label: "5-Transferência", value: "5" },
-                { label: "6-Mudança de diagnóstico", value: "6" },
+                { label: "1 - Cura", value: "1" },
+                { label: "2 - Abandono", value: "2" },
+                { label: "3 - Óbito por LTA", value: "3" },
+                { label: "4 - Óbito por outras causas", value: "4" },
+                { label: "5 - Transferência", value: "5" },
+                { label: "6 - Mudança de diagnóstico", value: "6" },
             ],
         },
         {

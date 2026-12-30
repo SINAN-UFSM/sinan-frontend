@@ -479,8 +479,8 @@ const laboratoryDataSection = {
             options: [
                 { label: "1 - Caso Novo", value: "1" },
                 { label: "2 - Recidiva", value: "2" },
-                { label: "3-Transferência", value: "3" },
-                { label: "9- Ignorado", value: "9" },
+                { label: "3 - Transferência", value: "3" },
+                { label: "9 - Ignorado", value: "9" },
             ],
         },
     ],
@@ -534,9 +534,9 @@ const treatmentSection = {
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
-            { value: "1", label: "1- Maior ou igual a 10 e menor que 15" },
-            { value: "2", label: "2- Maior que 15 e menor que 20"},
-            { value: "3", label: "3- Maior ou igual a 20" },
+            { value: "1", label: "1 - Maior ou igual a 10 e menor que 15" },
+            { value: "2", label: "2 - Maior que 15 e menor que 20"},
+            { value: "3", label: "3 - Maior ou igual a 20" },
             ],
         },
         {
@@ -659,11 +659,11 @@ const conclusionSection = {
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
-                { label: "1-Cura", value: "1" },
-                { label: "2-Abandono", value: "2" },
-                { label: "3-Óbito por LV", value: "3" },
-                { label: "4-Óbito por outras causas", value: "4" },
-                { label: "5-Transferência", value: "5" },
+                { label: "1 - Cura", value: "1" },
+                { label: "2 - Abandono", value: "2" },
+                { label: "3 - Óbito por LV", value: "3" },
+                { label: "4 - Óbito por outras causas", value: "4" },
+                { label: "5 - Transferência", value: "5" },
             ],
         },
         {
