@@ -32,6 +32,7 @@ import {
   getPatientFieldUpdates,
   toPatientFormData,
 } from "@/features/notifications/patient-data"
+import { isRepeatedRecordDate } from "@/features/notifications/timeline"
 import {
   getOutdatedErrorFields,
   isFieldRequired,
@@ -187,7 +188,14 @@ function buildTimelineItems({
     section.fields.forEach((field) => {
       const value = formData[field.name]
 
-      if (field.kind === "date" && isDateValue(value)) {
+      if (
+        field.kind === "date" &&
+        isDateValue(value) &&
+        !isRepeatedRecordDate(field.name, value, {
+          birthDate: patientBirthDate,
+          notificationDate,
+        })
+      ) {
         items.push({
           date: value,
           label: field.label,
