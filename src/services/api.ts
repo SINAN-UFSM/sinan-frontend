@@ -6,6 +6,7 @@ import {
   clearSession,
   getAccessToken,
   getRefreshToken,
+  getStoredUser,
   saveTokens,
 } from "@/lib/session"
 import {
@@ -21,6 +22,8 @@ declare module "axios" {
     skipAuthRefresh?: boolean
     /** Marca a requisição já repetida após uma renovação. */
     isAuthRetry?: boolean
+    /** Conta que fez a requisição. */
+    userId?: string
   }
 }
 
@@ -45,6 +48,7 @@ api.interceptors.request.use((config) => {
 
   if (token && !config.headers.has("Authorization")) {
     config.headers.Authorization = `Bearer ${token}`
+    config.userId = getStoredUser()?.id
   }
 
   return config
@@ -175,6 +179,11 @@ api.interceptors.response.use(
         }
       })
 
+      return Promise.reject(error)
+    }
+
+    // Outra aba pode ter entrado com outra conta: não repete em nome dela.
+    if (config.userId !== getStoredUser()?.id) {
       return Promise.reject(error)
     }
 
