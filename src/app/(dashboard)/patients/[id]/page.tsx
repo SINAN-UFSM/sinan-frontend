@@ -14,6 +14,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
+import { isRepeatedRecordDate } from "@/features/notifications/timeline"
 import { ROUTES } from "@/lib/constants"
 import { toLocalDateString } from "@/lib/date"
 import {
@@ -76,12 +77,19 @@ function addTimelineItem(
   })
 }
 
-function getNotificationDateItems(notification: NotificationWithRelations) {
+function getNotificationDateItems(
+  notification: NotificationWithRelations,
+  birthDate?: string
+) {
   const items: PatientTimelineItem[] = []
   const definition = getNotificationTypeDefinition(
     notification.notification_type_slug as NotificationTypeSlug
   )
   const formData = notification.form_data ?? {}
+  const recordDates = {
+    birthDate: normalizeDate(birthDate),
+    notificationDate: normalizeDate(notification.notification_date),
+  }
 
   addTimelineItem(items, {
     date: notification.occurrence_date,
@@ -94,7 +102,11 @@ function getNotificationDateItems(notification: NotificationWithRelations) {
     section.fields.forEach((field) => {
       const value = formData[field.name]
 
-      if (field.kind !== "date" || typeof value !== "string") {
+      if (
+        field.kind !== "date" ||
+        typeof value !== "string" ||
+        isRepeatedRecordDate(field.name, value, recordDates)
+      ) {
         return
       }
 
@@ -137,7 +149,7 @@ function buildPatientTimeline(
   })
 
   notifications.forEach((notification) => {
-    items.push(...getNotificationDateItems(notification))
+    items.push(...getNotificationDateItems(notification, patient.birthDate))
   })
 
   return items
