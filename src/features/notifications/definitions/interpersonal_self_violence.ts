@@ -124,7 +124,7 @@ const patientSection = {
             name: "race_color",
             label: "Raça/Cor",
             kind: "select",
-            schema: optionalTextSchema,
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: raceColorOptions,
         },
