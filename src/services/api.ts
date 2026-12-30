@@ -9,6 +9,7 @@ import {
   saveTokens,
 } from "@/lib/session"
 import {
+  discardRefreshToken,
   revokeRefreshToken,
   waitForRevocations,
 } from "@/services/session-revocation"
@@ -54,6 +55,16 @@ function redirectToLogin() {
   if (window.location.pathname !== ROUTES.login) {
     window.location.assign(getLoginPath(window.location.pathname))
   }
+}
+
+/** O redirecionamento recarrega a página e perderia as revogações em andamento. */
+function redirectAfterRevocations() {
+  void waitForRevocations().then(() => {
+    // Com um novo login em andamento ou concluído, não há o que redirecionar.
+    if (!getAccessToken()) {
+      redirectToLogin()
+    }
+  })
 }
 
 function isUnauthorized(error: unknown) {
@@ -151,30 +162,34 @@ api.interceptors.response.use(
       return Promise.reject(error)
     }
 
-    // O token recém-renovado também foi recusado: não adianta insistir.
-    if (config.isAuthRetry) {
-      clearSession()
-      redirectToLogin()
-      return Promise.reject(error)
-    }
-
     const authorization = config.headers.get("Authorization")
     const rejectedToken =
       typeof authorization === "string"
         ? authorization.replace(/^Bearer /, "")
         : null
 
+    // O token recém-renovado também foi recusado: não adianta insistir.
+    if (config.isAuthRetry) {
+      // Um login feito durante a espera, nesta ou em outra aba, não é afetado.
+      if (getAccessToken() === rejectedToken) {
+        const refreshToken = getRefreshToken()
+
+        clearSession()
+
+        if (refreshToken) {
+          discardRefreshToken(refreshToken)
+        }
+
+        redirectAfterRevocations()
+      }
+
+      return Promise.reject(error)
+    }
+
     const token = await renewAccessToken(rejectedToken)
 
     if (!token) {
-      // O redirecionamento recarrega a página e perderia essas revogações.
-      void waitForRevocations().then(() => {
-        // Com um novo login em andamento ou concluído, não há o que redirecionar.
-        if (!getAccessToken()) {
-          redirectToLogin()
-        }
-      })
-
+      redirectAfterRevocations()
       return Promise.reject(error)
     }
 
