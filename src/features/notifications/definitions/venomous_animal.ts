@@ -13,8 +13,9 @@ import {
 const optionalTextSchema = z.string().optional()
 
 const timeToCareHoursSchema = z
-  .number({ error: "Informe o tempo até o atendimento" })
+  .number({ error: "Tempo inválido" })
   .min(0, "Tempo inválido")
+  .optional()
 
 const antivenomAmpoulesSchema = z
   .number({ error: "Número de ampolas inválido" })
@@ -305,7 +306,7 @@ const investigationInfoSection = {
       name: "occupation",
       label: "Ocupação",
       kind: "text",
-      schema: z.string().min(2, "UF obrigatória"),
+      schema: optionalTextSchema,
       defaultValue: "",
     },
     {
@@ -333,7 +334,7 @@ const investigationInfoSection = {
       name: "local_accident",
       label: "Localidade de Ocorrência do Acidente",
       kind: "text",
-      schema: z.string().min(1, "Localidade obrigatória"),
+      schema: optionalTextSchema,
       defaultValue: "",
     },
     {
@@ -489,8 +490,21 @@ id: "clinical_data",
       name: "manif_sist_other",
       label: "Manifestações Sistêmicas: Outras (Espec.)",
       kind: "text",
-      schema: z.string().min(1, "Campo obrigatório"),
+      schema: optionalTextSchema,
       defaultValue: "",
+      requiredWhen: [
+        {
+          field: "sist_manif",
+          values: ["yes"],
+          and: [
+            { field: "neuroparalytics", values: ["no", "unknown"] },
+            { field: "myolitic", values: ["no", "unknown"] },
+            { field: "hemorrhagic", values: ["no", "unknown"] },
+            { field: "kidney", values: ["no", "unknown"] },
+            { field: "vagal", values: ["no", "unknown"] },
+          ],
+        },
+      ],
     },
     {
       name: "coag_time",
