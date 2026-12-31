@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation"
 
+import { RequirePermission } from "@/components/auth/require-permission"
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
 import { UnitForm } from "@/components/units/unit-form"
@@ -23,12 +24,17 @@ export default function NewUnitPage() {
   return (
     <>
       <PageTitle title="Nova unidade" />
-      <Card>
-        <CardContent className="grid gap-4">
-          {createUnit.isError ? <ErrorAlert error={createUnit.error} /> : null}
-          <UnitForm onSubmit={handleSubmit} isSubmitting={createUnit.isPending} />
-        </CardContent>
-      </Card>
+      <RequirePermission
+        permission="units:manage"
+        message="Somente administradores podem cadastrar unidades."
+      >
+        <Card>
+          <CardContent className="grid gap-4">
+            {createUnit.isError ? <ErrorAlert error={createUnit.error} /> : null}
+            <UnitForm onSubmit={handleSubmit} isSubmitting={createUnit.isPending} />
+          </CardContent>
+        </Card>
+      </RequirePermission>
     </>
   )
 }

@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useUpdateNotificationStatus } from "@/hooks/use-notifications"
+import { usePermission } from "@/hooks/use-permission"
 import {
   formatNotificationDate,
   formatNotificationFieldValue,
@@ -106,6 +107,7 @@ function getFieldSpanClass(columns: 1 | 2 | 3 = 2) {
 export default function NotificationDetailsPage() {
   const params = useParams<{ id: string }>()
   const id = Number(params.id)
+  const canUpdate = usePermission("notifications:update")
   const updateStatus = useUpdateNotificationStatus()
 
   const notificationQuery = useQuery({
@@ -206,7 +208,7 @@ export default function NotificationDetailsPage() {
                   </p>
                 </div>
 
-                <div className="grid gap-3 rounded-2xl border border-border bg-card p-4">
+                <div className="grid content-start gap-3 rounded-2xl border border-border bg-card p-4">
                   <div className="grid gap-1">
                     <p className="text-sm font-medium">{workflow.stage}</p>
                     <p className="text-sm text-muted-foreground">
@@ -214,24 +216,26 @@ export default function NotificationDetailsPage() {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-2">
-                    {workflow.actions.map((action) => (
-                      <Button
-                        key={action.nextStatus}
-                        type="button"
-                        variant={action.variant ?? "default"}
-                        disabled={updateStatus.isPending}
-                        onClick={() =>
-                          updateStatus.mutate({
-                            id,
-                            status: action.nextStatus,
-                          })
-                        }
-                      >
-                        {action.label}
-                      </Button>
-                    ))}
-                  </div>
+                  {canUpdate ? (
+                    <div className="flex flex-wrap gap-2">
+                      {workflow.actions.map((action) => (
+                        <Button
+                          key={action.nextStatus}
+                          type="button"
+                          variant={action.variant ?? "default"}
+                          disabled={updateStatus.isPending}
+                          onClick={() =>
+                            updateStatus.mutate({
+                              id,
+                              status: action.nextStatus,
+                            })
+                          }
+                        >
+                          {action.label}
+                        </Button>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               </section>
 
