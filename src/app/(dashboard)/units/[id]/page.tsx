@@ -1,16 +1,24 @@
 "use client"
 
+import Link from "next/link"
 import { useParams } from "next/navigation"
+import { Pencil } from "lucide-react"
 
+import { DeactivateButton } from "@/components/feedback/deactivate-button"
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
+import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useUnit } from "@/hooks/use-units"
+import { usePermission } from "@/hooks/use-permission"
+import { useDeactivateUnit, useUnit } from "@/hooks/use-units"
+import { ROUTES } from "@/lib/constants"
 
 export default function UnitDetailsPage() {
   const params = useParams<{ id: string }>()
+  const canManage = usePermission("units:manage")
   const unitQuery = useUnit(params.id)
+  const deactivateUnit = useDeactivateUnit(params.id)
   const unit = unitQuery.data
 
   if (unitQuery.isPending) {
@@ -52,7 +60,28 @@ export default function UnitDetailsPage() {
 
   return (
     <>
-      <PageTitle title={unit.name} />
+      <PageTitle
+        title={unit.name}
+        action={
+          canManage ? (
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" asChild>
+                <Link href={`${ROUTES.units}/${unit.id}/edit`}>
+                  <Pencil data-icon="inline-start" />
+                  Editar
+                </Link>
+              </Button>
+              {unit.isActive ? (
+                <DeactivateButton
+                  title="Desativar esta unidade?"
+                  description="Ela deixará de ser oferecida em novas notificações e no cadastro de usuários. As notificações já registradas serão mantidas. O sistema não permite reativá-la."
+                  onConfirm={() => deactivateUnit.mutateAsync()}
+                />
+              ) : null}
+            </div>
+          ) : null
+        }
+      />
       <Card>
         <CardContent>
           <dl className="grid gap-4 text-sm sm:grid-cols-2">

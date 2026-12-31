@@ -25,3 +25,21 @@ export function useCreateUnit() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["units"] }),
   })
 }
+
+export function useUpdateUnit(id: string) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (payload: UnitSchema) => unitService.update(id, payload),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["units"] }),
+  })
+}
+
+export function useDeactivateUnit(id: string) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: () => unitService.deactivate(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["units"] }),
+  })
+}

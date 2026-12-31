@@ -1,11 +1,13 @@
 "use client"
 
 import Link from "next/link"
-import { useParams } from "next/navigation"
-import { CalendarDays, FileText, User } from "lucide-react"
+import { useParams, useRouter } from "next/navigation"
+import { CalendarDays, FileText, Pencil, User } from "lucide-react"
 
+import { DeactivateButton } from "@/components/feedback/deactivate-button"
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
+import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
@@ -28,7 +30,8 @@ import {
   raceColorLabels,
 } from "@/lib/patient-options"
 import { useNotifications } from "@/hooks/use-notifications"
-import { usePatient } from "@/hooks/use-patients"
+import { useDeactivatePatient, usePatient } from "@/hooks/use-patients"
+import { usePermission } from "@/hooks/use-permission"
 import type {
   NotificationTypeSlug,
   NotificationWithRelations,
@@ -169,7 +172,10 @@ function buildPatientTimeline(
 
 export default function PatientDetailsPage() {
   const params = useParams<{ id: string }>()
+  const router = useRouter()
+  const canManage = usePermission("patients:manage")
   const patientQuery = usePatient(params.id)
+  const deactivatePatient = useDeactivatePatient(params.id)
   const notificationsQuery = useNotifications()
   const notifications = notificationsQuery.data?.data ?? []
   const patient = patientQuery.data
@@ -180,6 +186,12 @@ export default function PatientDetailsPage() {
     ? buildPatientTimeline(patient, patientNotifications)
     : []
   const isLoading = patientQuery.isPending || notificationsQuery.isPending
+
+  async function handleDeactivate() {
+    await deactivatePatient.mutateAsync()
+    // A API não informa que o paciente está inativo, então a página não fica aberta.
+    router.replace(ROUTES.patients)
+  }
 
   if (isLoading) {
     return (
@@ -226,6 +238,23 @@ export default function PatientDetailsPage() {
       <PageTitle
         title={patient.name}
         description="Cronologia clínica e administrativa consolidada do paciente."
+        action={
+          canManage ? (
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" asChild>
+                <Link href={`${ROUTES.patients}/${patient.id}/edit`}>
+                  <Pencil data-icon="inline-start" />
+                  Editar
+                </Link>
+              </Button>
+              <DeactivateButton
+                title="Desativar este paciente?"
+                description="Ele deixará de aparecer na lista e na busca, e novas notificações não poderão usá-lo. As já registradas serão mantidas. O sistema não permite reativá-lo nem cadastrar outro paciente com o mesmo CPF ou cartão SUS."
+                onConfirm={handleDeactivate}
+              />
+            </div>
+          ) : null
+        }
       />
 
       <div className="grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">

@@ -30,6 +30,16 @@ const mockUnits: Unit[] = [
   },
 ]
 
+function updateMockUnit(id: string, changes: Partial<Unit>) {
+  const index = mockUnits.findIndex((unit) => unit.id === id)
+
+  if (index === -1) {
+    throw new Error("Unidade não encontrada")
+  }
+
+  mockUnits[index] = { ...mockUnits[index], ...changes }
+}
+
 export const unitService = {
   async list() {
     if (USE_MOCKS) {
@@ -92,5 +102,25 @@ export const unitService = {
 
     const response = await api.post<Unit>("/units", payload)
     return response.data
+  },
+
+  /** Não devolve a unidade: a API responde só com uma mensagem. */
+  async update(id: string, payload: UnitSchema): Promise<void> {
+    if (USE_MOCKS) {
+      updateMockUnit(id, payload)
+      return
+    }
+
+    await api.patch(`/units/${encodeURIComponent(id)}`, payload)
+  },
+
+  /** A API não tem como reativar a unidade. */
+  async deactivate(id: string): Promise<void> {
+    if (USE_MOCKS) {
+      updateMockUnit(id, { isActive: false })
+      return
+    }
+
+    await api.delete(`/units/${encodeURIComponent(id)}`)
   },
 }
