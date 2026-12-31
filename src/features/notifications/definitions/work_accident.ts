@@ -526,7 +526,11 @@ const accidentDataSection = {
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
-            options: yesNoUnknownOptions,
+            options: [
+            { value: "1", label: "Típico" },
+            { value: "2", label: "Trajeto" },
+            { value: "9", label: "Ignorado" },
+            ],
         },
         {
             name: "other_workers_affected",
