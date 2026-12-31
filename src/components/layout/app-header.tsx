@@ -18,6 +18,7 @@ export function AppHeader() {
   const { logout, user } = useAuth()
   const navItems = useDashboardNavItems()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
+  const menuButtonRef = React.useRef<HTMLButtonElement>(null)
 
   function handleLogout() {
     logout()
@@ -28,11 +29,30 @@ export function AppHeader() {
     setIsMobileMenuOpen(false)
   }, [pathname])
 
+  React.useEffect(() => {
+    if (!isMobileMenuOpen) {
+      return
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      // Um select aberto trata o próprio Esc.
+      if (event.key === "Escape" && !event.defaultPrevented) {
+        setIsMobileMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown)
+
+    return () => document.removeEventListener("keydown", handleKeyDown)
+  }, [isMobileMenuOpen])
+
   return (
     <>
       <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b bg-background px-4 sm:px-6 lg:static">
         <div className="flex items-center gap-3">
           <Button
+            ref={menuButtonRef}
             variant="ghost"
             size="icon"
             className="lg:hidden"
