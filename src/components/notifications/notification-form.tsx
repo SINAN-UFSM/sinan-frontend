@@ -287,7 +287,8 @@ export function NotificationForm({
         // Alternar entre pesquisar e cadastrar o paciente não preenche nada.
         { ...values, patient_mode: undefined },
         { ...initialValues, patient_mode: undefined }
-      )
+      ),
+    form.formState.isSubmitting
   )
 
   const setSystemValue = React.useCallback(

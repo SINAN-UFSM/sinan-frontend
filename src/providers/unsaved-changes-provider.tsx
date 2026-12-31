@@ -20,6 +20,7 @@ import { getStoredUser } from "@/lib/session"
 type UnsavedChangesContextValue = {
   /** Informa se a página aberta tem alterações. Use `useUnsavedChanges`. */
   setHasChanges: (hasChanges: boolean) => void
+  setIsSaving: (isSaving: boolean) => void
   /** A página com alterações foi fechada. */
   releasePage: () => void
   /** Sai da página com `leave`, depois de confirmar se houver alterações. */
@@ -38,8 +39,8 @@ const UnsavedChangesContext =
 function canGoBack() {
   const { navigation } = window as { navigation?: { canGoBack: boolean } }
 
-  // Sem a Navigation API não dá para saber: supõe que há.
-  return navigation?.canGoBack ?? true
+  // Sem a Navigation API, conta as entradas: a da página e a repetida são duas.
+  return navigation?.canGoBack ?? window.history.length > 2
 }
 
 export function UnsavedChangesProvider({
@@ -51,6 +52,7 @@ export function UnsavedChangesProvider({
   const { user } = useAuth()
   const userId = user?.id
   const [hasChanges, setHasChangesState] = React.useState(false)
+  const [isSaving, setIsSaving] = React.useState(false)
   const [isDialogOpen, setIsDialogOpen] = React.useState(false)
   // Também em refs: os eventos do navegador chegam antes da próxima renderização.
   const hasChangesRef = React.useRef(false)
@@ -177,7 +179,11 @@ export function UnsavedChangesProvider({
 
   const releasePage = React.useCallback(() => {
     guardEntryRef.current = null
+    leaveRef.current = null
     setHasChanges(false)
+    setIsSaving(false)
+    // O salvamento pode terminar e trocar de página com a pergunta aberta.
+    setIsDialogOpen(false)
   }, [setHasChanges])
 
   function handleOpenChange(isOpen: boolean) {
@@ -206,7 +212,13 @@ export function UnsavedChangesProvider({
   }
 
   const value = React.useMemo(
-    () => ({ setHasChanges, releasePage, requestLeave, interceptLink }),
+    () => ({
+      setHasChanges,
+      setIsSaving,
+      releasePage,
+      requestLeave,
+      interceptLink,
+    }),
     [interceptLink, releasePage, requestLeave, setHasChanges]
   )
 
@@ -216,14 +228,26 @@ export function UnsavedChangesProvider({
       <AlertDialog open={isDialogOpen} onOpenChange={handleOpenChange}>
         <AlertDialogContent onCloseAutoFocus={restoreFocus}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Descartar o que foi preenchido?</AlertDialogTitle>
+            <AlertDialogTitle>
+              {isSaving
+                ? "Aguarde o fim do salvamento"
+                : "Descartar o que foi preenchido?"}
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Os dados desta página ainda não foram salvos e serão perdidos.
+              {isSaving
+                ? "Os dados desta página estão sendo salvos, e não é mais possível descartá-los."
+                : "Os dados desta página ainda não foram salvos e serão perdidos."}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Continuar preenchendo</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={handleDiscard}>
+            <AlertDialogCancel>
+              {isSaving ? "Continuar nesta página" : "Continuar preenchendo"}
+            </AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              disabled={isSaving}
+              onClick={handleDiscard}
+            >
               Descartar
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -246,12 +270,16 @@ export function useLeaveGuard() {
 }
 
 /** Pede confirmação antes de sair da página enquanto `hasChanges` for verdadeiro. */
-export function useUnsavedChanges(hasChanges: boolean) {
-  const { setHasChanges, releasePage } = useLeaveGuard()
+export function useUnsavedChanges(hasChanges: boolean, isSaving: boolean) {
+  const { setHasChanges, setIsSaving, releasePage } = useLeaveGuard()
 
   React.useEffect(() => {
     setHasChanges(hasChanges)
   }, [hasChanges, setHasChanges])
+
+  React.useEffect(() => {
+    setIsSaving(isSaving)
+  }, [isSaving, setIsSaving])
 
   React.useEffect(() => releasePage, [releasePage])
 }
