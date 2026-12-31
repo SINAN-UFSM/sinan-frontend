@@ -4,6 +4,7 @@ import { ClipboardList, Save, Search, UserPlus } from "lucide-react"
 import * as React from "react"
 import { useForm, useWatch } from "react-hook-form"
 
+import { EmptyState } from "@/components/feedback/empty-state"
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import { DateField } from "@/components/forms/date-field"
 import { FieldGrid } from "@/components/forms/field-grid"
@@ -635,7 +636,7 @@ export function NotificationForm({
                       ))}
                     </div>
                   ) : (
-                    <div className="rounded-xl border border-dashed border-border px-4 py-3 text-sm text-muted-foreground">
+                    <EmptyState>
                       Nenhum paciente encontrado com esse filtro.
                       <button
                         type="button"
@@ -644,12 +645,12 @@ export function NotificationForm({
                       >
                         Cadastre um novo paciente.
                       </button>
-                    </div>
+                    </EmptyState>
                   )
                 ) : !selectedPatient ? (
-                  <div className="rounded-xl border border-dashed border-border px-4 py-3 text-sm text-muted-foreground">
+                  <EmptyState>
                     Digite nome ou CPF para pesquisar um paciente cadastrado.
-                  </div>
+                  </EmptyState>
                 ) : null}
 
                 {errors.patient_id ? (

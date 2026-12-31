@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation"
 
 import { RequirePermission } from "@/components/auth/require-permission"
 import { ErrorAlert } from "@/components/feedback/error-alert"
+import { NotFoundCard } from "@/components/feedback/not-found-card"
 import { PageTitle } from "@/components/layout/page-title"
 import { UnitForm } from "@/components/units/unit-form"
 import { Card, CardContent } from "@/components/ui/card"
@@ -38,13 +39,7 @@ function EditUnit({ id }: { id: string }) {
         isRetrying={unitQuery.isFetching}
       />
     ) : (
-      <Card>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Não localizamos uma unidade com esse identificador.
-          </p>
-        </CardContent>
-      </Card>
+      <NotFoundCard record="uma unidade" />
     )
   }
 

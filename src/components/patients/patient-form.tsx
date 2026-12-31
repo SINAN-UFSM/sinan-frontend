@@ -1,12 +1,10 @@
 "use client"
 
-import Link from "next/link"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Save } from "lucide-react"
 import { useForm } from "react-hook-form"
 
+import { FormActions } from "@/components/forms/form-actions"
 import { PatientFields } from "@/components/patients/patient-fields"
-import { Button } from "@/components/ui/button"
 import { Form } from "@/components/ui/form"
 import { formatCpf, formatPhone } from "@/lib/patient-format"
 import { patientSchema, type PatientSchema } from "@/schemas/patient.schema"
@@ -47,17 +45,7 @@ export function PatientForm({
     <Form {...form}>
       <form className="grid gap-4" onSubmit={form.handleSubmit(onSubmit)}>
         <PatientFields control={form.control} />
-        <div className="flex flex-wrap gap-2">
-          <Button type="submit" disabled={isSubmitting}>
-            <Save data-icon="inline-start" />
-            Salvar
-          </Button>
-          {cancelHref ? (
-            <Button variant="outline" asChild>
-              <Link href={cancelHref}>Cancelar</Link>
-            </Button>
-          ) : null}
-        </div>
+        <FormActions isSubmitting={isSubmitting} cancelHref={cancelHref} />
       </form>
     </Form>
   )

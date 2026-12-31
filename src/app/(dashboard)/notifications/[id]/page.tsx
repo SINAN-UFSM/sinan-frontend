@@ -4,6 +4,7 @@ import { useParams } from "next/navigation"
 import { useQuery } from "@tanstack/react-query"
 
 import { ErrorAlert } from "@/components/feedback/error-alert"
+import { NotFoundCard } from "@/components/feedback/not-found-card"
 import { PageTitle } from "@/components/layout/page-title"
 import { NotificationStatusBadge } from "@/components/notifications/notification-status-badge"
 import { Button } from "@/components/ui/button"
@@ -118,13 +119,7 @@ export default function NotificationDetailsPage() {
     return (
       <>
         <PageTitle title="Notificação não encontrada" />
-        <Card>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              Não localizamos uma notificação com esse identificador.
-            </p>
-          </CardContent>
-        </Card>
+        <NotFoundCard record="uma notificação" />
       </>
     )
   }

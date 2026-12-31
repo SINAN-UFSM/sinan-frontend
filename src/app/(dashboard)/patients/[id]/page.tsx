@@ -5,7 +5,10 @@ import { useParams, useRouter } from "next/navigation"
 import { CalendarDays, FileText, Pencil, User } from "lucide-react"
 
 import { DeactivateButton } from "@/components/feedback/deactivate-button"
+import { EmptyState } from "@/components/feedback/empty-state"
 import { ErrorAlert } from "@/components/feedback/error-alert"
+import { NotFoundCard } from "@/components/feedback/not-found-card"
+import { DescriptionList } from "@/components/layout/description-list"
 import { PageTitle } from "@/components/layout/page-title"
 import { Timeline } from "@/components/patients/timeline"
 import { Button } from "@/components/ui/button"
@@ -98,13 +101,7 @@ export default function PatientDetailsPage() {
     return (
       <>
         <PageTitle title="Paciente não encontrado" />
-        <Card>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              Não localizamos um paciente com esse identificador.
-            </p>
-          </CardContent>
-        </Card>
+        <NotFoundCard record="um paciente" />
       </>
     )
   }
@@ -143,56 +140,31 @@ export default function PatientDetailsPage() {
             <CardDescription>Informações básicas do cadastro.</CardDescription>
           </CardHeader>
           <CardContent>
-            <dl className="grid gap-3 text-sm">
-              <div className="grid gap-1">
-                <dt className="text-muted-foreground">CPF</dt>
-                <dd className="font-medium">{formatCpf(patient.cpf)}</dd>
-              </div>
-              <div className="grid gap-1">
-                <dt className="text-muted-foreground">Cartão SUS</dt>
-                <dd className="font-medium">{patient.susCard}</dd>
-              </div>
-              <div className="grid gap-1">
-                <dt className="text-muted-foreground">Nascimento</dt>
-                <dd className="font-medium">
-                  {formatNotificationDate(patient.birthDate)}
-                </dd>
-              </div>
-              <div className="grid gap-1">
-                <dt className="text-muted-foreground">Cidade de nascimento</dt>
-                <dd className="font-medium">{patient.birthCity}</dd>
-              </div>
-              <div className="grid gap-1">
-                <dt className="text-muted-foreground">Telefone</dt>
-                <dd className="font-medium">{formatPhone(patient.phone)}</dd>
-              </div>
-              <div className="grid gap-1">
-                <dt className="text-muted-foreground">Endereço</dt>
-                <dd className="font-medium">{patient.currentAddress}</dd>
-              </div>
-              <div className="grid gap-1">
-                <dt className="text-muted-foreground">Gênero</dt>
-                <dd className="font-medium">{genderLabels[patient.gender]}</dd>
-              </div>
-              <div className="grid gap-1">
-                <dt className="text-muted-foreground">Raça/cor</dt>
-                <dd className="font-medium">{raceColorLabels[patient.raceColor]}</dd>
-              </div>
-              <div className="grid gap-1">
-                <dt className="text-muted-foreground">Escolaridade</dt>
-                <dd className="font-medium">
-                  {educationLevelLabels[patient.educationLevel]}
-                </dd>
-              </div>
-              <div className="grid gap-1">
-                <dt className="text-muted-foreground">Notificações</dt>
-                <dd className="font-medium">
-                  {notificationsQuery.isError
+            <DescriptionList
+              items={[
+                { label: "CPF", value: formatCpf(patient.cpf) },
+                { label: "Cartão SUS", value: patient.susCard },
+                {
+                  label: "Nascimento",
+                  value: formatNotificationDate(patient.birthDate),
+                },
+                { label: "Cidade de nascimento", value: patient.birthCity },
+                { label: "Telefone", value: formatPhone(patient.phone) },
+                { label: "Endereço", value: patient.currentAddress },
+                { label: "Gênero", value: genderLabels[patient.gender] },
+                { label: "Raça/cor", value: raceColorLabels[patient.raceColor] },
+                {
+                  label: "Escolaridade",
+                  value: educationLevelLabels[patient.educationLevel],
+                },
+                {
+                  label: "Notificações",
+                  value: notificationsQuery.isError
                     ? "-"
-                    : patientNotifications.length}
-                </dd>
-              </div>
-            </dl>
+                    : patientNotifications.length,
+                },
+              ]}
+            />
           </CardContent>
         </Card>
 
@@ -253,9 +225,9 @@ export default function PatientDetailsPage() {
               ))}
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">
+            <EmptyState>
               Nenhuma notificação vinculada a este paciente.
-            </div>
+            </EmptyState>
           )}
         </CardContent>
       </Card>
