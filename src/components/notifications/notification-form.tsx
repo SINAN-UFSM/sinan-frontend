@@ -27,11 +27,17 @@ import { useUnits } from "@/hooks/use-units"
 import { ufOptions } from "@/features/notifications/definitions/shared"
 import { notificationFormResolver } from "@/features/notifications/form-resolver"
 import {
-  carryPatientFields,
   emptyPatientFormData,
-  getPatientFieldUpdates,
   toPatientFormData,
 } from "@/features/notifications/patient-data"
+import {
+  toRecordFormData,
+  withEquivalentFields,
+} from "@/features/notifications/record-data"
+import {
+  carrySyncedFields,
+  getSyncedFieldUpdates,
+} from "@/features/notifications/synced-fields"
 import { isRepeatedRecordDate } from "@/features/notifications/timeline"
 import { hasUnsavedChanges } from "@/features/notifications/unsaved-changes"
 import {
@@ -252,6 +258,7 @@ export function NotificationForm({
   const isSearchingPatients =
     patientSearchTerm !== debouncedPatientSearch || patientSearchQuery.isPending
   const syncedPatientRef = React.useRef(emptyPatientFormData)
+  const syncedRecordRef = React.useRef(toRecordFormData(""))
   const formRef = React.useRef<HTMLFormElement>(null)
 
   // Inclui o que o sistema preenche depois, que não conta como alteração.
@@ -309,6 +316,23 @@ export function NotificationForm({
     [form]
   )
 
+  const syncFormData = React.useCallback(
+    <Values extends Record<string, string>>(previous: Values, next: Values) => {
+      getSyncedFieldUpdates(
+        form.getValues("form_data"),
+        previous,
+        next
+      ).forEach(({ name, value }) => {
+        form.setValue(`form_data.${name}`, value, { shouldDirty: true })
+
+        if (value) {
+          form.clearErrors(`form_data.${name}`)
+        }
+      })
+    },
+    [form]
+  )
+
   const selectedType = useWatch({
     control: form.control,
     name: "notification_type_slug",
@@ -328,6 +352,10 @@ export function NotificationForm({
   const status = useWatch({
     control: form.control,
     name: "status",
+  })
+  const selectedUnitId = useWatch({
+    control: form.control,
+    name: "unit_id",
   })
   const notificationDate = useWatch({
     control: form.control,
@@ -354,6 +382,8 @@ export function NotificationForm({
     pickedPatient && pickedPatient.id === selectedPatientId
       ? pickedPatient
       : undefined
+
+  const selectedUnit = activeUnits.find((unit) => unit.id === selectedUnitId)
 
   const definition = getNotificationTypeDefinition(
     selectedType ?? defaultNotificationType
@@ -430,18 +460,7 @@ export function NotificationForm({
       nextPatient = toPatientFormData(selectedPatient)
     }
 
-    getPatientFieldUpdates(
-      form.getValues("form_data"),
-      syncedPatientRef.current,
-      nextPatient
-    ).forEach(({ name, value }) => {
-      form.setValue(`form_data.${name}`, value, { shouldDirty: true })
-
-      if (value) {
-        form.clearErrors(`form_data.${name}`)
-      }
-    })
-
+    syncFormData(syncedPatientRef.current, nextPatient)
     syncedPatientRef.current = nextPatient
   }, [
     selectedPatient,
@@ -450,8 +469,15 @@ export function NotificationForm({
     newPatientCpf,
     newPatientName,
     newPatientSusCard,
-    form,
+    syncFormData,
   ])
+
+  React.useEffect(() => {
+    const nextRecord = toRecordFormData(notificationDate, selectedUnit)
+
+    syncFormData(syncedRecordRef.current, nextRecord)
+    syncedRecordRef.current = nextRecord
+  }, [notificationDate, selectedUnit, syncFormData])
 
   // O React Hook Form só revalida o campo editado.
   React.useEffect(() => {
@@ -798,11 +824,11 @@ export function NotificationForm({
                 form.clearErrors("form_data")
                 form.setValue(
                   "form_data",
-                  carryPatientFields(
+                  carrySyncedFields(
                     getNotificationTypeDefinition(value as NotificationTypeSlug)
                       .defaultValues,
-                    form.getValues("form_data"),
-                    syncedPatientRef.current
+                    withEquivalentFields(form.getValues("form_data")),
+                    { ...syncedPatientRef.current, ...syncedRecordRef.current }
                   ),
                   {
                     shouldDirty: true,
