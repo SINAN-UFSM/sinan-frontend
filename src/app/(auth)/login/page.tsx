@@ -27,8 +27,7 @@ import { loginSchema, type LoginSchema } from "@/schemas/auth.schema"
 import { getApiErrorMessage } from "@/services/api"
 import { waitForRevocations } from "@/services/session-revocation"
 
-const MINISTRY_LOGO_URL =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuC7o_Dqdz-IHCH-nds0X9yfCLX-jjs3D7eAyN0LnODWkThIZ22M4qzGk-QYlqwt5Qg-mU2IfvwNG_ZjSZ_D_a9L6SCfaIV81xh9Y_WA5a7o3op9q9JwaIkLacvjoFH8DHYa20Okg3rwfDGeiKW7lNWOjvADbFOtOeVEJG2kSBDYynXaIQElqLdFPeHmMjaGV7Bm2GewO8ENrgPuFELD_MBmHspstNWJGb-pFx1AvXwckwzfzFcdVM7kN20xdi57MU4-lx_YaKBuZKI"
+const MINISTRY_LOGO_URL = "/ministerio-da-saude.png"
 const SINAN_LOGO_URL = "/SINAN.png"
 
 const pageStyle: CSSProperties = {
@@ -204,11 +203,11 @@ export default function LoginPage() {
         </section>
 
         <Image
-          className="mx-auto mt-6 h-6 w-auto object-contain opacity-50 grayscale"
-          alt="Ministério da Saúde"
+          className="mx-auto mt-10 h-auto w-80"
+          alt="SUS, Ministério da Saúde e Governo do Brasil"
           src={MINISTRY_LOGO_URL}
-          width={170}
-          height={34}
+          width={1780}
+          height={360}
         />
       </main>
     </div>
