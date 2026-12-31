@@ -230,12 +230,12 @@ export function UnsavedChangesProvider({
           <AlertDialogHeader>
             <AlertDialogTitle>
               {isSaving
-                ? "Aguarde o fim do salvamento"
+                ? "Sair antes de terminar de salvar?"
                 : "Descartar o que foi preenchido?"}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {isSaving
-                ? "Os dados desta página estão sendo salvos, e não é mais possível descartá-los."
+                ? "Os dados desta página estão sendo salvos. Se você sair agora, confira depois se o registro foi criado."
                 : "Os dados desta página ainda não foram salvos e serão perdidos."}
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -245,10 +245,9 @@ export function UnsavedChangesProvider({
             </AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
-              disabled={isSaving}
               onClick={handleDiscard}
             >
-              Descartar
+              {isSaving ? "Sair mesmo assim" : "Descartar"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

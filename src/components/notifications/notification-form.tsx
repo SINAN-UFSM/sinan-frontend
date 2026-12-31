@@ -271,6 +271,7 @@ export function NotificationForm({
       },
     }))
   const [isSaved, setIsSaved] = React.useState(false)
+  const isOpenRef = React.useRef(false)
 
   const form = useForm<NotificationFormSchema>({
     resolver: notificationFormResolver,
@@ -280,6 +281,14 @@ export function NotificationForm({
   })
 
   const values = useWatch({ control: form.control })
+
+  React.useEffect(() => {
+    isOpenRef.current = true
+
+    return () => {
+      isOpenRef.current = false
+    }
+  }, [])
 
   useUnsavedChanges(
     !isSaved &&
@@ -536,6 +545,11 @@ export function NotificationForm({
         const createdPatient = await createPatient.mutateAsync(
           patientSchema.parse(parsedValues.new_patient)
         )
+
+        // A pessoa saiu durante o cadastro do paciente e desistiu da notificação.
+        if (!isOpenRef.current) {
+          return
+        }
 
         patientId = createdPatient.id
         setPickedPatient(createdPatient)
