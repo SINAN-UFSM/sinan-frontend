@@ -1,7 +1,6 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
   Bell,
@@ -14,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
+import { GuardedLink } from "@/components/layout/guarded-link"
 import { useAuth } from "@/hooks/use-auth"
 import { ROUTES } from "@/lib/constants"
 import { hasPermission, type Permission } from "@/lib/permissions"
@@ -96,7 +96,7 @@ export function AppSidebar() {
           const Icon = item.icon
 
           return (
-            <Link
+            <GuardedLink
               key={item.href}
               href={item.href}
               className={cn(
@@ -106,7 +106,7 @@ export function AppSidebar() {
             >
               <Icon className="size-4" />
               {item.label}
-            </Link>
+            </GuardedLink>
           )
         })}
       </nav>

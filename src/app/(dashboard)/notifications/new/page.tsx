@@ -14,8 +14,11 @@ export default function NewNotificationPage() {
   const createNotification = useCreateNotification()
 
   async function handleSubmit(values: NotificationSchema) {
-    await createNotification.mutateAsync(values)
-    router.push(ROUTES.notifications)
+    await createNotification.mutateAsync(values, {
+      // Só roda com a página aberta: quem saiu durante o envio não é redirecionado.
+      // `replace` ocupa a entrada criada pelo aviso de alterações não salvas.
+      onSuccess: () => router.replace(ROUTES.notifications),
+    })
   }
 
   return (

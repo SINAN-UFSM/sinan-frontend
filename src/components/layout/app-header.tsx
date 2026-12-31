@@ -2,27 +2,31 @@
 
 import * as React from "react"
 import Image from "next/image"
-import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { LogOut, Menu, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { useDashboardNavItems } from "@/components/layout/app-sidebar"
+import { GuardedLink } from "@/components/layout/guarded-link"
 import { ROUTES } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/hooks/use-auth"
+import { useLeaveGuard } from "@/providers/unsaved-changes-provider"
 
 export function AppHeader() {
   const router = useRouter()
   const pathname = usePathname()
   const { logout, user } = useAuth()
+  const { requestLeave } = useLeaveGuard()
   const navItems = useDashboardNavItems()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
   const menuButtonRef = React.useRef<HTMLButtonElement>(null)
 
   function handleLogout() {
-    logout()
-    router.replace(ROUTES.login)
+    requestLeave(() => {
+      logout()
+      router.replace(ROUTES.login)
+    })
   }
 
   React.useEffect(() => {
@@ -103,7 +107,7 @@ export function AppHeader() {
                 const Icon = item.icon
 
                 return (
-                  <Link
+                  <GuardedLink
                     key={item.href}
                     href={item.href}
                     className={cn(
@@ -114,7 +118,7 @@ export function AppHeader() {
                   >
                     <Icon className="size-4" />
                     {item.label}
-                  </Link>
+                  </GuardedLink>
                 )
               })}
             </nav>

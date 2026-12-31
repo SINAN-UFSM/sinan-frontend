@@ -33,6 +33,7 @@ import {
   toPatientFormData,
 } from "@/features/notifications/patient-data"
 import { isRepeatedRecordDate } from "@/features/notifications/timeline"
+import { hasUnsavedChanges } from "@/features/notifications/unsaved-changes"
 import {
   getOutdatedErrorFields,
   isFieldRequired,
@@ -53,6 +54,7 @@ import {
   type NotificationSchema,
 } from "@/schemas/notification.schema"
 import { patientSchema } from "@/schemas/patient.schema"
+import { useUnsavedChanges } from "@/providers/unsaved-changes-provider"
 import { getApiErrorMessage } from "@/services/api"
 import type {
   NotificationTypeSlug,
@@ -251,11 +253,9 @@ export function NotificationForm({
   const syncedPatientRef = React.useRef(emptyPatientFormData)
   const formRef = React.useRef<HTMLFormElement>(null)
 
-  const form = useForm<NotificationFormSchema>({
-    resolver: notificationFormResolver,
-    // O foco padrão segue a ordem de registro dos campos, que não é a da tela.
-    shouldFocusError: false,
-    defaultValues: {
+  // Inclui o que o sistema preenche depois, que não conta como alteração.
+  const [initialValues, setInitialValues] =
+    React.useState<NotificationFormSchema>(() => ({
       patient_id: undefined,
       patient_mode: "existing",
       new_patient: emptyNewPatient,
@@ -269,8 +269,44 @@ export function NotificationForm({
       form_data: {
         ...getNotificationTypeDefinition(defaultNotificationType).defaultValues,
       },
-    },
+    }))
+  const [isSaved, setIsSaved] = React.useState(false)
+  const isOpenRef = React.useRef(false)
+
+  const form = useForm<NotificationFormSchema>({
+    resolver: notificationFormResolver,
+    // O foco padrão segue a ordem de registro dos campos, que não é a da tela.
+    shouldFocusError: false,
+    defaultValues: initialValues,
   })
+
+  const values = useWatch({ control: form.control })
+
+  React.useEffect(() => {
+    isOpenRef.current = true
+
+    return () => {
+      isOpenRef.current = false
+    }
+  }, [])
+
+  useUnsavedChanges(
+    !isSaved &&
+      hasUnsavedChanges(
+        // Alternar entre pesquisar e cadastrar o paciente não preenche nada.
+        { ...values, patient_mode: undefined },
+        { ...initialValues, patient_mode: undefined }
+      ),
+    form.formState.isSubmitting
+  )
+
+  const setSystemValue = React.useCallback(
+    (name: "unit_id" | "notification_date", value: string) => {
+      form.setValue(name, value)
+      setInitialValues((current) => ({ ...current, [name]: value }))
+    },
+    [form]
+  )
 
   const selectedType = useWatch({
     control: form.control,
@@ -347,9 +383,9 @@ export function NotificationForm({
 
   React.useEffect(() => {
     if (!form.getValues("notification_date")) {
-      form.setValue("notification_date", toLocalDateString(new Date()))
+      setSystemValue("notification_date", toLocalDateString(new Date()))
     }
-  }, [form])
+  }, [form, setSystemValue])
 
   const { isSubmitted } = form.formState
 
@@ -365,7 +401,7 @@ export function NotificationForm({
 
     if (!selectedUnitId) {
       if (activeUnits.length > 0) {
-        form.setValue("unit_id", activeUnits[0].id)
+        setSystemValue("unit_id", activeUnits[0].id)
         form.clearErrors("unit_id")
       }
 
@@ -374,9 +410,10 @@ export function NotificationForm({
 
     // A unidade escolhida foi desativada: limpa o campo em vez de trocá-la sem avisar.
     if (!activeUnits.some((unit) => unit.id === selectedUnitId)) {
-      form.setValue("unit_id", "", { shouldValidate: true })
+      setSystemValue("unit_id", "")
+      void form.trigger("unit_id")
     }
-  }, [activeUnits, form])
+  }, [activeUnits, form, setSystemValue])
 
   React.useEffect(() => {
     let nextPatient = emptyPatientFormData
@@ -509,6 +546,11 @@ export function NotificationForm({
           patientSchema.parse(parsedValues.new_patient)
         )
 
+        // A pessoa saiu durante o cadastro do paciente e desistiu da notificação.
+        if (!isOpenRef.current) {
+          return
+        }
+
         patientId = createdPatient.id
         setPickedPatient(createdPatient)
         form.setValue("patient_id", createdPatient.id, {
@@ -534,6 +576,7 @@ export function NotificationForm({
       })
 
       await onSubmit(notificationPayload)
+      setIsSaved(true)
     } catch (error) {
       setSubmitErrorMessage(getApiErrorMessage(error))
     }
