@@ -12,42 +12,9 @@
   --brand-strong: #003a59;
   --brand-soft: #eff4ff;
   --brand-foreground: #ffffff;
-  --brand-accent: #4edea3;
-  --brand-accent-soft: rgb(78 222 163 / 0.12);
-  --brand-shadow: rgb(0 97 148 / 0.2);
-  --brand-shadow-strong: rgb(0 97 148 / 0.4);
-  --brand-logo-border: rgb(147 204 255 / 0.2);
 
   --login-gradient-from: rgb(239 244 255 / 0.5);
   --login-gradient-via: #ffffff;
-  --login-gradient-to: #ffffff;
-  --field-shadow: rgb(11 28 48 / 0.06);
-
-  --brand-hero-from: #001d31;
-  --brand-hero-via: #0b1c30;
-  --brand-hero-to: #101827;
-  --brand-hero-canvas: #090e17;
-  --brand-hero-grid-line: rgb(128 128 128 / 0.04);
-  --brand-hero-foreground: #ffffff;
-  --brand-hero-muted: #bfc7d2;
-  --brand-hero-card: rgb(255 255 255 / 0.05);
-  --brand-hero-panel: rgb(17 24 39 / 0.6);
-  --brand-hero-chip: rgb(255 255 255 / 0.1);
-  --brand-hero-border: rgb(255 255 255 / 0.1);
-  --brand-hero-border-strong: rgb(255 255 255 / 0.2);
-  --brand-hero-track: rgb(33 49 69 / 0.5);
-  --brand-hero-track-strong: rgb(33 49 69 / 0.8);
-  --brand-hero-highlight: rgb(255 255 255 / 0.2);
-  --brand-hero-security: #707881;
-  --brand-hero-shadow: rgb(0 0 0 / 0.4);
-  --status-online: #4edea3;
-  --status-online-soft: rgb(78 222 163 / 0.1);
-  --status-online-border: rgb(78 222 163 / 0.2);
-
-  --govbr: #1351b4;
-  --govbr-hover: #0c326f;
-  --govbr-foreground: #ffffff;
-  --govbr-accent: #00a859;
 
   --background: #ffffff;
   --foreground: #0b1c30;
@@ -67,7 +34,6 @@
   --danger-soft: #fff0ee;
   --border: #d3e4fe;
   --input: #bfc7d2;
-  --field: #f8f9ff;
   --ring: var(--brand);
   --clinical-shadow: rgb(11 28 48 / 0.08);
 
@@ -108,7 +74,6 @@
   --danger-soft: rgb(255 180 171 / 0.12);
   --border: rgb(234 241 255 / 0.12);
   --input: rgb(234 241 255 / 0.18);
-  --field: rgb(234 241 255 / 0.06);
   --ring: #93ccff;
   --clinical-shadow: rgb(0 0 0 / 0.28);
 

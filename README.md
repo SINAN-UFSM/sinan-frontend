@@ -49,9 +49,6 @@ Use tokens semânticos nos componentes, por exemplo:
 - `hover:bg-brand-hover`
 - `text-muted-foreground`
 - `text-destructive`
-- `bg-govbr`
-- `from-brand-hero-from`
-- `to-brand-hero-to`
 
 Para mudar a identidade visual, altere as variáveis CSS desse arquivo em vez de
 usar classes diretas como `blue-600` ou valores hexadecimais nos componentes.
