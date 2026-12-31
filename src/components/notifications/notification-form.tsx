@@ -924,9 +924,8 @@ export function NotificationForm({
               {section.fields.map((field: NotificationFieldDefinition) => {
                 const name = `form_data.${field.name}` as never
                 const shouldRenderUfSelect = isUfTextField(field)
-                const label = isFieldRequired(field, formData)
-                  ? `${field.label} *`
-                  : field.label
+                const isRequired = isFieldRequired(field, formData)
+                const label = isRequired ? `${field.label} *` : field.label
 
                 return (
                   <div
@@ -940,6 +939,7 @@ export function NotificationForm({
                         label={label}
                         placeholder={field.placeholder}
                         options={field.options ?? ufOptions}
+                        clearable={!isRequired}
                       />
                     ) : field.kind === "textarea" ? (
                       <TextareaField

@@ -18,6 +18,9 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
+// O Radix não aceita um item com valor vazio.
+const CLEAR_VALUE = "__clear__"
+
 type SelectFieldProps<TFieldValues extends FieldValues> = {
   control: Control<TFieldValues>
   name: FieldPath<TFieldValues>
@@ -25,6 +28,8 @@ type SelectFieldProps<TFieldValues extends FieldValues> = {
   placeholder?: string
   description?: string
   disabled?: boolean
+  /** Com uma resposta escolhida, oferece um item que deixa o campo em branco. */
+  clearable?: boolean
   options: ReadonlyArray<{
     label: string
     value: string
@@ -40,6 +45,7 @@ export function SelectField<TFieldValues extends FieldValues>({
   placeholder = "Selecione",
   description,
   disabled,
+  clearable,
   options,
   parseValue,
   onValueChange,
@@ -53,7 +59,9 @@ export function SelectField<TFieldValues extends FieldValues>({
           <FormLabel className="self-end">{label}</FormLabel>
           <div className="grid min-w-0 gap-2 self-start">
             <Select
-              onValueChange={(value) => {
+              onValueChange={(selected) => {
+                const value = selected === CLEAR_VALUE ? "" : selected
+
                 field.onChange(parseValue ? parseValue(value) : value)
                 onValueChange?.(value)
               }}
@@ -66,6 +74,16 @@ export function SelectField<TFieldValues extends FieldValues>({
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
+                {clearable && field.value ? (
+                  <SelectItem
+                    value={CLEAR_VALUE}
+                    // Fora da busca por digitação: "L" não pode apagar a resposta.
+                    textValue={CLEAR_VALUE}
+                    className="text-muted-foreground"
+                  >
+                    Limpar resposta
+                  </SelectItem>
+                ) : null}
                 {options.map((option) => (
                   <SelectItem key={option.value} value={option.value}>
                     {option.label}
