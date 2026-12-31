@@ -584,7 +584,10 @@ export function NotificationForm({
         </section>
 
         {errorSummary ? (
-          <Alert className="whitespace-pre-line">{errorSummary}</Alert>
+          // A cada envio, um aviso novo: com os mesmos erros, o anterior não seria anunciado.
+          <Alert key={submitCount} className="whitespace-pre-line">
+            {errorSummary}
+          </Alert>
         ) : null}
 
         <Button
