@@ -374,6 +374,7 @@ const clinicalDataSection = {
             defaultValue: undefined,
         },
         // Localização da pseudomembrana (placas)
+        { name: "pseudomembrane_umbilical_cord", label: "Localização da Pseudomembrana: Cordão Umbilical", kind: "select", schema: optionalTextSchema, defaultValue: "", options: yesNoUnknownOptions, requiredWhen: [{ field: "sign_pseudomembrane", values: ["yes"] }] },
         { name: "pseudomembrane_nasal_cavity", label: "Localização da Pseudomembrana: Cavidade Nasal", kind: "select", schema: optionalTextSchema, defaultValue: "", options: yesNoUnknownOptions, requiredWhen: [{ field: "sign_pseudomembrane", values: ["yes"] }] },
         { name: "pseudomembrane_tonsils", label: "Localização da Pseudomembrana: Amígdalas", kind: "select", schema: optionalTextSchema, defaultValue: "", options: yesNoUnknownOptions, requiredWhen: [{ field: "sign_pseudomembrane", values: ["yes"] }] },
         { name: "pseudomembrane_genitals", label: "Localização da Pseudomembrana: Órgãos Genitais", kind: "select", schema: optionalTextSchema, defaultValue: "", options: yesNoUnknownOptions, requiredWhen: [{ field: "sign_pseudomembrane", values: ["yes"] }] },
@@ -562,9 +563,9 @@ const controlMeasureSection = {
             schema: optionalTextSchema,
             defaultValue: "",
             options:  [
-                { label: "0 - nenhum", value: "0" },
-                { label: "1 - Um", value: "1" },
-                { label: "2 - Dois ou mais", value: "2" },
+                { label: "1 - Nenhum", value: "1" },
+                { label: "2 - Um", value: "2" },
+                { label: "3 - Dois ou mais", value: "3" },
                 { label: "9 - Ignorado", value: "9"},
             ],
             requiredWhen: [{ field: "close_communicants", values: ["yes"] }],
