@@ -42,3 +42,25 @@ export function useCreatePatient() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["patients"] }),
   })
 }
+
+export function useUpdatePatient(id: string) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (payload: PatientSchema) => patientService.update(id, payload),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["patients"] }),
+  })
+}
+
+export function useDeactivatePatient(id: string) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: () => patientService.deactivate(id),
+    // Apaga as listas em cache, que ainda mostrariam o paciente ao abrir.
+    onSuccess: () => {
+      queryClient.removeQueries({ queryKey: ["patients", "list"] })
+      queryClient.removeQueries({ queryKey: ["patients", "search"] })
+    },
+  })
+}

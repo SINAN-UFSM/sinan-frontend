@@ -15,7 +15,7 @@ export type PatientListParams = {
 
 const DEFAULT_PAGE_SIZE = 10
 
-const createErrorMessages: Record<string, string> = {
+const saveErrorMessages: Record<string, string> = {
   "Invalid CPF": "CPF inválido",
   "Invalid SUS Card": "Cartão SUS inválido",
   "Invalid birth date": "Data de nascimento inválida",
@@ -64,6 +64,9 @@ const mockPatients: Patient[] = [
   },
 ]
 
+// Como na API, o paciente desativado sai das listas, mas ainda abre pelo id.
+const inactiveMockPatientIds = new Set<string>()
+
 // A API guarda CPF e cartão SUS só com dígitos.
 function normalizeSearch(search = "") {
   const term = search.trim()
@@ -74,6 +77,14 @@ function normalizeSearch(search = "") {
 // A API devolve a data de nascimento com horário (1990-05-15T00:00:00.000Z).
 function toPatient(patient: Patient): Patient {
   return { ...patient, birthDate: patient.birthDate.slice(0, 10) }
+}
+
+function toSaveError(error: unknown) {
+  const message = axios.isAxiosError<ApiErrorResponse>(error)
+    ? saveErrorMessages[error.response?.data?.error ?? ""]
+    : undefined
+
+  return message ? new Error(message) : error
 }
 
 function toSearchable(value: string) {
@@ -87,10 +98,12 @@ function listMockPatients(
 ): ApiPaginatedResponse<Patient> {
   const term = toSearchable(search)
   const matches = mockPatients
-    .filter((patient) =>
-      [patient.name, patient.cpf, patient.susCard].some((value) =>
-        toSearchable(value).includes(term)
-      )
+    .filter(
+      (patient) =>
+        !inactiveMockPatientIds.has(patient.id) &&
+        [patient.name, patient.cpf, patient.susCard].some((value) =>
+          toSearchable(value).includes(term)
+        )
     )
     .sort((left, right) => left.name.localeCompare(right.name))
 
@@ -168,11 +181,41 @@ export const patientService = {
       const { data } = await api.post<Patient>("/patients", payload)
       return toPatient(data)
     } catch (error) {
-      const message = axios.isAxiosError<ApiErrorResponse>(error)
-        ? createErrorMessages[error.response?.data?.error ?? ""]
-        : undefined
-
-      throw message ? new Error(message) : error
+      throw toSaveError(error)
     }
+  },
+
+  async update(id: string, payload: PatientSchema): Promise<Patient> {
+    if (USE_MOCKS) {
+      const index = mockPatients.findIndex((patient) => patient.id === id)
+
+      if (index === -1) {
+        throw new Error("Paciente não encontrado")
+      }
+
+      mockPatients[index] = { ...mockPatients[index], ...payload }
+
+      return mockPatients[index]
+    }
+
+    try {
+      const { data } = await api.patch<Patient>(
+        `/patients/${encodeURIComponent(id)}`,
+        payload
+      )
+      return toPatient(data)
+    } catch (error) {
+      throw toSaveError(error)
+    }
+  },
+
+  /** A API não tem como reativar o paciente. */
+  async deactivate(id: string): Promise<void> {
+    if (USE_MOCKS) {
+      inactiveMockPatientIds.add(id)
+      return
+    }
+
+    await api.delete(`/patients/${encodeURIComponent(id)}`)
   },
 }

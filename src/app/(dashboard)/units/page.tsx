@@ -36,6 +36,11 @@ const columns: DataTableColumn<Unit>[] = [
     header: "UF",
     cell: (row) => row.state,
   },
+  {
+    key: "isActive",
+    header: "Situação",
+    cell: (row) => (row.isActive ? "Ativa" : "Inativa"),
+  },
 ]
 
 export default function UnitsPage() {

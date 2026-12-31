@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Save } from "lucide-react"
 import { useForm } from "react-hook-form"
@@ -10,19 +11,29 @@ import { Button } from "@/components/ui/button"
 import { Form } from "@/components/ui/form"
 import { unitSchema, type UnitSchema } from "@/schemas/unit.schema"
 import { ufOptions } from "@/features/notifications/definitions"
+import type { Unit } from "@/types/unit"
 
 type UnitFormProps = {
+  /** Unidade em edição. Sem ela, o formulário começa vazio. */
+  unit?: Unit
   onSubmit: (values: UnitSchema) => void | Promise<void>
   isSubmitting?: boolean
+  /** Quando informado, exibe o botão "Cancelar". */
+  cancelHref?: string
 }
 
-export function UnitForm({ onSubmit, isSubmitting }: UnitFormProps) {
+export function UnitForm({
+  unit,
+  onSubmit,
+  isSubmitting,
+  cancelHref,
+}: UnitFormProps) {
   const form = useForm<UnitSchema>({
     resolver: zodResolver(unitSchema),
     defaultValues: {
-      name: "",
-      city: "",
-      state: "",
+      name: unit?.name ?? "",
+      city: unit?.city ?? "",
+      state: unit?.state ?? "",
     },
   })
 
@@ -34,10 +45,17 @@ export function UnitForm({ onSubmit, isSubmitting }: UnitFormProps) {
           <InputField control={form.control} name="city" label="Cidade *" />
           <SelectField control={form.control} name="state" label="UF *" options={ufOptions} />
         </div>
-        <Button type="submit" className="w-fit" disabled={isSubmitting}>
-          <Save data-icon="inline-start" />
-          Salvar
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit" disabled={isSubmitting}>
+            <Save data-icon="inline-start" />
+            Salvar
+          </Button>
+          {cancelHref ? (
+            <Button variant="outline" asChild>
+              <Link href={cancelHref}>Cancelar</Link>
+            </Button>
+          ) : null}
+        </div>
       </form>
     </Form>
   )
