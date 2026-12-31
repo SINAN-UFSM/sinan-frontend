@@ -301,7 +301,7 @@ const epidemiologicalbackgroundSection = {
             name: "displacement",
             label: "Deslocamento (viagens para áreas infestadas até 120 dias antes do início dos sintomas)",
             kind: "text",
-            schema: z.string().min(2, "Município e UF Obrigatórios"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
