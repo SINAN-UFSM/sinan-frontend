@@ -19,10 +19,16 @@ const roleOptions = [
 type UserFormProps = {
   /** Retorna `true` quando o usuário foi criado, para limpar o formulário. */
   onSubmit: (values: UserSchema) => Promise<boolean>
+  /** Chamado quando a pessoa tenta salvar e o formulário tem erros. */
+  onInvalidSubmit?: () => void
   isSubmitting?: boolean
 }
 
-export function UserForm({ onSubmit, isSubmitting }: UserFormProps) {
+export function UserForm({
+  onSubmit,
+  onInvalidSubmit,
+  isSubmitting,
+}: UserFormProps) {
   const unitsQuery = useUnits()
   const unitOptions = (unitsQuery.data?.data ?? [])
     .filter((unit) => unit.isActive)
@@ -67,7 +73,7 @@ export function UserForm({ onSubmit, isSubmitting }: UserFormProps) {
     <Form {...form}>
       <form
         className="grid gap-4"
-        onSubmit={form.handleSubmit(handleSubmit)}
+        onSubmit={form.handleSubmit(handleSubmit, onInvalidSubmit)}
         noValidate
       >
         <div className="grid items-start gap-4 sm:grid-cols-2">
