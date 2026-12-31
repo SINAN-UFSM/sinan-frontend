@@ -3,6 +3,7 @@ import {
   type NotificationFieldDefinition,
   type NotificationSectionDefinition,
 } from "@/features/notifications/definitions"
+import { formatCpf, formatPhone } from "@/lib/patient-format"
 import type { NotificationTypeSlug } from "@/types/notification"
 
 export type { NotificationFieldDefinition, NotificationSectionDefinition }
@@ -91,7 +92,20 @@ export function formatNotificationFieldValue(
     return rawValue ? "Sim" : "Não"
   }
 
-  return String(rawValue)
+  const text = String(rawValue)
+
+  // Só com dígitos: o campo é de texto livre e pode ter ramal ou observação.
+  if (/^\d+$/.test(text)) {
+    if (field.name === "patient_cpf") {
+      return formatCpf(text)
+    }
+
+    if (field.name.endsWith("_phone")) {
+      return formatPhone(text)
+    }
+  }
+
+  return text
 }
 
 export function formatNotificationDate(value?: string) {
