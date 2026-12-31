@@ -9,8 +9,8 @@ import { InputField } from "@/components/forms/input-field"
 import { SelectField } from "@/components/forms/select-field"
 import { Button } from "@/components/ui/button"
 import { Form } from "@/components/ui/form"
+import { ufOptions } from "@/lib/uf-options"
 import { unitSchema, type UnitSchema } from "@/schemas/unit.schema"
-import { ufOptions } from "@/features/notifications/definitions"
 import type { Unit } from "@/types/unit"
 
 type UnitFormProps = {

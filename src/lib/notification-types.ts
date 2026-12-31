@@ -3,6 +3,7 @@ import {
   type NotificationFieldDefinition,
   type NotificationSectionDefinition,
 } from "@/features/notifications/definitions"
+import { formatNumber } from "@/lib/number-format"
 import { formatCpf, formatPhone } from "@/lib/patient-format"
 import type { NotificationTypeSlug } from "@/types/notification"
 
@@ -82,7 +83,7 @@ export function formatNotificationFieldValue(
   }
 
   if (field.kind === "number" && typeof rawValue === "number") {
-    return new Intl.NumberFormat("pt-BR").format(rawValue)
+    return formatNumber(rawValue)
   }
 
   if (field.kind === "checkbox") {

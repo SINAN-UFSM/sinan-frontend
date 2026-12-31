@@ -1,3 +1,5 @@
+import { formatNumber } from "@/lib/number-format"
+
 /** Posição em porcentagem do lado do mapa, que é quadrado. */
 type MapPosition = { x: number; y: number }
 
@@ -241,8 +243,6 @@ const MARKER_GAP = 2
 // Espaço que o anel duplo de um grupo tira do texto.
 const GROUP_RING_SIZE = 8
 
-const numberFormatter = new Intl.NumberFormat("pt-BR")
-
 type Circle = { x: number; y: number; radius: number }
 type Box = { left: number; right: number; top: number; bottom: number }
 
@@ -252,8 +252,7 @@ function buildGroup(
   { maxTotal, getGroupName }: GroupMarkersOptions
 ): MarkerGroup {
   const total = members.reduce((sum, member) => sum + member.total, 0)
-  const textWidth =
-    numberFormatter.format(total).length * MARKER_DIGIT_WIDTH + 8
+  const textWidth = formatNumber(total).length * MARKER_DIGIT_WIDTH + 8
 
   return {
     anchor,

@@ -19,8 +19,7 @@ import {
 import { useDashboard } from "@/hooks/use-dashboard"
 import { useNotifications } from "@/hooks/use-notifications"
 import { useUnits } from "@/hooks/use-units"
-
-const numberFormatter = new Intl.NumberFormat("pt-BR")
+import { formatNumber } from "@/lib/number-format"
 
 export default function DashboardPage() {
   const dashboardQuery = useDashboard()
@@ -151,7 +150,7 @@ function MetricCard({
       </CardHeader>
       <CardContent>
         <p className="text-3xl font-semibold tracking-tight">
-          {numberFormatter.format(value)}
+          {formatNumber(value)}
         </p>
       </CardContent>
     </Card>

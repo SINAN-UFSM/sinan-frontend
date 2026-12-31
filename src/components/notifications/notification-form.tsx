@@ -24,7 +24,6 @@ import { Input } from "@/components/ui/input"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { useCreatePatient, usePatientSearch } from "@/hooks/use-patients"
 import { useUnits } from "@/hooks/use-units"
-import { ufOptions } from "@/features/notifications/definitions/shared"
 import { notificationFormResolver } from "@/features/notifications/form-resolver"
 import {
   emptyPatientFormData,
@@ -34,6 +33,10 @@ import {
   toRecordFormData,
   withEquivalentFields,
 } from "@/features/notifications/record-data"
+import {
+  getFieldSpanClass,
+  getSectionGridClass,
+} from "@/features/notifications/section-layout"
 import {
   carrySyncedFields,
   getSyncedFieldUpdates,
@@ -47,6 +50,7 @@ import {
 } from "@/features/notifications/validation"
 import { toLocalDateString } from "@/lib/date"
 import {
+  formatNotificationDate,
   getNotificationTypeDefinition,
   notificationStatusOptions,
   notificationTypeOptions,
@@ -54,6 +58,8 @@ import {
   type NotificationSectionDefinition,
 } from "@/lib/notification-types"
 import { formatCpf } from "@/lib/patient-format"
+import { ufOptions } from "@/lib/uf-options"
+import { getActiveUnitOptions } from "@/lib/unit-options"
 import {
   notificationFormSchema,
   notificationSchema,
@@ -93,30 +99,6 @@ type NotificationFormProps = {
   isSubmitting?: boolean
 }
 
-function getSectionGridClass(columns: 1 | 2 | 3 = 2) {
-  if (columns === 1) {
-    return "grid-cols-1"
-  }
-
-  if (columns === 3) {
-    return "grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
-  }
-
-  return "grid-cols-1 md:grid-cols-2"
-}
-
-function getFieldSpanClass(columns: 1 | 2 | 3 = 2) {
-  if (columns === 3) {
-    return "md:col-span-2 xl:col-span-3"
-  }
-
-  if (columns === 2) {
-    return "md:col-span-2"
-  }
-
-  return "col-span-1"
-}
-
 function isUfTextField(field: NotificationFieldDefinition) {
   return field.kind === "text" && /\bUF\b/i.test(field.label)
 }
@@ -141,18 +123,6 @@ function buildFormDataErrorMessage(
   ]
     .filter(Boolean)
     .join("\n")
-}
-
-function formatDateForTimeline(value: string) {
-  const [year, month, day] = value.split("-").map(Number)
-
-  if (!year || !month || !day) {
-    return value
-  }
-
-  return new Intl.DateTimeFormat("pt-BR").format(
-    new Date(year, month - 1, day)
-  )
 }
 
 function isDateValue(value: unknown): value is string {
@@ -241,8 +211,8 @@ export function NotificationForm({
 }: NotificationFormProps) {
   const createPatient = useCreatePatient()
   const unitsQuery = useUnits()
-  const activeUnits = React.useMemo(
-    () => (unitsQuery.data?.data ?? []).filter((unit) => unit.isActive),
+  const unitOptions = React.useMemo(
+    () => getActiveUnitOptions(unitsQuery.data?.data),
     [unitsQuery.data]
   )
   const [patientSearch, setPatientSearch] = React.useState("")
@@ -267,7 +237,7 @@ export function NotificationForm({
       patient_id: undefined,
       patient_mode: "existing",
       new_patient: emptyNewPatient,
-      unit_id: activeUnits[0]?.id ?? "",
+      unit_id: unitOptions[0]?.value ?? "",
       notification_type_slug: defaultNotificationType,
       status: "pending",
       // Preenchida no navegador: a página é gerada no build, com a data daquele dia.
@@ -383,7 +353,9 @@ export function NotificationForm({
       ? pickedPatient
       : undefined
 
-  const selectedUnit = activeUnits.find((unit) => unit.id === selectedUnitId)
+  const selectedUnit = unitsQuery.data?.data.find(
+    (unit) => unit.id === selectedUnitId
+  )
 
   const definition = getNotificationTypeDefinition(
     selectedType ?? defaultNotificationType
@@ -431,8 +403,8 @@ export function NotificationForm({
     const selectedUnitId = form.getValues("unit_id")
 
     if (!selectedUnitId) {
-      if (activeUnits.length > 0) {
-        setSystemValue("unit_id", activeUnits[0].id)
+      if (unitOptions.length > 0) {
+        setSystemValue("unit_id", unitOptions[0].value)
         form.clearErrors("unit_id")
       }
 
@@ -440,11 +412,11 @@ export function NotificationForm({
     }
 
     // A unidade escolhida foi desativada: limpa o campo em vez de trocá-la sem avisar.
-    if (!activeUnits.some((unit) => unit.id === selectedUnitId)) {
+    if (!unitOptions.some((unit) => unit.value === selectedUnitId)) {
       setSystemValue("unit_id", "")
       void form.trigger("unit_id")
     }
-  }, [activeUnits, form, setSystemValue])
+  }, [form, setSystemValue, unitOptions])
 
   React.useEffect(() => {
     let nextPatient = emptyPatientFormData
@@ -512,11 +484,7 @@ export function NotificationForm({
     firstInvalidField?.focus({ preventScroll: true })
   }, [submitCount])
 
-  const unitOptions = activeUnits.map((unit) => ({
-    label: `${unit.name} - ${unit.city}/${unit.state}`,
-    value: unit.id,
-  }))
-  const hasNoActiveUnits = unitsQuery.isSuccess && activeUnits.length === 0
+  const hasNoActiveUnits = unitsQuery.isSuccess && unitOptions.length === 0
 
   const submitLabel =
     createPatient.isPending
@@ -710,7 +678,7 @@ export function NotificationForm({
                       CPF: {formatCpf(selectedPatient.cpf)}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      Nascimento: {formatDateForTimeline(selectedPatient.birthDate)}
+                      Nascimento: {formatNotificationDate(selectedPatient.birthDate)}
                     </p>
                   </div>
                 ) : null}
@@ -888,7 +856,7 @@ export function NotificationForm({
                   key={`${item.date}-${item.label}-${item.source}`}
                 >
                   <time className="font-medium text-foreground">
-                    {formatDateForTimeline(item.date)}
+                    {formatNotificationDate(item.date)}
                   </time>
                   <div className="grid gap-0.5">
                     <span className="font-medium text-foreground">
