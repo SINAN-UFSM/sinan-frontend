@@ -4,6 +4,7 @@ import { ClipboardList, Save } from "lucide-react"
 import * as React from "react"
 import { useForm, useWatch } from "react-hook-form"
 
+import { Alert } from "@/components/feedback/alert"
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import { DateField } from "@/components/forms/date-field"
 import { FieldGrid } from "@/components/forms/field-grid"
@@ -583,9 +584,7 @@ export function NotificationForm({
         </section>
 
         {errorSummary ? (
-          <div className="whitespace-pre-line rounded-2xl border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive">
-            {errorSummary}
-          </div>
+          <Alert className="whitespace-pre-line">{errorSummary}</Alert>
         ) : null}
 
         <Button
