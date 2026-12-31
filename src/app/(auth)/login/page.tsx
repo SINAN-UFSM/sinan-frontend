@@ -5,7 +5,6 @@ import { useState } from "react"
 import Image from "next/image"
 import { AlertCircle, Eye, EyeOff, X } from "lucide-react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 
 import { useAuth } from "@/hooks/use-auth"
@@ -14,6 +13,7 @@ import { USE_MOCKS } from "@/lib/constants"
 import { getPostLoginPath } from "@/lib/routes"
 import { loginSchema, type LoginSchema } from "@/schemas/auth.schema"
 import { getApiErrorMessage } from "@/services/api"
+import { waitForRevocations } from "@/services/session-revocation"
 
 const MINISTRY_LOGO_URL =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuC7o_Dqdz-IHCH-nds0X9yfCLX-jjs3D7eAyN0LnODWkThIZ22M4qzGk-QYlqwt5Qg-mU2IfvwNG_ZjSZ_D_a9L6SCfaIV81xh9Y_WA5a7o3op9q9JwaIkLacvjoFH8DHYa20Okg3rwfDGeiKW7lNWOjvADbFOtOeVEJG2kSBDYynXaIQElqLdFPeHmMjaGV7Bm2GewO8ENrgPuFELD_MBmHspstNWJGb-pFx1AvXwckwzfzFcdVM7kN20xdi57MU4-lx_YaKBuZKI"
@@ -29,7 +29,6 @@ const cardStyle: CSSProperties = {
 }
 
 export default function LoginPage() {
-  const router = useRouter()
   const { login, isLoading } = useAuth()
   const logoutWarning = useLogoutWarning()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -46,9 +45,15 @@ export default function LoginPage() {
   async function handleSubmit(values: LoginSchema) {
     setErrorMessage(null)
 
+    // Antes do login, que deixa de acompanhar as revogações do logout anterior.
+    const revocations = waitForRevocations()
+
     try {
       await login(values)
-      router.replace(getPostLoginPath(window.location.search))
+      await revocations
+      // Recarrega a página: o roteador do Next guarda os redirecionamentos para o
+      // login feitos sem sessão e, em uma navegação comum, voltaria para cá.
+      window.location.replace(getPostLoginPath(window.location.search))
     } catch (error) {
       setErrorMessage(getApiErrorMessage(error))
     }
@@ -174,9 +179,9 @@ export default function LoginPage() {
             <button
               className="w-full rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-70"
               type="submit"
-              disabled={isLoading}
+              disabled={isLoading || form.formState.isSubmitting}
             >
-              {isLoading ? "Autenticando..." : "Entrar"}
+              {isLoading || form.formState.isSubmitting ? "Autenticando..." : "Entrar"}
             </button>
 
             <p className="text-center text-sm text-muted-foreground">
