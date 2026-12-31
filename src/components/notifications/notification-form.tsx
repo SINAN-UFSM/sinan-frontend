@@ -1,30 +1,20 @@
 "use client"
 
-import { ClipboardList, Save, Search, UserPlus } from "lucide-react"
+import { ClipboardList, Save } from "lucide-react"
 import * as React from "react"
 import { useForm, useWatch } from "react-hook-form"
 
-import { EmptyState } from "@/components/feedback/empty-state"
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import { DateField } from "@/components/forms/date-field"
 import { FieldGrid } from "@/components/forms/field-grid"
-import { InputField } from "@/components/forms/input-field"
 import { SelectField } from "@/components/forms/select-field"
 import { TextareaField } from "@/components/forms/textarea-field"
-import { PatientFields } from "@/components/patients/patient-fields"
+import { NotificationSections } from "@/components/notifications/notification-sections"
+import { PatientSection } from "@/components/notifications/patient-section"
 import { Timeline } from "@/components/patients/timeline"
 import { Button } from "@/components/ui/button"
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { useDebouncedValue } from "@/hooks/use-debounced-value"
-import { useCreatePatient, usePatientSearch } from "@/hooks/use-patients"
+import { Form } from "@/components/ui/form"
+import { useCreatePatient } from "@/hooks/use-patients"
 import { useUnits } from "@/hooks/use-units"
 import { notificationFormResolver } from "@/features/notifications/form-resolver"
 import {
@@ -36,10 +26,6 @@ import {
   withEquivalentFields,
 } from "@/features/notifications/record-data"
 import {
-  getFieldSpanClass,
-  getSectionGridClass,
-} from "@/features/notifications/section-layout"
-import {
   carrySyncedFields,
   getSyncedFieldUpdates,
 } from "@/features/notifications/synced-fields"
@@ -47,20 +33,15 @@ import { buildTimeline } from "@/features/notifications/timeline"
 import { hasUnsavedChanges } from "@/features/notifications/unsaved-changes"
 import {
   getOutdatedErrorFields,
-  isFieldRequired,
   type FormDataError,
 } from "@/features/notifications/validation"
 import { toLocalDateString } from "@/lib/date"
 import {
-  formatNotificationDate,
   getNotificationTypeDefinition,
   notificationStatusOptions,
   notificationTypeOptions,
   type NotificationFieldDefinition,
-  type NotificationSectionDefinition,
 } from "@/lib/notification-types"
-import { formatCpf } from "@/lib/patient-format"
-import { ufOptions } from "@/lib/uf-options"
 import { getActiveUnitOptions } from "@/lib/unit-options"
 import {
   notificationFormSchema,
@@ -95,10 +76,6 @@ type NotificationFormProps = {
   isSubmitting?: boolean
 }
 
-function isUfTextField(field: NotificationFieldDefinition) {
-  return field.kind === "text" && /\bUF\b/i.test(field.label)
-}
-
 function buildFormDataErrorMessage(
   errors: Pick<FormDataError, "label" | "type">[]
 ) {
@@ -131,18 +108,12 @@ export function NotificationForm({
     () => getActiveUnitOptions(unitsQuery.data?.data),
     [unitsQuery.data]
   )
-  const [patientSearch, setPatientSearch] = React.useState("")
   const [submitErrorMessage, setSubmitErrorMessage] = React.useState<
     string | null
   >(null)
   const [pickedPatient, setPickedPatient] = React.useState<Patient | null>(
     null
   )
-  const patientSearchTerm = patientSearch.trim()
-  const debouncedPatientSearch = useDebouncedValue(patientSearchTerm)
-  const patientSearchQuery = usePatientSearch(debouncedPatientSearch)
-  const isSearchingPatients =
-    patientSearchTerm !== debouncedPatientSearch || patientSearchQuery.isPending
   const syncedPatientRef = React.useRef(emptyPatientFormData)
   const syncedRecordRef = React.useRef(toRecordFormData(""))
   const formRef = React.useRef<HTMLFormElement>(null)
@@ -290,7 +261,6 @@ export function NotificationForm({
   const errorSummary = [formDataErrorMessage, submitErrorMessage]
     .filter(Boolean)
     .join("\n")
-  const foundPatients = patientSearchQuery.data?.data ?? []
   const timelineItems = buildTimeline(
     selectedPatient?.birthDate ?? newPatientBirthDate,
     [
@@ -417,38 +387,6 @@ export function NotificationForm({
             ? "Salvar e enviar para análise"
             : "Salvar pendente"
 
-  function handlePatientModeChange(mode: NotificationFormSchema["patient_mode"]) {
-    setSubmitErrorMessage(null)
-    form.setValue("patient_mode", mode, {
-      shouldDirty: true,
-      shouldValidate: true,
-    })
-
-    if (mode === "new") {
-      form.setValue("patient_id", undefined, {
-        shouldDirty: true,
-        shouldValidate: false,
-      })
-      form.clearErrors("patient_id")
-      setPatientSearch("")
-    }
-  }
-
-  function handlePatientSelect(patient: Patient) {
-    setSubmitErrorMessage(null)
-    setPickedPatient(patient)
-    form.setValue("patient_id", patient.id, {
-      shouldDirty: true,
-      shouldValidate: true,
-    })
-    form.setValue("patient_mode", "existing", {
-      shouldDirty: true,
-      shouldValidate: false,
-    })
-    form.clearErrors("patient_id")
-    setPatientSearch("")
-  }
-
   async function handleSubmit(values: NotificationFormSchema) {
     setSubmitErrorMessage(null)
 
@@ -523,159 +461,14 @@ export function NotificationForm({
             </div>
           </div>
 
-          <div className="grid gap-4 rounded-2xl border border-border bg-card p-4">
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-              <div className="grid gap-1">
-                <h3 className="text-base font-semibold">Paciente *</h3>
-                <p className="text-sm text-muted-foreground">
-                  Pesquise por nome ou CPF para localizar rapidamente o cadastro
-                  correto. Se não encontrar, crie o paciente neste fluxo.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={patientMode === "existing" ? "default" : "outline"}
-                  onClick={() => handlePatientModeChange("existing")}
-                >
-                  <Search data-icon="inline-start" />
-                  Pesquisar paciente
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={patientMode === "new" ? "default" : "outline"}
-                  onClick={() => handlePatientModeChange("new")}
-                >
-                  <UserPlus data-icon="inline-start" />
-                  Cadastrar novo paciente
-                </Button>
-              </div>
-            </div>
-
-            {patientMode === "existing" ? (
-              <div className="grid gap-4">
-                <div className="grid gap-2">
-                  <label
-                    className="text-sm font-medium text-foreground"
-                    htmlFor="patient-search"
-                  >
-                    Buscar por nome ou CPF
-                  </label>
-                  <div className="relative">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                    <Input
-                      id="patient-search"
-                      value={patientSearch}
-                      onChange={(event) => setPatientSearch(event.currentTarget.value)}
-                      // Sem isto, o Enter enviaria a notificação inteira.
-                      onKeyDown={(event) => {
-                        if (
-                          event.key === "Enter" &&
-                          !event.nativeEvent.isComposing
-                        ) {
-                          event.preventDefault()
-                        }
-                      }}
-                      aria-invalid={!!errors.patient_id}
-                      aria-describedby={
-                        errors.patient_id ? "patient-search-error" : undefined
-                      }
-                      placeholder="Digite nome ou CPF do paciente"
-                      className="pl-9"
-                    />
-                  </div>
-                </div>
-
-                {selectedPatient ? (
-                  <div className="grid gap-1 rounded-xl border border-brand/20 bg-brand-soft/40 p-4">
-                    <p className="text-sm font-medium text-brand">
-                      Paciente selecionado: {selectedPatient.name}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      CPF: {formatCpf(selectedPatient.cpf)}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      Nascimento: {formatNotificationDate(selectedPatient.birthDate)}
-                    </p>
-                  </div>
-                ) : null}
-
-                {patientSearchTerm ? (
-                  isSearchingPatients ? (
-                    <p
-                      className="text-sm text-muted-foreground"
-                      role="status"
-                    >
-                      Buscando pacientes...
-                    </p>
-                  ) : patientSearchQuery.isError ? (
-                    <ErrorAlert
-                      error={patientSearchQuery.error}
-                      onRetry={() => patientSearchQuery.refetch()}
-                      isRetrying={patientSearchQuery.isFetching}
-                    />
-                  ) : foundPatients.length > 0 ? (
-                    <div className="grid gap-2">
-                      {foundPatients.map((patient) => (
-                        <button
-                          key={patient.id}
-                          type="button"
-                          className="grid gap-1 rounded-xl border border-border px-4 py-3 text-left transition-colors hover:border-brand/40 hover:bg-muted"
-                          onClick={() => handlePatientSelect(patient)}
-                        >
-                          <span className="text-sm font-medium text-foreground">
-                            {patient.name}
-                          </span>
-                          <span className="text-sm text-muted-foreground">
-                            CPF: {formatCpf(patient.cpf)}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <EmptyState>
-                      Nenhum paciente encontrado com esse filtro.
-                      <button
-                        type="button"
-                        className="ml-1 font-medium text-brand transition-colors hover:text-brand-hover"
-                        onClick={() => handlePatientModeChange("new")}
-                      >
-                        Cadastre um novo paciente.
-                      </button>
-                    </EmptyState>
-                  )
-                ) : !selectedPatient ? (
-                  <EmptyState>
-                    Digite nome ou CPF para pesquisar um paciente cadastrado.
-                  </EmptyState>
-                ) : null}
-
-                {errors.patient_id ? (
-                  <p
-                    id="patient-search-error"
-                    className="text-sm text-destructive"
-                  >
-                    {String(errors.patient_id.message ?? "")}
-                  </p>
-                ) : null}
-              </div>
-            ) : (
-              <div className="grid gap-4">
-                <p className="text-sm text-muted-foreground">
-                  Os dados abaixo serão validados e o paciente será criado
-                  automaticamente antes do envio da notificação.
-                </p>
-
-                <PatientFields
-                  control={form.control}
-                  parentName="new_patient"
-                />
-              </div>
-            )}
-          </div>
+          <PatientSection
+            selectedPatient={selectedPatient}
+            onSelect={(patient) => {
+              setSubmitErrorMessage(null)
+              setPickedPatient(patient)
+            }}
+            onModeChange={() => setSubmitErrorMessage(null)}
+          />
 
           <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
             <div className="grid gap-2">
@@ -774,90 +567,11 @@ export function NotificationForm({
           />
         </section>
 
-        {definition.sections.map((section: NotificationSectionDefinition) => (
-          <section
-            key={section.id}
-            className="grid gap-4 rounded-2xl border border-border bg-card p-5"
-          >
-            <div className="grid gap-1">
-              <h3 className="text-base font-semibold">{section.title}</h3>
-              <p className="text-sm text-muted-foreground">
-                {section.description}
-              </p>
-            </div>
-
-            <FieldGrid className={getSectionGridClass(section.columns)}>
-              {section.fields.map((field: NotificationFieldDefinition) => {
-                const name = `form_data.${field.name}` as never
-                const shouldRenderUfSelect = isUfTextField(field)
-                const isRequired = isFieldRequired(field, formData)
-                const label = isRequired ? `${field.label} *` : field.label
-
-                return (
-                  <div
-                    key={field.name}
-                    className={field.fullWidth ? getFieldSpanClass(section.columns) : ""}
-                  >
-                    {field.kind === "select" || shouldRenderUfSelect ? (
-                      <SelectField
-                        control={form.control}
-                        name={name}
-                        label={label}
-                        placeholder={field.placeholder}
-                        options={field.options ?? ufOptions}
-                        clearable={!isRequired}
-                      />
-                    ) : field.kind === "textarea" ? (
-                      <TextareaField
-                        control={form.control}
-                        name={name}
-                        label={label}
-                        placeholder={field.placeholder}
-                      />
-                    ) : field.kind === "date" ? (
-                      <DateField
-                        control={form.control}
-                        name={name}
-                        label={label}
-                      />
-                    ) : field.kind === "checkbox" ? (
-                      <FormField
-                        control={form.control}
-                        name={name}
-                        render={({ field: checkboxField }) => (
-                          <FormItem className="flex min-h-8 items-center gap-3 rounded-lg border border-border px-3 py-2">
-                            <FormControl>
-                              <input
-                                className="size-4 rounded border-border accent-brand"
-                                type="checkbox"
-                                checked={!!checkboxField.value}
-                                onChange={(event) =>
-                                  checkboxField.onChange(event.target.checked)
-                                }
-                              />
-                            </FormControl>
-                            <FormLabel className="text-sm font-normal">
-                              {label}
-                            </FormLabel>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    ) : (
-                      <InputField
-                        control={form.control}
-                        name={name}
-                        label={label}
-                        placeholder={field.placeholder}
-                        type={field.kind === "number" ? "number" : "text"}
-                      />
-                    )}
-                  </div>
-                )
-              })}
-            </FieldGrid>
-          </section>
-        ))}
+        <NotificationSections
+          control={form.control}
+          sections={definition.sections}
+          formData={formData}
+        />
 
         <section className="grid gap-4 rounded-2xl border border-border bg-card p-5">
           <TextareaField
