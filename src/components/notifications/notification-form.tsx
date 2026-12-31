@@ -47,6 +47,7 @@ import {
   type NotificationFieldDefinition,
   type NotificationSectionDefinition,
 } from "@/lib/notification-types"
+import { formatCpf } from "@/lib/patient-format"
 import {
   notificationFormSchema,
   notificationSchema,
@@ -680,7 +681,7 @@ export function NotificationForm({
                       Paciente selecionado: {selectedPatient.name}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      CPF: {selectedPatient.cpf}
+                      CPF: {formatCpf(selectedPatient.cpf)}
                     </p>
                     <p className="text-sm text-muted-foreground">
                       Nascimento: {formatDateForTimeline(selectedPatient.birthDate)}
@@ -715,7 +716,7 @@ export function NotificationForm({
                             {patient.name}
                           </span>
                           <span className="text-sm text-muted-foreground">
-                            CPF: {patient.cpf}
+                            CPF: {formatCpf(patient.cpf)}
                           </span>
                         </button>
                       ))}

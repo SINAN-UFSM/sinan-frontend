@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ROUTES } from "@/lib/constants"
+import { formatCpf, formatPhone } from "@/lib/patient-format"
 import { usePatients } from "@/hooks/use-patients"
 import type { Patient } from "@/types/patient"
 
@@ -31,12 +32,12 @@ const columns: DataTableColumn<Patient>[] = [
   {
     key: "cpf",
     header: "CPF",
-    cell: (row) => row.cpf,
+    cell: (row) => formatCpf(row.cpf),
   },
   {
     key: "phone",
     header: "Telefone",
-    cell: (row) => row.phone,
+    cell: (row) => formatPhone(row.phone),
   },
   {
     key: "actions",

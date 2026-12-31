@@ -21,6 +21,7 @@ import {
   formatNotificationDate,
   getNotificationTypeDefinition,
 } from "@/lib/notification-types"
+import { formatCpf, formatPhone } from "@/lib/patient-format"
 import {
   educationLevelLabels,
   genderLabels,
@@ -240,7 +241,7 @@ export default function PatientDetailsPage() {
             <dl className="grid gap-3 text-sm">
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">CPF</dt>
-                <dd className="font-medium">{patient.cpf}</dd>
+                <dd className="font-medium">{formatCpf(patient.cpf)}</dd>
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Cartão SUS</dt>
@@ -258,7 +259,7 @@ export default function PatientDetailsPage() {
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Telefone</dt>
-                <dd className="font-medium">{patient.phone}</dd>
+                <dd className="font-medium">{formatPhone(patient.phone)}</dd>
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Endereço</dt>
