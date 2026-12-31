@@ -74,13 +74,13 @@ export function UserForm({ onSubmit, isSubmitting }: UserFormProps) {
           <InputField
             control={form.control}
             name="name"
-            label="Nome completo"
+            label="Nome completo *"
             autoComplete="off"
           />
           <InputField
             control={form.control}
             name="email"
-            label="E-mail"
+            label="E-mail *"
             type="email"
             placeholder="nome@instituicao.gov.br"
             autoComplete="off"
@@ -88,7 +88,7 @@ export function UserForm({ onSubmit, isSubmitting }: UserFormProps) {
           <InputField
             control={form.control}
             name="password"
-            label="Senha"
+            label="Senha *"
             type="password"
             placeholder="Mínimo de 8 caracteres"
             autoComplete="new-password"
@@ -96,20 +96,20 @@ export function UserForm({ onSubmit, isSubmitting }: UserFormProps) {
           <InputField
             control={form.control}
             name="passwordConfirmation"
-            label="Confirmar senha"
+            label="Confirmar senha *"
             type="password"
             autoComplete="new-password"
           />
           <SelectField
             control={form.control}
             name="role"
-            label="Papel"
+            label="Papel *"
             options={roleOptions}
           />
           <SelectField
             control={form.control}
             name="unitId"
-            label="Unidade"
+            label="Unidade *"
             placeholder="Selecione uma unidade"
             options={unitOptions}
             disabled={unitOptions.length === 0}
