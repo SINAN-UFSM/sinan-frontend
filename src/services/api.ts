@@ -210,6 +210,11 @@ api.interceptors.response.use(
 
 export function getApiErrorMessage(error: unknown) {
   if (axios.isAxiosError<ApiErrorResponse>(error)) {
+    // Nos erros internos, a API só responde "Internal server error".
+    if (error.response && error.response.status >= 500) {
+      return "Não foi possível concluir a operação. Tente novamente."
+    }
+
     return (
       error.response?.data?.error ??
       error.response?.data?.message ??
