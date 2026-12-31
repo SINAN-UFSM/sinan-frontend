@@ -11,6 +11,7 @@ import { InputField } from "@/components/forms/input-field"
 import { SelectField } from "@/components/forms/select-field"
 import { TextareaField } from "@/components/forms/textarea-field"
 import { PatientFields } from "@/components/patients/patient-fields"
+import { Timeline } from "@/components/patients/timeline"
 import { Button } from "@/components/ui/button"
 import {
   Form,
@@ -41,7 +42,7 @@ import {
   carrySyncedFields,
   getSyncedFieldUpdates,
 } from "@/features/notifications/synced-fields"
-import { isRepeatedRecordDate } from "@/features/notifications/timeline"
+import { buildTimeline } from "@/features/notifications/timeline"
 import { hasUnsavedChanges } from "@/features/notifications/unsaved-changes"
 import {
   getOutdatedErrorFields,
@@ -88,12 +89,6 @@ const emptyNewPatient: NotificationFormSchema["new_patient"] = {
   currentAddress: "",
 }
 
-type TimelineItem = {
-  date: string
-  label: string
-  source: string
-}
-
 type NotificationFormProps = {
   onSubmit: (values: NotificationSchema) => void | Promise<void>
   isSubmitting?: boolean
@@ -123,86 +118,6 @@ function buildFormDataErrorMessage(
   ]
     .filter(Boolean)
     .join("\n")
-}
-
-function isDateValue(value: unknown): value is string {
-  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
-}
-
-function buildTimelineItems({
-  selectedPatient,
-  newPatientBirthDate,
-  notificationDate,
-  occurrenceDate,
-  sections,
-  formData,
-}: {
-  selectedPatient?: Patient
-  newPatientBirthDate: string
-  notificationDate?: string
-  occurrenceDate?: string
-  sections: readonly NotificationSectionDefinition[]
-  formData: Record<string, unknown>
-}) {
-  const items: TimelineItem[] = []
-  const patientBirthDate = selectedPatient?.birthDate ?? newPatientBirthDate
-
-  if (isDateValue(patientBirthDate)) {
-    items.push({
-      date: patientBirthDate,
-      label: "Nascimento do paciente",
-      source: "Cadastro do paciente",
-    })
-  }
-
-  if (isDateValue(occurrenceDate)) {
-    items.push({
-      date: occurrenceDate,
-      label: "Ocorrência do agravo",
-      source: "Notificação",
-    })
-  }
-
-  sections.forEach((section) => {
-    section.fields.forEach((field) => {
-      const value = formData[field.name]
-
-      if (
-        field.kind === "date" &&
-        isDateValue(value) &&
-        !isRepeatedRecordDate(field.name, value, {
-          birthDate: patientBirthDate,
-          notificationDate,
-        })
-      ) {
-        items.push({
-          date: value,
-          label: field.label,
-          source: section.title,
-        })
-      }
-    })
-  })
-
-  if (isDateValue(notificationDate)) {
-    items.push({
-      date: notificationDate,
-      label: "Registro da notificação",
-      source: "Sistema",
-    })
-  }
-
-  return items
-    .filter(
-      (item, index, list) =>
-        list.findIndex(
-          (current) =>
-            current.date === item.date &&
-            current.label === item.label &&
-            current.source === item.source
-        ) === index
-    )
-    .sort((left, right) => left.date.localeCompare(right.date))
 }
 
 export function NotificationForm({
@@ -375,14 +290,18 @@ export function NotificationForm({
     .filter(Boolean)
     .join("\n")
   const foundPatients = patientSearchQuery.data?.data ?? []
-  const timelineItems = buildTimelineItems({
-    selectedPatient,
-    newPatientBirthDate,
-    notificationDate,
-    occurrenceDate,
-    sections: definition.sections,
-    formData,
-  })
+  const timelineItems = buildTimeline(
+    selectedPatient?.birthDate ?? newPatientBirthDate,
+    [
+      {
+        label: definition.label,
+        occurrenceDate,
+        notificationDate,
+        sections: definition.sections,
+        formData,
+      },
+    ]
+  )
 
   React.useEffect(() => {
     if (!form.getValues("notification_date")) {
@@ -848,32 +767,10 @@ export function NotificationForm({
             </p>
           </div>
 
-          {timelineItems.length > 0 ? (
-            <ol className="grid gap-3">
-              {timelineItems.map((item) => (
-                <li
-                  className="grid grid-cols-[8rem_1fr] gap-3 rounded-xl border border-border px-4 py-3 text-sm"
-                  key={`${item.date}-${item.label}-${item.source}`}
-                >
-                  <time className="font-medium text-foreground">
-                    {formatNotificationDate(item.date)}
-                  </time>
-                  <div className="grid gap-0.5">
-                    <span className="font-medium text-foreground">
-                      {item.label}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      {item.source}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <div className="rounded-xl border border-dashed border-border px-4 py-3 text-sm text-muted-foreground">
-              Preencha datas da ficha para montar a cronologia.
-            </div>
-          )}
+          <Timeline
+            items={timelineItems}
+            emptyMessage="Preencha datas da ficha para montar a cronologia."
+          />
         </section>
 
         {definition.sections.map((section: NotificationSectionDefinition) => (

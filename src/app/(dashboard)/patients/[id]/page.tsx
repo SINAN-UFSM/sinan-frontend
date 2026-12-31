@@ -7,6 +7,7 @@ import { CalendarDays, FileText, Pencil, User } from "lucide-react"
 import { DeactivateButton } from "@/components/feedback/deactivate-button"
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
+import { Timeline } from "@/components/patients/timeline"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -16,9 +17,8 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { isRepeatedRecordDate } from "@/features/notifications/timeline"
+import { buildTimeline } from "@/features/notifications/timeline"
 import { ROUTES } from "@/lib/constants"
-import { toLocalDateString } from "@/lib/date"
 import {
   formatNotificationDate,
   getNotificationTypeDefinition,
@@ -32,143 +32,6 @@ import {
 import { useNotifications } from "@/hooks/use-notifications"
 import { useDeactivatePatient, usePatient } from "@/hooks/use-patients"
 import { usePermission } from "@/hooks/use-permission"
-import type {
-  NotificationTypeSlug,
-  NotificationWithRelations,
-} from "@/types/notification"
-import type { Patient } from "@/types/patient"
-
-type PatientTimelineItem = {
-  date: string
-  title: string
-  description: string
-  href?: string
-}
-
-function normalizeDate(value?: string) {
-  if (!value) {
-    return undefined
-  }
-
-  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    return value
-  }
-
-  const parsedDate = new Date(value)
-
-  if (Number.isNaN(parsedDate.getTime())) {
-    return undefined
-  }
-
-  return toLocalDateString(parsedDate)
-}
-
-function addTimelineItem(
-  items: PatientTimelineItem[],
-  item: Omit<PatientTimelineItem, "date"> & { date?: string }
-) {
-  const date = normalizeDate(item.date)
-
-  if (!date) {
-    return
-  }
-
-  items.push({
-    date,
-    title: item.title,
-    description: item.description,
-    href: item.href,
-  })
-}
-
-function getNotificationDateItems(
-  notification: NotificationWithRelations,
-  birthDate?: string
-) {
-  const items: PatientTimelineItem[] = []
-  const definition = getNotificationTypeDefinition(
-    notification.notification_type_slug as NotificationTypeSlug
-  )
-  const formData = notification.form_data ?? {}
-  const recordDates = {
-    birthDate: normalizeDate(birthDate),
-    notificationDate: normalizeDate(notification.notification_date),
-  }
-
-  addTimelineItem(items, {
-    date: notification.occurrence_date,
-    title: "Ocorrência do agravo",
-    description: notification.notification_type,
-    href: `${ROUTES.notifications}/${notification.id}`,
-  })
-
-  definition.sections.forEach((section) => {
-    section.fields.forEach((field) => {
-      const value = formData[field.name]
-
-      if (
-        field.kind !== "date" ||
-        typeof value !== "string" ||
-        isRepeatedRecordDate(field.name, value, recordDates)
-      ) {
-        return
-      }
-
-      addTimelineItem(items, {
-        date: value,
-        title: field.label,
-        description: `${notification.notification_type} · ${section.title}`,
-        href: `${ROUTES.notifications}/${notification.id}`,
-      })
-    })
-  })
-
-  addTimelineItem(items, {
-    date: notification.notification_date,
-    title: "Notificação registrada",
-    description: notification.notification_type,
-    href: `${ROUTES.notifications}/${notification.id}`,
-  })
-
-  addTimelineItem(items, {
-    date: notification.created_at,
-    title: "Registro criado no sistema",
-    description: notification.notification_type,
-    href: `${ROUTES.notifications}/${notification.id}`,
-  })
-
-  return items
-}
-
-function buildPatientTimeline(
-  patient: Patient,
-  notifications: NotificationWithRelations[]
-) {
-  const items: PatientTimelineItem[] = []
-
-  addTimelineItem(items, {
-    date: patient.birthDate,
-    title: "Nascimento",
-    description: "Cadastro do paciente",
-  })
-
-  notifications.forEach((notification) => {
-    items.push(...getNotificationDateItems(notification, patient.birthDate))
-  })
-
-  return items
-    .filter(
-      (item, index, list) =>
-        list.findIndex(
-          (current) =>
-            current.date === item.date &&
-            current.title === item.title &&
-            current.description === item.description &&
-            current.href === item.href
-        ) === index
-    )
-    .sort((left, right) => left.date.localeCompare(right.date))
-}
 
 export default function PatientDetailsPage() {
   const params = useParams<{ id: string }>()
@@ -183,7 +46,20 @@ export default function PatientDetailsPage() {
     (notification) => notification.patient_id === params.id
   )
   const timelineItems = patient
-    ? buildPatientTimeline(patient, patientNotifications)
+    ? buildTimeline(
+        patient.birthDate,
+        patientNotifications.map((notification) => ({
+          label: notification.notification_type,
+          href: `${ROUTES.notifications}/${notification.id}`,
+          occurrenceDate: notification.occurrence_date,
+          notificationDate: notification.notification_date,
+          createdAt: notification.created_at,
+          sections: getNotificationTypeDefinition(
+            notification.notification_type_slug
+          ).sections,
+          formData: notification.form_data ?? {},
+        }))
+      )
     : []
   const isLoading = patientQuery.isPending || notificationsQuery.isPending
 
@@ -331,38 +207,10 @@ export default function PatientDetailsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {timelineItems.length > 0 ? (
-              <ol className="relative grid gap-4 before:absolute before:bottom-3 before:left-[5.25rem] before:top-3 before:w-px before:bg-border">
-                {timelineItems.map((item) => (
-                  <li
-                    className="relative grid grid-cols-[4.5rem_1fr] gap-4 text-sm"
-                    key={`${item.date}-${item.title}-${item.description}-${item.href ?? ""}`}
-                  >
-                    <time className="pt-1 text-xs font-medium text-muted-foreground">
-                      {formatNotificationDate(item.date)}
-                    </time>
-                    <div className="rounded-xl border border-border bg-background px-4 py-3">
-                      <p className="font-medium text-foreground">{item.title}</p>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {item.description}
-                      </p>
-                      {item.href ? (
-                        <Link
-                          className="mt-2 inline-flex text-xs font-medium text-brand transition-colors hover:text-brand-hover"
-                          href={item.href}
-                        >
-                          Abrir notificação
-                        </Link>
-                      ) : null}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <div className="rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">
-                Ainda não há datas suficientes para montar a cronologia.
-              </div>
-            )}
+            <Timeline
+              items={timelineItems}
+              emptyMessage="Ainda não há datas suficientes para montar a cronologia."
+            />
           </CardContent>
         </Card>
       </div>
