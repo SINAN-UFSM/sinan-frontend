@@ -332,7 +332,7 @@ const sections = [
         defaultValue: "",
         options: [
           { label: "I (Indeterminada)", value: "1" },
-          { label: "T (Tuberculóide)", value: "2" },
+          { label: "T (Tuberculoide)", value: "2" },
           { label: "D (Dimorfa)", value: "3" },
           { label: "V (Virchowiana)", value: "4" },
           { label: "Não classificado", value: "5" },
@@ -448,6 +448,6 @@ export const leprosyNotificationDefinition = defineNotificationType({
   id: 20,
   slug: "hanseniase",
   label: "Hanseníase",
-  description: `Caso confirmado de Hanseníase: pessoa que apresenta uma ou mais das seguintes características e que requer poliquimioterapia: - lesão (ões) de pele com alteração de sensibilidade; acometimento de nervo (s) com espessamento neural; baciloscopia positiva.`,
+  description: `Caso confirmado de Hanseníase: pessoa que apresenta uma ou mais das seguintes características e que requer poliquimioterapia: - lesão(ões) de pele com alteração de sensibilidade; acometimento de nervo(s) com espessamento neural; baciloscopia positiva.`,
   sections,
 })

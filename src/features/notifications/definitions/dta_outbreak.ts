@@ -350,8 +350,8 @@ const sections = [
     fields: [
       { name: "symptom_nausea", label: "Náuseas", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_vomiting", label: "Vômitos", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
-      { name: "symptom_diarrhea", label: "Diarréia", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
-      { name: "symptom_headache", label: "Cefaléia", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
+      { name: "symptom_diarrhea", label: "Diarreia", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
+      { name: "symptom_headache", label: "Cefaleia", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_abdominal_pain", label: "Dor Abdominal", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_neurological", label: "Neurológicos", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_fever", label: "Febre", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },

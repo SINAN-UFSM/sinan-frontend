@@ -3,15 +3,17 @@
 import type { CSSProperties } from "react"
 import { useState } from "react"
 import Image from "next/image"
-import { AlertCircle, Eye, EyeOff } from "lucide-react"
+import { AlertCircle, Eye, EyeOff, X } from "lucide-react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 
 import { useAuth } from "@/hooks/use-auth"
+import { useLogoutWarning } from "@/hooks/use-logout-warning"
+import { USE_MOCKS } from "@/lib/constants"
 import { getPostLoginPath } from "@/lib/routes"
 import { loginSchema, type LoginSchema } from "@/schemas/auth.schema"
 import { getApiErrorMessage } from "@/services/api"
+import { waitForRevocations } from "@/services/session-revocation"
 
 const MINISTRY_LOGO_URL =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuC7o_Dqdz-IHCH-nds0X9yfCLX-jjs3D7eAyN0LnODWkThIZ22M4qzGk-QYlqwt5Qg-mU2IfvwNG_ZjSZ_D_a9L6SCfaIV81xh9Y_WA5a7o3op9q9JwaIkLacvjoFH8DHYa20Okg3rwfDGeiKW7lNWOjvADbFOtOeVEJG2kSBDYynXaIQElqLdFPeHmMjaGV7Bm2GewO8ENrgPuFELD_MBmHspstNWJGb-pFx1AvXwckwzfzFcdVM7kN20xdi57MU4-lx_YaKBuZKI"
@@ -27,25 +29,31 @@ const cardStyle: CSSProperties = {
 }
 
 export default function LoginPage() {
-  const router = useRouter()
   const { login, isLoading } = useAuth()
+  const logoutWarning = useLogoutWarning()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [showPassword, setShowPassword] = useState(false)
 
   const form = useForm<LoginSchema>({
     resolver: zodResolver(loginSchema),
-    defaultValues: {
-      email: "admin@sissaude.local",
-      password: "123456",
-    },
+    // Os mocks aceitam qualquer credencial, então o preenchimento só poupa digitação.
+    defaultValues: USE_MOCKS
+      ? { email: "admin@sinan.local", password: "123456" }
+      : { email: "", password: "" },
   })
 
   async function handleSubmit(values: LoginSchema) {
     setErrorMessage(null)
 
+    // Antes do login, que deixa de acompanhar as revogações do logout anterior.
+    const revocations = waitForRevocations()
+
     try {
       await login(values)
-      router.replace(getPostLoginPath(window.location.search))
+      await revocations
+      // Recarrega a página: o roteador do Next guarda os redirecionamentos para o
+      // login feitos sem sessão e, em uma navegação comum, voltaria para cá.
+      window.location.replace(getPostLoginPath(window.location.search))
     } catch (error) {
       setErrorMessage(getApiErrorMessage(error))
     }
@@ -73,6 +81,28 @@ export default function LoginPage() {
             Use suas credenciais institucionais para entrar no portal.
           </p>
         </div>
+
+        {logoutWarning.isVisible ? (
+          <div
+            className="mb-6 flex items-start gap-3 rounded-xl border border-destructive/20 bg-danger-soft px-4 py-3 text-sm text-destructive"
+            role="alert"
+          >
+            <AlertCircle className="mt-0.5 size-4 shrink-0" />
+            <span className="flex-1">
+              Você saiu do sistema neste navegador, mas não foi possível
+              confirmar o encerramento da sessão no servidor. Ela pode continuar
+              ativa por algum tempo.
+            </span>
+            <button
+              className="-m-1 shrink-0 rounded-md p-1 transition-colors hover:bg-destructive/10 focus-visible:outline-2 focus-visible:outline-destructive"
+              type="button"
+              aria-label="Fechar aviso"
+              onClick={logoutWarning.dismiss}
+            >
+              <X className="size-4" />
+            </button>
+          </div>
+        ) : null}
 
         <section
           className="rounded-3xl border border-border bg-card p-6 sm:p-8"
@@ -102,20 +132,12 @@ export default function LoginPage() {
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between gap-4">
-                <label
-                  className="block text-sm font-medium text-foreground"
-                  htmlFor="password"
-                >
-                  Senha
-                </label>
-                <a
-                  className="text-xs font-medium text-brand transition-colors hover:text-brand-hover"
-                  href="#"
-                >
-                  Esqueci minha senha
-                </a>
-              </div>
+              <label
+                className="block text-sm font-medium text-foreground"
+                htmlFor="password"
+              >
+                Senha
+              </label>
 
               <div className="relative">
                 <input
@@ -154,22 +176,13 @@ export default function LoginPage() {
               </div>
             ) : null}
 
-            <div className="space-y-3 pt-1">
-              <button
-                className="w-full rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-70"
-                type="submit"
-                disabled={isLoading}
-              >
-                {isLoading ? "Autenticando..." : "Entrar"}
-              </button>
-
-              <button
-                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
-                type="button"
-              >
-                Entrar com gov.br
-              </button>
-            </div>
+            <button
+              className="w-full rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-70"
+              type="submit"
+              disabled={isLoading || form.formState.isSubmitting}
+            >
+              {isLoading || form.formState.isSubmitting ? "Autenticando..." : "Entrar"}
+            </button>
 
             <p className="text-center text-sm text-muted-foreground">
               Ainda não tem acesso? Solicite seu cadastro a um administrador.
@@ -177,27 +190,13 @@ export default function LoginPage() {
           </form>
         </section>
 
-        <div className="mt-6 flex flex-col items-center gap-4 text-center">
-          <Image
-            className="h-6 w-auto object-contain opacity-50 grayscale"
-            alt="Ministério da Saúde"
-            src={MINISTRY_LOGO_URL}
-            width={170}
-            height={34}
-          />
-
-          <div className="flex flex-wrap justify-center gap-4 text-xs text-muted-foreground">
-            <a className="transition-colors hover:text-foreground" href="#">
-              Termos de Uso
-            </a>
-            <a className="transition-colors hover:text-foreground" href="#">
-              Privacidade
-            </a>
-            <a className="transition-colors hover:text-foreground" href="#">
-              Suporte
-            </a>
-          </div>
-        </div>
+        <Image
+          className="mx-auto mt-6 h-6 w-auto object-contain opacity-50 grayscale"
+          alt="Ministério da Saúde"
+          src={MINISTRY_LOGO_URL}
+          width={170}
+          height={34}
+        />
       </main>
     </div>
   )

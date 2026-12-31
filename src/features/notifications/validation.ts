@@ -85,3 +85,36 @@ export function getFormDataErrors(
     ]
   })
 }
+
+/**
+ * Campos cujo erro exibido não corresponde mais às respostas, porque a regra ou o
+ * valor deles depende de outro campo (`requiredWhen` ou os dados do paciente, por
+ * exemplo). Erros novos só contam se `includeNewErrors`: antes de tentar salvar, a
+ * ficha não acusa o que falta preencher.
+ */
+export function getOutdatedErrorFields(
+  definition: Pick<NotificationTypeDefinition, "sections" | "formSchema">,
+  formData: Record<string, unknown>,
+  shownErrors: Record<
+    string,
+    { type?: unknown; message?: unknown } | undefined
+  >,
+  includeNewErrors: boolean
+) {
+  const currentErrors = new Map(
+    getFormDataErrors(definition, formData).map((error) => [error.name, error])
+  )
+
+  return definition.sections
+    .flatMap((section) => section.fields.map((field) => field.name))
+    .filter((name) => {
+      const shown = shownErrors[name]
+      const current = currentErrors.get(name)
+
+      if (!shown) {
+        return includeNewErrors && current !== undefined
+      }
+
+      return shown.type !== current?.type || shown.message !== current?.message
+    })
+}

@@ -42,7 +42,12 @@ export default function NewUserPage() {
               </div>
             ) : null}
             {createUser.isError ? <ErrorAlert error={createUser.error} /> : null}
-            <UserForm onSubmit={handleSubmit} isSubmitting={createUser.isPending} />
+            <UserForm
+              onSubmit={handleSubmit}
+              // Descarta a mensagem do envio anterior.
+              onInvalidSubmit={createUser.reset}
+              isSubmitting={createUser.isPending}
+            />
           </CardContent>
         </Card>
       </RequirePermission>

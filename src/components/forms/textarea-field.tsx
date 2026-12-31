@@ -30,11 +30,13 @@ export function TextareaField<TFieldValues extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel>{label}</FormLabel>
-          <FormControl>
-            <Textarea placeholder={placeholder} {...field} />
-          </FormControl>
-          <FormMessage />
+          <FormLabel className="self-end">{label}</FormLabel>
+          <div className="grid min-w-0 gap-2 self-start">
+            <FormControl>
+              <Textarea placeholder={placeholder} {...field} />
+            </FormControl>
+            <FormMessage />
+          </div>
         </FormItem>
       )}
     />

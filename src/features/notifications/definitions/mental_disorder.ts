@@ -20,7 +20,7 @@ const optionalTextSchema = z.string().optional();
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Capture o retrato do paciente na notificação, mesmo quando ele ja existe no cadastro geral.",
+    description: "Capture o retrato do paciente na notificação, mesmo quando ele já existe no cadastro geral.",
     columns: 3,
     fields: [
         {
@@ -177,7 +177,7 @@ const complementarySection = {
                 { label: "01 - Empregado registrado com carteira assinada", value: "01" },
                 { label: "02 - Empregado não registrado", value: "02" },
                 { label: "03 - Autônomo/conta própria", value: "03" },
-                { label: "04 - Servidor público estatuário", value: "04" },
+                { label: "04 - Servidor público estatutário", value: "04" },
                 { label: "05 - Servidor público celetista", value: "05" },
                 { label: "06 - Aposentado", value: "06" },
                 { label: "07 - Desempregado", value: "07" },
@@ -369,6 +369,6 @@ export const mentalDisordersNotificationDefinition = defineNotificationType({
     id: 15,
     slug: "mental_disorder",
   label: "Transtornos Mentais",
-    description: `Todo caso de sofrimento emocional em suas diversas formas de manifestação tais como: choro fácil, tristeza, medo excessivo, doenças psicossomáticas, agitação, irritação, nervosismo, ansiedade, taquicardia, sudorese, insegurança, entre outros sintomas que podem indicar o desenvolvimento ou agravo de transtornos mentais, os quais tem como elementos causais fatores de risco relacionados ao trabalho, sejam resultantes da sua organização e gestão ou por exposição a determinados agentes tóxicos.`,
+    description: `Todo caso de sofrimento emocional em suas diversas formas de manifestação tais como: choro fácil, tristeza, medo excessivo, doenças psicossomáticas, agitação, irritação, nervosismo, ansiedade, taquicardia, sudorese, insegurança, entre outros sintomas que podem indicar o desenvolvimento ou agravo de transtornos mentais, os quais têm como elementos causais fatores de risco relacionados ao trabalho, sejam resultantes da sua organização e gestão ou por exposição a determinados agentes tóxicos.`,
     sections,
 });

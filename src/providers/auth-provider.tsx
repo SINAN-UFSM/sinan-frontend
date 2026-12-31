@@ -11,6 +11,7 @@ import {
   saveSession,
 } from "@/lib/session"
 import { authService } from "@/services/auth.service"
+import { dismissLogoutWarning } from "@/services/session-revocation"
 import type { AuthResponse, LoginCredentials } from "@/types/auth"
 import type { User } from "@/types/user"
 
@@ -34,9 +35,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(false)
   }, [])
 
+  // O evento "storage" só chega às outras abas, não à que mudou a sessão.
+  React.useEffect(() => {
+    if (!user) {
+      return
+    }
+
+    function handleSessionChange() {
+      // Recarregar descarta o cache e os pedidos em andamento da conta anterior.
+      // Sem sessão, o proxy leva para o login.
+      if (getStoredUser()?.id !== user?.id) {
+        window.location.reload()
+      }
+    }
+
+    window.addEventListener("storage", handleSessionChange)
+    // A sessão pode ter mudado antes de o evento ser ouvido.
+    handleSessionChange()
+
+    return () => window.removeEventListener("storage", handleSessionChange)
+  }, [user])
+
   const persistSession = React.useCallback((response: AuthResponse) => {
-    // Descarta dados em cache do usuário anterior.
+    // Descarta dados em cache e o aviso de logout do usuário anterior.
     queryClient.clear()
+    dismissLogoutWarning()
     saveSession(response)
     setUser(response.user)
   }, [queryClient])
@@ -60,7 +83,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null)
 
     // A sessão local já foi encerrada: não espera a API nem depende dela.
-    authService.logout(refreshToken).catch(() => undefined)
+    void authService.logout(refreshToken)
   }, [queryClient])
 
   const value = React.useMemo<AuthContextValue>(

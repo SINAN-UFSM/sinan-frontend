@@ -2,6 +2,10 @@ import axios from "axios"
 
 import { USE_MOCKS } from "@/lib/constants"
 import { api } from "@/services/api"
+import {
+  discardRefreshToken,
+  revokeRefreshToken,
+} from "@/services/session-revocation"
 import type {
   AuthResponse,
   AuthTokens,
@@ -56,6 +60,8 @@ export const authService = {
 
       return { ...tokens, user } satisfies AuthResponse
     } catch {
+      discardRefreshToken(tokens.refreshToken)
+
       throw new Error(
         "Não foi possível carregar os dados do usuário. Tente novamente."
       )
@@ -67,12 +73,6 @@ export const authService = {
       return
     }
 
-    await api.post(
-      "/auth/logout",
-      { refresh: refreshToken },
-      // Um 401 aqui não pode acionar o interceptor, que apagaria uma sessão
-      // iniciada enquanto a revogação ainda estava pendente.
-      { validateStatus: () => true }
-    )
+    await revokeRefreshToken(refreshToken)
   },
 }

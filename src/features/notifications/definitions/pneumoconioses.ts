@@ -26,7 +26,7 @@ const smokingHabitOptions = [
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Capture o retrato do paciente na notificação, mesmo quando ele ja existe no cadastro geral.",
+    description: "Capture o retrato do paciente na notificação, mesmo quando ele já existe no cadastro geral.",
     columns: 3,
     fields: [
         {
@@ -182,8 +182,8 @@ const complementarySection = {
             options: [
                 { label: "01 - Empregado registrado com carteira assinada", value: "01" },
                 { label: "02 - Empregado não registrado", value: "02" },
-                { label: "03 - Autônomo/ conta própria", value: "03" },
-                { label: "04 - Servidor público estatuário", value: "04" },
+                { label: "03 - Autônomo/conta própria", value: "03" },
+                { label: "04 - Servidor público estatutário", value: "04" },
                 { label: "05 - Servidor público celetista", value: "05" },
                 { label: "06 - Aposentado", value: "06" },
                 { label: "07 - Desempregado", value: "07" },
@@ -263,7 +263,7 @@ const epidemiologicalBackgroundSection = {
         { name: "associated_cancer", label: "Agravos Assoc.: Câncer", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "associated_thyroiditis", label: "Agravos Assoc.: Tireoidite", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "associated_tuberculosis", label: "Agravos Assoc.: Tuberculose", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
-        { name: "associated_rheumatoid_arthritis", label: "Agravos Assoc.: Artrite reumatóide", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
+        { name: "associated_rheumatoid_arthritis", label: "Agravos Assoc.: Artrite reumatoide", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "associated_others", label: "Agravos Assoc.: Outras", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "associated_others_specify", label: "Outras (Especifique)", kind: "text", schema: optionalTextSchema, defaultValue: "" },
 

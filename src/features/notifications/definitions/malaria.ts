@@ -17,7 +17,7 @@ const optionalTextSchema = z.string().optional();
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -72,7 +72,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -166,7 +166,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -326,9 +326,9 @@ const epidemiologicalbackgroundSection = {
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
-            { value: "1", label: "1- BP" },
-            { value: "2", label: "2- BA" },
-            { value: "3", label: "3- LVC" },
+            { value: "1", label: "1 - BP" },
+            { value: "2", label: "2 - BA" },
+            { value: "3", label: "3 - LVC" },
             ],
         },
         {
@@ -372,7 +372,7 @@ const laboratoryDataSection = {
             options: [
             { value: "1",  label: "Negativo" },
             { value: "2",  label: "F" },
-            { value: "3",  label: "F+FG " },
+            { value: "3",  label: "F+FG" },
             { value: "4",  label: "V" },
             { value: "5",  label: "F+V" },
             { value: "6",  label: "V+FG" },
@@ -386,14 +386,14 @@ const laboratoryDataSection = {
             name: "parasites_per_mm3",
             label: "Parasitos por mm³",
             kind: "number",
-            schema: z.number().int().min(0),
+            schema: z.number().int().min(0).optional(),
             defaultValue: "",
         },
         {
             name: "parasitemia_crosses",
             label: "Parasitemia em \"Cruzes\"",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "< +/2 (menor que meia cruz)" },
@@ -403,6 +403,7 @@ const laboratoryDataSection = {
             { value: "5", label: "+++ (três cruzes)" },
             { value: "6", label: "++++ (quatro cruzes)" },
             ],
+            requiredWhen: [{ field: "exam_result", values: ["2", "3", "4", "5", "6", "7", "8", "9", "10"] }],
         },
     ],
 
@@ -424,7 +425,7 @@ const treatmentSection = {
             name: "treatment_scheme",
             label: "Esquema de Tratamento (Manual de Terapêutica da Malária)",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1",  label: "Pv com Cloroquina 3 dias + Primaquina 7 dias" },
@@ -438,7 +439,7 @@ const treatmentSection = {
             { value: "9",  label: "Mista Pv+Pf com Quinina 3 dias + Doxiciclina 5 dias + Primaquina 7 dias" },
             { value: "10", label: "Prevenção de recaída de Pv com Cloroquina semanal 3 meses" },
             { value: "11", label: "Malária grave e complicada" },
-            { value: "12", label: "Pf com Artemeter+Lumerfantrina 3 dias" },
+            { value: "12", label: "Pf com Artemeter+Lumefantrina 3 dias" },
             { value: "99", label: "Outro esquema (por médico)" },
             ],
         },
@@ -453,8 +454,11 @@ const treatmentSection = {
             name: "treatment_start_date",
             label: "Data Início do Tratamento",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [
+                { field: "treatment_scheme", values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "99"], and: [{ field: "exam_result", values: ["2", "3", "4", "5", "6", "7", "8", "9", "10"] }] },
+            ],
         },
     ],    
     
@@ -475,7 +479,7 @@ const conclusionSection = {
             name: "final_classification",
             label: "Classificação Final",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Confirmado" },
@@ -486,15 +490,16 @@ const conclusionSection = {
             name: "autochthonous_municipality",
             label: "O Caso é Autóctone do Município de Residência?",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: yesNoUnknownOptions,
+            requiredWhen: [{ field: "final_classification", values: ["1"] }],
         },
         {
             name: "infection_uf",
             label: "UF Provável de Infecção",
             kind: "text",
-            schema: z.string().length(2).toUpperCase(),
+            schema: z.string().length(2).toUpperCase().optional(),
             defaultValue: "",
         },
         {
@@ -536,8 +541,9 @@ const conclusionSection = {
             name: "closure_date",
             label: "Data de Encerramento",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [{ field: "final_classification", values: ["1", "2"] }],
         },
     ],
 
@@ -559,6 +565,6 @@ export const malariaNotificationDefinition = defineNotificationType({
     id: 127,
     slug: "malaria",
     label: "Malária",
-    description: "CASO SUSPEITO (área não endêmica):Toda pessoa residente ou que tenha se deslocado para área onde haja transmissão de malária, no período de 8 a 30 dias anterior à data dos primeiros sintomas, e que apresente febre acompanhada ou não dos seguintes sintomas: cefaléia, calafrios, sudorese, cansaço, mialgia; ou toda pessoa testada para malária durante investigação epidemiológica.",
+    description: "CASO SUSPEITO (área não endêmica): Toda pessoa residente ou que tenha se deslocado para área onde haja transmissão de malária, no período de 8 a 30 dias anterior à data dos primeiros sintomas, e que apresente febre acompanhada ou não dos seguintes sintomas: cefaleia, calafrios, sudorese, cansaço, mialgia; ou toda pessoa testada para malária durante investigação epidemiológica.",
     sections,
 });

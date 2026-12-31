@@ -14,11 +14,14 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
+import { isRepeatedRecordDate } from "@/features/notifications/timeline"
 import { ROUTES } from "@/lib/constants"
+import { toLocalDateString } from "@/lib/date"
 import {
   formatNotificationDate,
   getNotificationTypeDefinition,
 } from "@/lib/notification-types"
+import { formatCpf, formatPhone } from "@/lib/patient-format"
 import {
   educationLevelLabels,
   genderLabels,
@@ -54,7 +57,7 @@ function normalizeDate(value?: string) {
     return undefined
   }
 
-  return parsedDate.toISOString().slice(0, 10)
+  return toLocalDateString(parsedDate)
 }
 
 function addTimelineItem(
@@ -75,12 +78,19 @@ function addTimelineItem(
   })
 }
 
-function getNotificationDateItems(notification: NotificationWithRelations) {
+function getNotificationDateItems(
+  notification: NotificationWithRelations,
+  birthDate?: string
+) {
   const items: PatientTimelineItem[] = []
   const definition = getNotificationTypeDefinition(
     notification.notification_type_slug as NotificationTypeSlug
   )
   const formData = notification.form_data ?? {}
+  const recordDates = {
+    birthDate: normalizeDate(birthDate),
+    notificationDate: normalizeDate(notification.notification_date),
+  }
 
   addTimelineItem(items, {
     date: notification.occurrence_date,
@@ -93,7 +103,11 @@ function getNotificationDateItems(notification: NotificationWithRelations) {
     section.fields.forEach((field) => {
       const value = formData[field.name]
 
-      if (field.kind !== "date" || typeof value !== "string") {
+      if (
+        field.kind !== "date" ||
+        typeof value !== "string" ||
+        isRepeatedRecordDate(field.name, value, recordDates)
+      ) {
         return
       }
 
@@ -136,7 +150,7 @@ function buildPatientTimeline(
   })
 
   notifications.forEach((notification) => {
-    items.push(...getNotificationDateItems(notification))
+    items.push(...getNotificationDateItems(notification, patient.birthDate))
   })
 
   return items
@@ -227,7 +241,7 @@ export default function PatientDetailsPage() {
             <dl className="grid gap-3 text-sm">
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">CPF</dt>
-                <dd className="font-medium">{patient.cpf}</dd>
+                <dd className="font-medium">{formatCpf(patient.cpf)}</dd>
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Cartão SUS</dt>
@@ -245,7 +259,7 @@ export default function PatientDetailsPage() {
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Telefone</dt>
-                <dd className="font-medium">{patient.phone}</dd>
+                <dd className="font-medium">{formatPhone(patient.phone)}</dd>
               </div>
               <div className="grid gap-1">
                 <dt className="text-muted-foreground">Endereço</dt>

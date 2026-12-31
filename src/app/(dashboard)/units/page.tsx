@@ -18,7 +18,14 @@ const columns: DataTableColumn<Unit>[] = [
   {
     key: "name",
     header: "Nome",
-    cell: (row) => row.name,
+    cell: (row) => (
+      <Link
+        className="font-medium text-brand transition-colors hover:text-brand-hover"
+        href={`${ROUTES.units}/${row.id}`}
+      >
+        {row.name}
+      </Link>
+    ),
   },
   {
     key: "city",

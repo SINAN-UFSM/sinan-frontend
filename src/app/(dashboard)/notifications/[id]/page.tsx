@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation"
 import { useQuery } from "@tanstack/react-query"
 
+import { ErrorAlert } from "@/components/feedback/error-alert"
 import { PageTitle } from "@/components/layout/page-title"
 import { NotificationStatusBadge } from "@/components/notifications/notification-status-badge"
 import { Button } from "@/components/ui/button"
@@ -41,7 +42,7 @@ const workflowCopy: Record<
   pending: {
     stage: "Editando",
     description:
-      "A notificação ainda esta em preenchimento e pode receber complementos.",
+      "A notificação ainda está em preenchimento e pode receber complementos.",
     actions: [
       {
         label: "Enviar para análise",
@@ -121,12 +122,48 @@ export default function NotificationDetailsPage() {
     ? getNotificationTypeDefinition(notification.notification_type_slug)
     : null
 
+  if (!notification && notificationQuery.isError) {
+    return (
+      <>
+        <PageTitle title="Notificação" />
+        <ErrorAlert
+          error={notificationQuery.error}
+          onRetry={() => notificationQuery.refetch()}
+          isRetrying={notificationQuery.isFetching}
+        />
+      </>
+    )
+  }
+
+  // Com um id inválido, a consulta não roda e fica pendente.
+  if (!Number.isFinite(id) || notification === null) {
+    return (
+      <>
+        <PageTitle title="Notificação não encontrada" />
+        <Card>
+          <CardContent>
+            <p className="text-sm text-muted-foreground">
+              Não localizamos uma notificação com esse identificador.
+            </p>
+          </CardContent>
+        </Card>
+      </>
+    )
+  }
+
   return (
     <>
       <PageTitle
-        title={`Notificacao #${params.id}`}
+        title={`Notificação #${params.id}`}
         description="Acompanhe a evolução da notificação e os dados específicos do formulário."
       />
+      {notificationQuery.isError ? (
+        <ErrorAlert
+          error={notificationQuery.error}
+          onRetry={() => notificationQuery.refetch()}
+          isRetrying={notificationQuery.isFetching}
+        />
+      ) : null}
       <Card>
         <CardHeader>
           <CardTitle>
@@ -139,7 +176,7 @@ export default function NotificationDetailsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-6">
-          {notificationQuery.isPending && notificationQuery.isFetching ? (
+          {notificationQuery.isPending ? (
             <Skeleton className="h-48 w-full" />
           ) : notification && definition && workflow ? (
             <>
@@ -201,6 +238,10 @@ export default function NotificationDetailsPage() {
                   ) : null}
                 </div>
               </section>
+
+              {updateStatus.isError ? (
+                <ErrorAlert error={updateStatus.error} />
+              ) : null}
 
               {definition.sections.map((section: NotificationSectionDefinition) => (
                 <section

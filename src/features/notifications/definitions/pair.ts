@@ -23,7 +23,7 @@ const yesNoOptions = [
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Capture o retrato do paciente na notificação, mesmo quando ele ja existe no cadastro geral.",
+    description: "Capture o retrato do paciente na notificação, mesmo quando ele já existe no cadastro geral.",
     columns: 3,
     fields: [
         {
@@ -179,8 +179,8 @@ const complementarySection = {
             options: [
                 { label: "01 - Empregado registrado com carteira assinada", value: "01" },
                 { label: "02 - Empregado não registrado", value: "02" },
-                { label: "03 - Autônomo/ conta própria", value: "03" },
-                { label: "04 - Servidor público estatuário", value: "04" },
+                { label: "03 - Autônomo/conta própria", value: "03" },
+                { label: "04 - Servidor público estatutário", value: "04" },
                 { label: "05 - Servidor público celetista", value: "05" },
                 { label: "06 - Aposentado", value: "06" },
                 { label: "07 - Desempregado", value: "07" },
@@ -320,7 +320,7 @@ const conclusionPairSection = {
         { name: "symp_tinnitus", label: "Sintomas: Zumbido", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "symp_dizziness", label: "Sintomas: Tontura", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "symp_speech_difficulty", label: "Sintomas: Dificuldade p/ compreensão da fala", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
-        { name: "symp_headache", label: "Sintomas: Cefaléia", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
+        { name: "symp_headache", label: "Sintomas: Cefaleia", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "symp_other", label: "Sintomas: Outros", kind: "select", schema: optionalTextSchema, defaultValue: "unknown", options: yesNoUnknownOptions },
         { name: "symp_other_specify", label: "Outro Sintoma (Especifique)", kind: "text", schema: optionalTextSchema, defaultValue: "" },
 

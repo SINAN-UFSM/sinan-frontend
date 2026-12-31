@@ -13,13 +13,14 @@ import {
 const optionalTextSchema = z.string().optional()
 
 const timeToCareHoursSchema = z
-  .number({ error: "Informe o tempo ate o atendimento" })
+  .number({ error: "Tempo inválido" })
   .min(0, "Tempo inválido")
+  .optional()
 
 const antivenomAmpoulesSchema = z
   .number({ error: "Número de ampolas inválido" })
   .int("Use um número inteiro de ampolas")
-  .positive("Quantidade de ampolas invalida")
+  .positive("Quantidade de ampolas inválida")
   .optional()
 
 // -----------------------------------------------------------------------------
@@ -28,7 +29,7 @@ const antivenomAmpoulesSchema = z
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -83,7 +84,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -170,7 +171,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -305,7 +306,7 @@ const investigationInfoSection = {
       name: "occupation",
       label: "Ocupação",
       kind: "text",
-      schema: z.string().min(2, "UF obrigatória"),
+      schema: optionalTextSchema,
       defaultValue: "",
     },
     {
@@ -324,16 +325,16 @@ const investigationInfoSection = {
     },
     {
       name: "city_accident",
-      label: "Município de Ocorrênciado Acidente",
+      label: "Município de Ocorrência do Acidente",
       kind: "text",
       schema: z.string().min(1, "Município obrigatório"),
       defaultValue: "",
     },
     {
       name: "local_accident",
-      label: "Localidade de Ocorrência doAcidente",
+      label: "Localidade de Ocorrência do Acidente",
       kind: "text",
-      schema: z.string().min(1, "Localidade obrigatória"),
+      schema: optionalTextSchema,
       defaultValue: "",
     },
     {
@@ -351,7 +352,7 @@ const investigationInfoSection = {
     },
     {
       name: "time_to_care_hours",
-      label: "Tempo Decorrido Picada/Atendimento(horas)", //Tempo ate o atendimento 
+      label: "Tempo Decorrido Picada/Atendimento (horas)", //Tempo ate o atendimento 
       kind: "number",
       schema: timeToCareHoursSchema,
       defaultValue: undefined,
@@ -384,9 +385,9 @@ const investigationInfoSection = {
 // ----------------------------------------------------------------------------- 
 
 const clinicalDataSection = {
-id: "accident",
-    title: "Dados do Acidente",
-    description: "Informações sobre o acidente",
+id: "clinical_data",
+    title: "Dados Clínicos",
+    description: "Manifestações locais e sistêmicas e tempo de coagulação",
     columns: 3,
     fields: [
     {
@@ -447,7 +448,7 @@ id: "accident",
     },
     {
       name: "neuroparalytics",
-      label: "Manifestações Sistêmicas: neuroparalíticas (ptosepalpebral, turvação visual)",
+      label: "Manifestações Sistêmicas: neuroparalíticas (ptose palpebral, turvação visual)",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -455,7 +456,7 @@ id: "accident",
     },
     {
       name: "myolitic",
-      label: "Manifestações Sistêmicas: miolíticas/hemolíticas (mialgia,anemia, urina escura)",
+      label: "Manifestações Sistêmicas: miolíticas/hemolíticas (mialgia, anemia, urina escura)",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -463,7 +464,7 @@ id: "accident",
     },
     {
       name: "hemorrhagic",
-      label: "Manifestações Sistêmicas: hemorrágicas (gengivorragia,outros sangramentos)",
+      label: "Manifestações Sistêmicas: hemorrágicas (gengivorragia, outros sangramentos)",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -479,7 +480,7 @@ id: "accident",
     },
     {
       name: "vagal",
-      label: "Manifestações Sistêmicas: vagais (vômitos,diarréias)",
+      label: "Manifestações Sistêmicas: vagais (vômitos, diarreias)",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -489,8 +490,21 @@ id: "accident",
       name: "manif_sist_other",
       label: "Manifestações Sistêmicas: Outras (Espec.)",
       kind: "text",
-      schema: z.string().min(1, "Campo obrigatório"),
+      schema: optionalTextSchema,
       defaultValue: "",
+      requiredWhen: [
+        {
+          field: "sist_manif",
+          values: ["yes"],
+          and: [
+            { field: "neuroparalytics", values: ["no", "unknown"] },
+            { field: "myolitic", values: ["no", "unknown"] },
+            { field: "hemorrhagic", values: ["no", "unknown"] },
+            { field: "kidney", values: ["no", "unknown"] },
+            { field: "vagal", values: ["no", "unknown"] },
+          ],
+        },
+      ],
     },
     {
       name: "coag_time",
@@ -536,13 +550,13 @@ const accidentDataSection = {
         { label: "2 - Crotálico", value: "2" },
         { label: "3 - Elapídico", value: "3" },
         { label: "4 - Laquético", value: "4" },
-        { label: "5 -Serpente Não Peçonhenta", value: "5" },
+        { label: "5 - Serpente Não Peçonhenta", value: "5" },
         { label: "9 - Ignorado", value: "9" },
       ],
     },
     {
       name: "spider_type",
-      label: "Serpente - Tipo de Acidente",
+      label: "Aranha - Tipo de Acidente",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "9",
@@ -556,7 +570,7 @@ const accidentDataSection = {
     },
     {
       name: "caterpillar_type",
-      label: "Serpente - Tipo de Acidente",
+      label: "Lagarta - Tipo de Acidente",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "9",
@@ -610,7 +624,7 @@ const treatmentSection = {
     },
     {
       name: "local_complications",
-      label: "Complicacoes locais",
+      label: "Complicações locais",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -658,7 +672,7 @@ const treatmentSection = {
     },
     {
       name: "systemic_complications",
-      label: "Complicacoes sistemicas",
+      label: "Complicações sistêmicas",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -674,7 +688,7 @@ const treatmentSection = {
     },
     {
       name: "respiratory_failure",
-      label: "Insuficiência Respiratória /Edema Pulmonar Agudo",
+      label: "Insuficiência Respiratória/Edema Pulmonar Agudo",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",
@@ -711,7 +725,7 @@ const conclusionSection = {
     fields: [
     {
       name: "work_accident",
-      label: "Acidente Relacionadoao Trabalho",
+      label: "Acidente Relacionado ao Trabalho",
       kind: "select",
       schema: z.string().min(1, "Campo obrigatório"),
       defaultValue: "",

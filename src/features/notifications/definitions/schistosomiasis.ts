@@ -14,7 +14,7 @@ const sections = [
   {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Capture o retrato do paciente na notificação, mesmo quando ele ja existe no cadastro geral.",
+    description: "Capture o retrato do paciente na notificação, mesmo quando ele já existe no cadastro geral.",
     columns: 3,
     fields: [
       {
@@ -88,13 +88,6 @@ const sections = [
       {
         name: "mother_name",
         label: "Nome da mãe",
-        kind: "text",
-        schema: optionalTextSchema,
-        defaultValue: "",
-      },
-      {
-        name: "nu_sus_card",
-        label: "Número do Cartão SUS",
         kind: "text",
         schema: optionalTextSchema,
         defaultValue: "",

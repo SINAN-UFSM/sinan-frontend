@@ -358,7 +358,7 @@ const sections = [
       { name: "symptom_psychomotor_retardation", label: "Retardo Psico-Motor", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_microcephaly", label: "Microcefalia", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_meningoencephalitis", label: "Meningoencefalite", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
-      { name: "symptom_hepatosplenomegaly", label: "Hepatoesplenomegaly", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
+      { name: "symptom_hepatosplenomegaly", label: "Hepatoesplenomegalia", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_jaundice", label: "Icterícia", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_purpura", label: "Púrpura", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
       { name: "symptom_bone_alterations", label: "Alterações Ósseas", kind: "select", schema: z.string(), defaultValue: "", options: yesNoUnknownOptions },
@@ -406,7 +406,7 @@ const sections = [
         options: yesNoUnknownOptions,
       },
       { name: "sample_total_blood", label: "Amostra Clínica: Sangue Total", kind: "checkbox", schema: optionalBooleanSchema, defaultValue: false },
-      { name: "sample_nasopharyngeal_secretion", label: "Amostra Clínica: Secreção Nasofaringea", kind: "checkbox", schema: optionalBooleanSchema, defaultValue: false },
+      { name: "sample_nasopharyngeal_secretion", label: "Amostra Clínica: Secreção Nasofaríngea", kind: "checkbox", schema: optionalBooleanSchema, defaultValue: false },
       { name: "sample_urine", label: "Amostra Clínica: Urina", kind: "checkbox", schema: optionalBooleanSchema, defaultValue: false },
       { name: "sample_liquor", label: "Amostra Clínica: Líquor", kind: "checkbox", schema: optionalBooleanSchema, defaultValue: false },
       {
@@ -596,6 +596,6 @@ export const congenitalRubellaNotificationDefinition = defineNotificationType({
   id: 100,
   slug: "rubeola-congenita",
   label: "Síndrome da Rubéola Congênita",
-  description: `CASO SUSPEITO: Todo recém-nascido cuja mãe foi caso suspeito, confirmado de rubéola ou contato de caso confirmado derubéola, durante a gestação ou;Toda criança até 12 meses de idade que apresente sinais clínicos e compatíveis com infecção congênita pelo vírus da rubéola,independente da história materna.`,
+  description: `CASO SUSPEITO: Todo recém-nascido cuja mãe foi caso suspeito, confirmado de rubéola ou contato de caso confirmado de rubéola, durante a gestação ou; Toda criança até 12 meses de idade que apresente sinais clínicos e compatíveis com infecção congênita pelo vírus da rubéola, independente da história materna.`,
   sections,
 })

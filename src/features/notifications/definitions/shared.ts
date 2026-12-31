@@ -1,5 +1,7 @@
 import { z } from "zod"
 
+import { isValidCpf, isValidSusCard } from "@/lib/patient-documents"
+
 export type NotificationFieldKind =
   | "text"
   | "textarea"
@@ -16,6 +18,8 @@ export type NotificationFieldOption = {
 export type NotificationFieldCondition = {
   field: string
   values: readonly string[]
+  // Condições que também precisam ser atendidas.
+  and?: readonly Omit<NotificationFieldCondition, "and">[]
 }
 
 export type NotificationFieldDefinition<
@@ -88,6 +92,40 @@ export type NotificationTypeDefinition<
   draftFormSchema: TDraftFormSchema
 }
 
+// Vale para toda ficha que usa estes nomes, com as regras do cadastro de paciente.
+const documentRules = new Map<
+  string,
+  { label: string; isValid: (digits: string) => boolean }
+>([
+  ["patient_cpf", { label: "CPF", isValid: isValidCpf }],
+  ["sus_card_number", { label: "Cartão SUS", isValid: isValidSusCard }],
+])
+
+/** O schema do campo continua decidindo se ele pode ficar em branco. */
+function withDocumentRule(field: NotificationFieldDefinition): z.ZodTypeAny {
+  const rule = documentRules.get(field.name)
+
+  if (!rule) {
+    return field.schema
+  }
+
+  // O valor é salvo como foi digitado, então só pode ter dígitos e pontuação.
+  const isValidDocument = (value: string) =>
+    /^[\d.\-\s]+$/.test(value) && rule.isValid(value.replace(/\D/g, ""))
+
+  return z.unknown().superRefine((value, ctx) => {
+    if (isFieldEmpty(value)) {
+      field.schema
+        .safeParse(value)
+        .error?.issues.forEach(({ message }) =>
+          ctx.addIssue({ code: "custom", message })
+        )
+    } else if (!isValidDocument(String(value))) {
+      ctx.addIssue({ code: "custom", message: `${rule.label} inválido` })
+    }
+  })
+}
+
 function buildSectionShape<TSections extends readonly NotificationSectionDefinition[]>(
   sections: TSections
 ) {
@@ -95,7 +133,7 @@ function buildSectionShape<TSections extends readonly NotificationSectionDefinit
 
   sections.forEach((section) => {
     section.fields.forEach((field) => {
-      shape[field.name] = field.schema
+      shape[field.name] = withDocumentRule(field)
     })
   })
 
@@ -122,7 +160,9 @@ export function isRequiredByCondition(
   formData: Record<string, unknown>
 ) {
   return (field.requiredWhen ?? []).some((condition) =>
-    condition.values.includes(String(formData[condition.field] ?? ""))
+    [condition, ...(condition.and ?? [])].every(({ field: name, values }) =>
+      values.includes(String(formData[name] ?? ""))
+    )
   )
 }
 
@@ -245,7 +285,7 @@ export const raceColorOptions = [
   { label: "Preta", value: "black" },
   { label: "Parda", value: "brown" },
   { label: "Amarela", value: "yellow" },
-  { label: "Indigena", value: "indigenous" },
+  { label: "Indígena", value: "indigenous" },
   { label: "Ignorado", value: "unknown" },
 ] satisfies NotificationFieldOption[]
 
@@ -253,7 +293,7 @@ export const educationLevelOptions = [
   { label: "Sem escolaridade", value: "none" },
   { label: "Fundamental incompleto", value: "elementary_incomplete" },
   { label: "Fundamental completo", value: "elementary_complete" },
-  { label: "Medio completo", value: "high_school_complete" },
+  { label: "Médio completo", value: "high_school_complete" },
   { label: "Superior completo", value: "college_complete" },
   { label: "Ignorado", value: "unknown" },
 ] satisfies NotificationFieldOption[]
@@ -271,15 +311,15 @@ export const ministryProtocolOptions = [
 ] satisfies NotificationFieldOption[]
 
 export const healthOutcomeOptions = [
-  { label: "Estavel", value: "stable" },
-  { label: "Com complicacoes", value: "complications" },
-  { label: "Obito", value: "death" },
+  { label: "Estável", value: "stable" },
+  { label: "Com complicações", value: "complications" },
+  { label: "Óbito", value: "death" },
 ] satisfies NotificationFieldOption[]
 
 export const accidentTypeOptions = [
   { label: "Serpente", value: "snake" },
   { label: "Aranha", value: "spider" },
-  { label: "Escorpiao", value: "scorpion" },
+  { label: "Escorpião", value: "scorpion" },
   { label: "Lagarta", value: "caterpillar" },
   { label: "Abelha", value: "bee" },
   { label: "Outro", value: "other" },
@@ -293,8 +333,8 @@ export const caseClassificationOptions = [
 
 export const finalDiagnosisOptions = [
   { label: "Curado", value: "cured" },
-  { label: "Obito pelo agravo", value: "death_from_event" },
-  { label: "Obito por outra causa", value: "death_other_cause" },
+  { label: "Óbito pelo agravo", value: "death_from_event" },
+  { label: "Óbito por outra causa", value: "death_other_cause" },
   { label: "Outro desfecho", value: "other" },
 ] satisfies NotificationFieldOption[]
 

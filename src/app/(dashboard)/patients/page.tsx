@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ROUTES } from "@/lib/constants"
+import { formatCpf, formatPhone } from "@/lib/patient-format"
 import { usePermission } from "@/hooks/use-permission"
 import { usePatients } from "@/hooks/use-patients"
 import type { Patient } from "@/types/patient"
@@ -30,24 +31,24 @@ const columns: DataTableColumn<Patient>[] = [
     ),
   },
   {
+    key: "cpf",
+    header: "CPF",
+    cell: (row) => formatCpf(row.cpf),
+  },
+  {
+    key: "phone",
+    header: "Telefone",
+    cell: (row) => formatPhone(row.phone),
+  },
+  {
     key: "actions",
-    header: "",
+    header: "Ações",
     cell: (row) => (
       <Button variant="outline" size="sm" asChild>
         <Link href={`${ROUTES.patients}/${row.id}`}>Ver cronologia</Link>
       </Button>
     ),
     className: "text-right",
-  },
-  {
-    key: "cpf",
-    header: "CPF",
-    cell: (row) => row.cpf,
-  },
-  {
-    key: "phone",
-    header: "Telefone",
-    cell: (row) => row.phone,
   },
 ]
 

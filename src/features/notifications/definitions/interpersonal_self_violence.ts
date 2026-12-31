@@ -9,7 +9,7 @@ import {
     type NotificationSectionDefinition,
 } from "@/features/notifications/definitions/shared"
 
-const optionalTextSchema = z.string().min(1, "Campo obrigatório");
+const optionalTextSchema = z.string().optional();
 
 // -----------------------------------------------------------------------------
 // 1. DADOS GERAIS (Campos 1 a 7)
@@ -17,7 +17,7 @@ const optionalTextSchema = z.string().min(1, "Campo obrigatório");
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -72,7 +72,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -86,7 +86,7 @@ const patientSection = {
             name: "patient_birth_date",
             label: "Data de Nascimento",
             kind: "date",
-            schema: optionalTextSchema,
+            schema: z.string().min(1, "Data obrigatória"),
             defaultValue: "",
         },
         {
@@ -108,7 +108,7 @@ const patientSection = {
             name: "pregnant",
             label: "Gestante",
             kind: "select",
-            schema: optionalTextSchema,
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "6",
             options: [
                 { label: "1 - 1º Trimestre", value: "1" },
@@ -124,7 +124,7 @@ const patientSection = {
             name: "race_color",
             label: "Raça/Cor",
             kind: "select",
-            schema: optionalTextSchema,
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: raceColorOptions,
         },
@@ -166,7 +166,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -342,7 +342,7 @@ const patientDataSection = {
         },
         {
             name: "has_disability_or_disorder",
-            label: "Possui algum tipo de deficiência/ transtorno?",
+            label: "Possui algum tipo de deficiência/transtorno?",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
@@ -420,7 +420,7 @@ const patientDataSection = {
 const occurrenceSection = {
     id: "occurrence",
     title: "Dados da Ocorrência",
-    description: " Circunstanciais da ocorrência",
+    description: "Circunstâncias da ocorrência",
     columns: 3,
     fields: [
         {
@@ -441,21 +441,21 @@ const occurrenceSection = {
             name: "occurrence_district",
             label: "Distrito",
             kind: "text",
-            schema:  z.string().min(1, "Campo obrigatório"),
+            schema: z.string().optional(),
             defaultValue: "",
         },
         {
             name: "occurrence_neighborhood",
             label: "Bairro",
             kind: "text",
-            schema:  z.string().min(1, "Campo obrigatório"),
+            schema: z.string().optional(),
             defaultValue: "",
         },
         {
             name: "occurrence_address",
             label: "Logradouro (rua, avenida,...)",
             kind: "text",
-            schema:  z.string().min(1, "Campo obrigatório"),
+            schema: z.string().optional(),
             defaultValue: "",
         },
         {
@@ -510,7 +510,7 @@ const occurrenceSection = {
             name: "occurrence_time",
             label: "Hora da ocorrência (00:00 - 23:59)",
             kind: "text",
-            schema:  z.string().min(1, "Campo obrigatório"), 
+            schema: z.string().optional(),
             defaultValue: "",
         },
         {

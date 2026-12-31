@@ -17,7 +17,7 @@ const optionalTextSchema = z.string().optional();
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -72,7 +72,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -166,7 +166,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -328,9 +328,9 @@ const clinicalDataSection = {
         },
         {
             name: "skin_mucosal",
-            label: "Em Caso de Presença de Lesão Mucosa,Há Presença de Cicatrizes Cutâneas?",
+            label: "Em Caso de Presença de Lesão Mucosa, Há Presença de Cicatrizes Cutâneas?",
             kind: "select",
-            schema: z.string().min(2, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: yesNoUnknownOptions,
         },
@@ -415,8 +415,8 @@ const caseSection = {
             options: [
                 { label: "1 - Caso Novo", value: "1" },
                 { label: "2 - Recidiva", value: "2" },
-                { label: "3-Transferência", value: "3" },
-                { label: "9- Ignorado", value: "9" },
+                { label: "3 - Transferência", value: "3" },
+                { label: "9 - Ignorado", value: "9" },
             ],
         },
         {
@@ -428,7 +428,7 @@ const caseSection = {
             options: [
                 { label: "1 - Cutânea", value: "1" },
                 { label: "2 - Mucosa", value: "2" },
-                { label: "9- Ignorado", value: "9" },
+                { label: "9 - Ignorado", value: "9" },
             ],
         },
     ],
@@ -448,14 +448,14 @@ const treatmentSection = {
             name: "treatment_start_date",
             label: "Data do Início do Tratamento",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "initial_drug",
             label: "Droga Inicial Administrada",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Antimonial Pentavalente" },
@@ -469,14 +469,14 @@ const treatmentSection = {
             name: "patient_weight_kg",
             label: "Peso (Kg)",
             kind: "number",
-            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido"),
+            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido").optional(),
             defaultValue: undefined,
         },
         {
             name: "prescribed_dose_sb5",
             label: "Dose Prescrita em mg/kg/dia Sb+5",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Menor que 10" },
@@ -490,14 +490,14 @@ const treatmentSection = {
             name: "total_vials_prescribed",
             label: "Nº Total de Ampolas Prescritas",
             kind: "number",
-            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido"),
+            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido").optional(),
             defaultValue: undefined,
         },
         {
             name: "rescue_drug",
             label: "Outra Droga Utilizada na Falência do Tratamento Inicial",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Anfotericina b" },
@@ -523,20 +523,21 @@ const conclusionSection = {
     fields: [
         {
             name: "confirmed_criteria",
-            label: "Criterio de Confirmação",
+            label: "Critério de Confirmação",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
                 { label: "1 - Laboratorial", value: "1" },
-                { label: "2 - Clinico-Epidemiologico", value: "2" },
+                { label: "2 - Clínico-Epidemiológico", value: "2" },
             ],
+            requiredWhen: [{ field: "class_epid", values: ["1", "2", "3"] }],
         },
         {
             name: "class_epid",
             label: "Classificação Epidemiológica",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
                 { label: "1 - Autóctone", value: "1" },
@@ -548,54 +549,56 @@ const conclusionSection = {
             name: "residence_case",
             label: "O caso é autóctone do município de residência?",
             kind: "select",
-            schema:  z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
                 { label: "1 - Sim", value: "1" },
                 { label: "2 - Não", value: "2" },
                 { label: "3 - Indeterminado", value: "3" },
             ],
+            requiredWhen: [{ field: "class_epid", values: ["1", "2", "3"] }],
         },
         {
             name: "infect_source_uf",
             label: "UF (Provável de Fonte de Infecção)",
             kind: "text",
-            schema:  z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "infect_source_country",
             label: "País (Provável de Fonte de Infecção)",
             kind: "text",
-            schema:  z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [{ field: "residence_case", values: ["2"] }],
         },
         {
             name: "infect_source_municipality",
             label: "Município (Provável de Fonte de Infecção)",
             kind: "text",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "infect_source_district",
             label: "Distrito (Provável de Fonte de Infecção)",
             kind: "text",
-            schema:  z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "infect_source_address",
             label: "Bairro (Provável de Fonte de Infecção)",
             kind: "text",
-            schema:  z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "work_disease",
             label: "Doença Relacionada ao Trabalho",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: yesNoUnknownOptions,
         },
@@ -603,15 +606,15 @@ const conclusionSection = {
             name: "case_evolution",
             label: "Evolução do Caso",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
-                { label: "1-Cura ", value: "1" },
-                { label: "2-Abandono", value: "2" },
-                { label: "3-Óbito por LTA", value: "3" },
-                { label: "4-Óbito por outras causas", value: "4" },
-                { label: "5-Transferência", value: "5" },
-                { label: "6-Mudança de diagnóstico", value: "6" },
+                { label: "1 - Cura", value: "1" },
+                { label: "2 - Abandono", value: "2" },
+                { label: "3 - Óbito por LTA", value: "3" },
+                { label: "4 - Óbito por outras causas", value: "4" },
+                { label: "5 - Transferência", value: "5" },
+                { label: "6 - Mudança de diagnóstico", value: "6" },
             ],
         },
         {
@@ -626,8 +629,9 @@ const conclusionSection = {
             name: "final_date",
             label: "Data do Encerramento",
             kind: "date",
-            schema: z.string().min(2, "Data obrigatória"),
+            schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [{ field: "class_epid", values: ["1", "2", "3"] }],
         },
     ],
 
@@ -651,6 +655,6 @@ export const americanLeishmaniasisNotificationDefinition = defineNotificationTyp
     id: 121,
     slug: "american_leishmaniasis",
     label: "Leishmaniose Tegumentar Americana",
-    description: "CASO CONFIRMADO:Leishmainiose cutânea: todo indivíduo com presença de úlcera cutânea, com fundo granuloso e bordas infiltradas em moldura,com confirmação por diagnóstico laboratorial ou clínico epidemiológico.Leishmaniose mucosa: todo indivíduo com presença de úlcera na mucosa nasal, com ou sem perfuração ou perda do septonasal, podendo atingir lábios e boca (palato e nasofaringe), com confirmação por diagnóstico laboratorial ou clínico epidemiológico.",
+    description: "CASO CONFIRMADO: Leishmaniose cutânea: todo indivíduo com presença de úlcera cutânea, com fundo granuloso e bordas infiltradas em moldura, com confirmação por diagnóstico laboratorial ou clínico epidemiológico. Leishmaniose mucosa: todo indivíduo com presença de úlcera na mucosa nasal, com ou sem perfuração ou perda do septo nasal, podendo atingir lábios e boca (palato e nasofaringe), com confirmação por diagnóstico laboratorial ou clínico epidemiológico.",
     sections,
 });

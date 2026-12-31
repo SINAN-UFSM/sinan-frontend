@@ -14,15 +14,18 @@ export default function NewNotificationPage() {
   const createNotification = useCreateNotification()
 
   async function handleSubmit(values: NotificationSchema) {
-    await createNotification.mutateAsync(values)
-    router.push(ROUTES.notifications)
+    await createNotification.mutateAsync(values, {
+      // Só roda com a página aberta: quem saiu durante o envio não é redirecionado.
+      // `replace` ocupa a entrada criada pelo aviso de alterações não salvas.
+      onSuccess: () => router.replace(ROUTES.notifications),
+    })
   }
 
   return (
     <>
       <PageTitle
         title="Nova notificação"
-        description="Escolha o formulário epidemiologico e preencha os blocos dinamicos do agravo."
+        description="Escolha o formulário epidemiológico e preencha os blocos dinâmicos do agravo."
       />
       <Card>
         <CardContent>

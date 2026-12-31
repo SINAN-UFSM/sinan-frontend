@@ -6,8 +6,14 @@ import {
   clearSession,
   getAccessToken,
   getRefreshToken,
+  getStoredUser,
   saveTokens,
 } from "@/lib/session"
+import {
+  discardRefreshToken,
+  revokeRefreshToken,
+  waitForRevocations,
+} from "@/services/session-revocation"
 import type { ApiErrorResponse } from "@/types/api"
 import type { AuthTokens } from "@/types/auth"
 
@@ -17,9 +23,13 @@ declare module "axios" {
     skipAuthRefresh?: boolean
     /** Marca a requisição já repetida após uma renovação. */
     isAuthRetry?: boolean
+    /** Conta que fez a requisição. */
+    userId?: string
   }
 }
 
+/** Resposta da API para qualquer erro interno (status 500). */
+const INTERNAL_ERROR = "Internal server error"
 const REFRESH_LOCK = "sinan.refresh"
 const REFRESH_TIMEOUT_MS = 15_000
 
@@ -41,6 +51,7 @@ api.interceptors.request.use((config) => {
 
   if (token && !config.headers.has("Authorization")) {
     config.headers.Authorization = `Bearer ${token}`
+    config.userId = getStoredUser()?.id
   }
 
   return config
@@ -50,6 +61,16 @@ function redirectToLogin() {
   if (window.location.pathname !== ROUTES.login) {
     window.location.assign(getLoginPath(window.location.pathname))
   }
+}
+
+/** O redirecionamento recarrega a página e perderia as revogações em andamento. */
+function redirectAfterRevocations() {
+  void waitForRevocations().then(() => {
+    // Com um novo login em andamento ou concluído, não há o que redirecionar.
+    if (!getAccessToken()) {
+      redirectToLogin()
+    }
+  })
 }
 
 function isUnauthorized(error: unknown) {
@@ -92,13 +113,7 @@ async function refreshTokens(rejectedToken: string | null) {
     }
 
     // O logout revogou só o token antigo; o novo precisa ser revogado aqui.
-    api
-      .post(
-        "/auth/logout",
-        { refresh: data.refreshToken },
-        { skipAuthRefresh: true }
-      )
-      .catch(() => undefined)
+    void revokeRefreshToken(data.refreshToken)
   } catch (error) {
     if (!isUnauthorized(error)) {
       throw error
@@ -153,27 +168,39 @@ api.interceptors.response.use(
       return Promise.reject(error)
     }
 
-    // O token recém-renovado também foi recusado: não adianta insistir.
-    if (config.isAuthRetry) {
-      clearSession()
-      redirectToLogin()
-      return Promise.reject(error)
-    }
-
     const authorization = config.headers.get("Authorization")
     const rejectedToken =
       typeof authorization === "string"
         ? authorization.replace(/^Bearer /, "")
         : null
 
+    // O token recém-renovado também foi recusado: não adianta insistir.
+    if (config.isAuthRetry) {
+      // Um login feito durante a espera, nesta ou em outra aba, não é afetado.
+      if (getAccessToken() === rejectedToken) {
+        const refreshToken = getRefreshToken()
+
+        clearSession()
+
+        if (refreshToken) {
+          discardRefreshToken(refreshToken)
+        }
+
+        redirectAfterRevocations()
+      }
+
+      return Promise.reject(error)
+    }
+
     const token = await renewAccessToken(rejectedToken)
 
     if (!token) {
-      // Com um novo login em andamento ou concluído, não há o que redirecionar.
-      if (!getAccessToken()) {
-        redirectToLogin()
-      }
+      redirectAfterRevocations()
+      return Promise.reject(error)
+    }
 
+    // Outra aba pode ter entrado com outra conta: não repete em nome dela.
+    if (config.userId !== getStoredUser()?.id) {
       return Promise.reject(error)
     }
 
@@ -185,6 +212,12 @@ api.interceptors.response.use(
 
 export function getApiErrorMessage(error: unknown) {
   if (axios.isAxiosError<ApiErrorResponse>(error)) {
+    // Só a resposta da própria API: em um timeout do proxy, a operação pode ter
+    // sido concluída, e repetir duplicaria o registro.
+    if (error.response?.data?.error === INTERNAL_ERROR) {
+      return "Não foi possível concluir a operação. Tente novamente."
+    }
+
     return (
       error.response?.data?.error ??
       error.response?.data?.message ??

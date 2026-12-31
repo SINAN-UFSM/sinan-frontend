@@ -24,7 +24,14 @@ const columns: DataTableColumn<NotificationWithRelations>[] = [
   {
     key: "patient",
     header: "Paciente",
-    cell: (row) => row.patient_name,
+    cell: (row) => (
+      <Link
+        className="font-medium text-brand transition-colors hover:text-brand-hover"
+        href={`${ROUTES.notifications}/${row.id}`}
+      >
+        {row.patient_name}
+      </Link>
+    ),
   },
   {
     key: "type",
@@ -56,7 +63,7 @@ export default function NotificationsPage() {
     <>
       <PageTitle
         title="Notificações"
-        description="Registros digitais de AIDS e acidentes por animais peçonhentos, com base preparada para novos formulários."
+        description="Notificações registradas no sistema. Abra uma delas para ver os detalhes."
         action={
           <Button asChild>
             <Link href={`${ROUTES.notifications}/new`}>

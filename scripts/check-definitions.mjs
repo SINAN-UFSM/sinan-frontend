@@ -2,6 +2,7 @@
 // Use "" para deixar o select sem valor inicial.
 // Falha também quando:
 // - dois campos do mesmo agravo têm o mesmo name (compartilhariam o valor);
+// - o name de um campo não está em snake_case;
 // - um requiredWhen aponta para um campo ou uma opção inexistente;
 // - o schema recusa uma option do select, ou qualquer número em um campo number.
 import { fileURLToPath } from "node:url"
@@ -36,6 +37,12 @@ for (const definition of definitions) {
         errors.push(`${fieldPath}: name repetido`)
       }
 
+      if (!/^[a-z][a-z0-9]*(_[a-z0-9]+)*$/.test(field.name)) {
+        errors.push(
+          `${fieldPath}: name ${JSON.stringify(field.name)} fora de snake_case`
+        )
+      }
+
       const rejectedOptions = (field.options ?? []).filter(
         (option) => !field.schema.safeParse(option.value).success
       )
@@ -51,7 +58,12 @@ for (const definition of definitions) {
         errors.push(`${fieldPath}: o schema de um campo number recusa números`)
       }
 
-      for (const condition of field.requiredWhen ?? []) {
+      const conditions = (field.requiredWhen ?? []).flatMap((condition) => [
+        condition,
+        ...(condition.and ?? []),
+      ])
+
+      for (const condition of conditions) {
         const options = fieldsByName.get(condition.field)?.options ?? []
         const unknownValues = condition.values.filter(
           (value) => !options.some((option) => option.value === value)

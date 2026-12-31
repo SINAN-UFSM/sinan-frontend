@@ -10,6 +10,13 @@ export function useUnits() {
   })
 }
 
+export function useUnit(id: string) {
+  return useQuery({
+    queryKey: ["units", "detail", id],
+    queryFn: () => unitService.get(id),
+  })
+}
+
 export function useCreateUnit() {
   const queryClient = useQueryClient()
 

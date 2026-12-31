@@ -19,10 +19,16 @@ const roleOptions = [
 type UserFormProps = {
   /** Retorna `true` quando o usuário foi criado, para limpar o formulário. */
   onSubmit: (values: UserSchema) => Promise<boolean>
+  /** Chamado quando a pessoa tenta salvar e o formulário tem erros. */
+  onInvalidSubmit?: () => void
   isSubmitting?: boolean
 }
 
-export function UserForm({ onSubmit, isSubmitting }: UserFormProps) {
+export function UserForm({
+  onSubmit,
+  onInvalidSubmit,
+  isSubmitting,
+}: UserFormProps) {
   const unitsQuery = useUnits()
   const unitOptions = (unitsQuery.data?.data ?? [])
     .filter((unit) => unit.isActive)
@@ -67,20 +73,20 @@ export function UserForm({ onSubmit, isSubmitting }: UserFormProps) {
     <Form {...form}>
       <form
         className="grid gap-4"
-        onSubmit={form.handleSubmit(handleSubmit)}
+        onSubmit={form.handleSubmit(handleSubmit, onInvalidSubmit)}
         noValidate
       >
         <div className="grid items-start gap-4 sm:grid-cols-2">
           <InputField
             control={form.control}
             name="name"
-            label="Nome completo"
+            label="Nome completo *"
             autoComplete="off"
           />
           <InputField
             control={form.control}
             name="email"
-            label="E-mail"
+            label="E-mail *"
             type="email"
             placeholder="nome@instituicao.gov.br"
             autoComplete="off"
@@ -88,7 +94,7 @@ export function UserForm({ onSubmit, isSubmitting }: UserFormProps) {
           <InputField
             control={form.control}
             name="password"
-            label="Senha"
+            label="Senha *"
             type="password"
             placeholder="Mínimo de 8 caracteres"
             autoComplete="new-password"
@@ -96,20 +102,20 @@ export function UserForm({ onSubmit, isSubmitting }: UserFormProps) {
           <InputField
             control={form.control}
             name="passwordConfirmation"
-            label="Confirmar senha"
+            label="Confirmar senha *"
             type="password"
             autoComplete="new-password"
           />
           <SelectField
             control={form.control}
             name="role"
-            label="Papel"
+            label="Papel *"
             options={roleOptions}
           />
           <SelectField
             control={form.control}
             name="unitId"
-            label="Unidade"
+            label="Unidade *"
             placeholder="Selecione uma unidade"
             options={unitOptions}
             disabled={unitOptions.length === 0}

@@ -17,7 +17,7 @@ const optionalTextSchema = z.string().optional();
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -72,7 +72,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -166,7 +166,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -301,7 +301,7 @@ const conclusionSection = {
             name: "final_classification",
             label: "Classificação Final",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Confirmado" },
@@ -312,7 +312,7 @@ const conclusionSection = {
             name: "confirmation_criteria",
             label: "Critério de Confirmação ou Descarte",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Clínico-Laboratorial" },
@@ -323,19 +323,20 @@ const conclusionSection = {
             name: "autochthonous_municipality",
             label: "O Caso é Autóctone do Município de Residência?",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Sim" },
             { value: "2", label: "Não" },
             { value: "3", label: "Indeterminado" },
             ],
+            requiredWhen: [{ field: "final_classification", values: ["1"] }],
         },
         {
             name: "infection_uf",
             label: "UF do Local Provável de Infecção",
             kind: "text",
-            schema: z.string().length(2).toUpperCase(),
+            schema: z.string().length(2).toUpperCase().optional(),
             defaultValue: "",
         },
         {
@@ -370,7 +371,7 @@ const conclusionSection = {
             name: "work_related_disease",
             label: "Doença Relacionada ao Trabalho",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: yesNoUnknownOptions,
         },
@@ -378,11 +379,11 @@ const conclusionSection = {
             name: "case_evolution",
             label: "Evolução do Caso",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Cura" },
-            { value: "2", label: "Óbito por Leptospirose" },
+            { value: "2", label: "Óbito por Zika" },
             { value: "3", label: "Óbito por Outras Causas" },
             { value: "9", label: "Ignorado" },
             ],
@@ -399,8 +400,9 @@ const conclusionSection = {
             name: "closure_date",
             label: "Data do Encerramento",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [{ field: "final_classification", values: ["1", "2"] }],
         },
     ],
 

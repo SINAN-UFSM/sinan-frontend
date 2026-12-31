@@ -17,7 +17,7 @@ const optionalTextSchema = z.string().optional();
 const generalSection = {
     id: "general",
     title: "Dados Gerais",
-    description: "Informações básicas da notificação e unidade de saúde. [cite: 6]",
+    description: "Informações básicas da notificação e unidade de saúde.",
     columns: 3,
     fields: [
         {
@@ -72,7 +72,7 @@ const generalSection = {
 const patientSection = {
     id: "patient",
     title: "Dados do Paciente",
-    description: "Identificação e dados sociodemográficos da Notificação Individual. [cite: 5]",
+    description: "Identificação e dados sociodemográficos da Notificação Individual.",
     columns: 3,
     fields: [
         {
@@ -166,7 +166,7 @@ const patientSection = {
 const residenceSection = {
     id: "residence",
     title: "Dados de Residência",
-    description: "Informações de endereço de residência do paciente. [cite: 4]",
+    description: "Informações de endereço de residência do paciente.",
     columns: 3,
     fields: [
         {
@@ -502,7 +502,7 @@ const clinicalDataSection = {
         },
         {
             name: "symptom_headache",
-            label: "Cefaléia",
+            label: "Cefaleia",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
@@ -542,7 +542,7 @@ const clinicalDataSection = {
         },
         {
             name: "symptom_diarrhea",
-            label: "Diarréia",
+            label: "Diarreia",
             kind: "select",
             schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
@@ -588,7 +588,7 @@ const treatmentSection = {
             name: "hospitalization_occurred",
             label: "Ocorreu Hospitalização?",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: yesNoUnknownOptions,
         },
@@ -596,35 +596,35 @@ const treatmentSection = {
             name: "hospitalization_date",
             label: "Data da Internação",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "discharge_date",
             label: "Data de Alta",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "hospital_uf",
             label: "UF do Hospital",
             kind: "text",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "hospital_municipality",
             label: "Município do Hospital",
             kind: "text",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "hospital_name",
             label: "Nome do Hospital",
             kind: "text",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
     ],    
@@ -646,14 +646,14 @@ const laboratoryDataSection = {
             name: "elisa_igm_s1_collection_date",
             label: "Sorologia IgM ELISA - Data da Coleta 1ª Amostra",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "elisa_igm_s1_result",
             label: "Sorologia IgM ELISA - Resultado 1ª Amostra",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
                 { value: "1", label: "Reagente" },
@@ -666,14 +666,14 @@ const laboratoryDataSection = {
             name: "elisa_igm_s2_collection_date",
             label: "Sorologia IgM ELISA - Data da Coleta 2ª Amostra",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "elisa_igm_s2_result",
             label: "Sorologia IgM ELISA - Resultado 2ª Amostra",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
                 { value: "1", label: "Reagente" },
@@ -687,7 +687,7 @@ const laboratoryDataSection = {
             name: "micro_s1_collection_date",
             label: "Microaglutinação - Data da Coleta 1ª Amostra",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
@@ -701,7 +701,7 @@ const laboratoryDataSection = {
             name: "micro_s1_titer_1",
             label: "Microaglutinação 1ª Amostra - Título do 1º Sorovar",
             kind: "text",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
@@ -722,7 +722,7 @@ const laboratoryDataSection = {
             name: "micro_s1_result",
             label: "Resultado Microaglutinação 1ª Amostra",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
                 { value: "1", label: "Reagente" },
@@ -770,7 +770,7 @@ const laboratoryDataSection = {
             name: "micro_s2_result",
             label: "Resultado Microaglutinação 2ª Amostra",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
                 { value: "1", label: "Reagente" },
@@ -785,14 +785,14 @@ const laboratoryDataSection = {
             name: "isolation_collection_date",
             label: "Isolamento - Data da Coleta",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "isolation_result",
             label: "Isolamento - Resultado",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
                 { value: "1", label: "Positivo" },
@@ -807,14 +807,14 @@ const laboratoryDataSection = {
             name: "immunohistochemistry_collection_date",
             label: "Imunohistoquímica - Data da Coleta",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "immunohistochemistry_result",
             label: "Imunohistoquímica - Resultado",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
                 { value: "1", label: "Positivo" },
@@ -829,14 +829,14 @@ const laboratoryDataSection = {
             name: "rt_pcr_collection_date",
             label: "RT-PCR - Data da Coleta",
             kind: "date",
-            schema:  z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
         },
         {
             name: "rt_pcr_result",
             label: "RT-PCR - Resultado",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
                 { value: "1", label: "Positivo" },
@@ -864,7 +864,7 @@ const conclusionSection = {
             name: "final_classification",
             label: "Classificação Final",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Confirmado" },
@@ -875,30 +875,32 @@ const conclusionSection = {
             name: "confirmation_criteria",
             label: "Critério de Confirmação ou Descarte",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Clínico-Laboratorial" },
             { value: "2", label: "Clínico-Epidemiológico" },
             ],
+            requiredWhen: [{ field: "final_classification", values: ["1"] }],
         },
         {
             name: "autochthonous_municipality",
             label: "O Caso é Autóctone do Município de Residência?",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Sim" },
             { value: "2", label: "Não" },
             { value: "3", label: "Indeterminado" },
             ],
+            requiredWhen: [{ field: "final_classification", values: ["1"] }],
         },
         {
             name: "infection_uf",
             label: "UF do Local Provável de Infecção",
             kind: "text",
-            schema: z.string().length(2).toUpperCase(),
+            schema: z.string().length(2).toUpperCase().optional(),
             defaultValue: "",
         },
         {
@@ -933,7 +935,7 @@ const conclusionSection = {
             name: "infection_area_type",
             label: "Área Provável de Infecção",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Urbana" },
@@ -946,7 +948,7 @@ const conclusionSection = {
             name: "infection_environment",
             label: "Ambiente da Infecção",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Domiciliar" },
@@ -960,7 +962,7 @@ const conclusionSection = {
             name: "work_related_disease",
             label: "Doença Relacionada ao Trabalho",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: yesNoUnknownOptions,
         },
@@ -968,7 +970,7 @@ const conclusionSection = {
             name: "case_evolution",
             label: "Evolução do Caso",
             kind: "select",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
             options: [
             { value: "1", label: "Cura" },
@@ -989,8 +991,9 @@ const conclusionSection = {
             name: "closure_date",
             label: "Data do Encerramento",
             kind: "date",
-            schema: z.string().min(1, "Campo obrigatório"),
+            schema: optionalTextSchema,
             defaultValue: "",
+            requiredWhen: [{ field: "final_classification", values: ["1", "2"] }],
         },
     ],
 

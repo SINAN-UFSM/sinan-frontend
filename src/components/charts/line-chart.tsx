@@ -11,6 +11,8 @@ import {
 import {
   ChartConfig,
   ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
@@ -53,6 +55,11 @@ export function LineChart<TData>({
         />
         <YAxis tickLine={false} axisLine={false} tickMargin={8} width={36} />
         <ChartTooltip content={<ChartTooltipContent />} />
+        {/* Sem itemSorter, o Recharts ordena a legenda pelo nome da chave. */}
+        <ChartLegend
+          content={<ChartLegendContent className="flex-wrap gap-y-1" />}
+          itemSorter={null}
+        />
         {lines.map((line) => (
           <Line
             key={line.key}
