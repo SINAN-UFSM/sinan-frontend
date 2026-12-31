@@ -382,7 +382,7 @@ const conclusionSection = {
             defaultValue: "",
             options: [
             { value: "1", label: "Cura" },
-            { value: "2", label: "Óbito por Leptospirose" },
+            { value: "2", label: "Óbito por Zika" },
             { value: "3", label: "Óbito por Outras Causas" },
             { value: "9", label: "Ignorado" },
             ],
