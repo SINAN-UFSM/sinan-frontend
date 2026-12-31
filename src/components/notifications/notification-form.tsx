@@ -354,7 +354,7 @@ export function NotificationForm({
       : undefined
 
   const selectedUnit = unitsQuery.data?.data.find(
-    (unit) => unit.id === selectedUnitId
+    (unit) => unit.isActive && unit.id === selectedUnitId
   )
 
   const definition = getNotificationTypeDefinition(
