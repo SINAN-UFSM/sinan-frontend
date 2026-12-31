@@ -535,7 +535,7 @@ const treatmentSection = {
             defaultValue: "",
             options: [
             { value: "1", label: "1 - Maior ou igual a 10 e menor que 15" },
-            { value: "2", label: "2 - Maior que 15 e menor que 20"},
+            { value: "2", label: "2 - Maior ou igual a 15 e menor que 20"},
             { value: "3", label: "3 - Maior ou igual a 20" },
             ],
         },

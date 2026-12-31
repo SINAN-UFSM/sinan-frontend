@@ -341,7 +341,7 @@ const epidemiologicalbackgroundSection = {
             options: [
                 { label: "1 - Sim", value: "1" },
                 { label: "2 - Não", value: "2" },
-                { label: "3 - Não Realizado", value: "3" },
+                { label: "3 - Não se aplica", value: "3" },
                 { label: "9 - Ignorado", value: "9"},
             ],
             requiredWhen: [{ field: "blood_use_history", values: ["yes"] }],
@@ -355,7 +355,7 @@ const epidemiologicalbackgroundSection = {
             options: [
                 { label: "1 - Sim", value: "1" },
                 { label: "2 - Não", value: "2" },
-                { label: "3 - Não Realizado", value: "3" },
+                { label: "3 - Não se aplica", value: "3" },
                 { label: "9 - Ignorado", value: "9"},
             ],
         },
@@ -368,7 +368,7 @@ const epidemiologicalbackgroundSection = {
             options: [
                 { label: "1 - Sim", value: "1" },
                 { label: "2 - Não", value: "2" },
-                { label: "3 - Não Realizado", value: "3" },
+                { label: "3 - Não se aplica", value: "3" },
                 { label: "9 - Ignorado", value: "9"},
             ],
         },
