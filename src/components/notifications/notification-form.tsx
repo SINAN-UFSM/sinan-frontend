@@ -263,7 +263,7 @@ export function NotificationForm({
     .filter(Boolean)
     .join("\n")
   const timelineItems = buildTimeline(
-    selectedPatient?.birthDate ?? newPatientBirthDate,
+    patientMode === "new" ? newPatientBirthDate : selectedPatient?.birthDate,
     [
       {
         label: definition.label,
