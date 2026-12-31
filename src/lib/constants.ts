@@ -1,5 +1,3 @@
-export const APP_NAME = "SINAN"
-
 export const AUTH_TOKEN_KEY = "sinan.token"
 export const AUTH_REFRESH_TOKEN_KEY = "sinan.refresh_token"
 export const AUTH_USER_KEY = "sinan.user"

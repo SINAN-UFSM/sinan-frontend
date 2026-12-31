@@ -19,8 +19,6 @@ export const notificationStatusOptions = [
   { label: "Resolvida", value: "resolved" },
 ] as const
 
-export const notificationTypeRegistry = notificationTypeDefinitions
-
 export const notificationTypeOptions = Object.values(
   notificationTypeDefinitions
 )
@@ -42,10 +40,6 @@ export function getNotificationTypeId(slug: NotificationTypeSlug) {
 
 export function getNotificationTypeLabel(slug: NotificationTypeSlug) {
   return notificationTypeDefinitions[slug].label
-}
-
-export function getNotificationTypeDescription(slug: NotificationTypeSlug) {
-  return notificationTypeDefinitions[slug].description
 }
 
 function formatDate(value: string) {
