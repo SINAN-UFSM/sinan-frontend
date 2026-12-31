@@ -15,7 +15,8 @@ export default function NewNotificationPage() {
 
   async function handleSubmit(values: NotificationSchema) {
     await createNotification.mutateAsync(values)
-    router.push(ROUTES.notifications)
+    // Substitui a entrada do formulário criada pelo aviso de alterações não salvas.
+    router.replace(ROUTES.notifications)
   }
 
   return (
