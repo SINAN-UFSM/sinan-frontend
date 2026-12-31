@@ -20,6 +20,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
+import { formatNumber } from "@/lib/number-format"
 import { cn } from "@/lib/utils"
 import type { NotificationWithRelations } from "@/types/notification"
 import type { Unit } from "@/types/unit"
@@ -52,10 +53,8 @@ type LocationSummary = {
   diseases: Record<string, number>
 }
 
-const numberFormatter = new Intl.NumberFormat("pt-BR")
-
 function formatRecordCount(total: number) {
-  return `${numberFormatter.format(total)} ${total === 1 ? "registro" : "registros"}`
+  return `${formatNumber(total)} ${total === 1 ? "registro" : "registros"}`
 }
 
 function normalizeState(state?: string) {
@@ -320,7 +319,7 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
         <div className="rounded-xl border border-border p-4">
           <p className="text-sm text-muted-foreground">Total no filtro</p>
           <p className="mt-1 text-3xl font-semibold">
-            {numberFormatter.format(
+            {formatNumber(
               stateSummaries.reduce(
                 (total, summary) => total + summary.total,
                 0
@@ -329,7 +328,7 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
           </p>
           {hasPreciseLocations && unlocatedTotal > 0 ? (
             <p className="mt-1 text-xs text-muted-foreground">
-              {numberFormatter.format(unlocatedTotal)} registro(s) fora do mapa
+              {formatNumber(unlocatedTotal)} registro(s) fora do mapa
               por falta de coordenadas da unidade.
             </p>
           ) : null}
@@ -355,7 +354,7 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
                     )}
                   </div>
                   <p className="text-sm font-semibold">
-                    {numberFormatter.format(summary.total)}
+                    {formatNumber(summary.total)}
                   </p>
                 </div>
                 <p className="mt-2 text-xs text-muted-foreground">
@@ -372,7 +371,7 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
                 <div className="flex items-center justify-between gap-3">
                   <p className="font-medium">{summary.state}</p>
                   <p className="text-sm font-semibold">
-                    {numberFormatter.format(summary.total)}
+                    {formatNumber(summary.total)}
                   </p>
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">
@@ -435,7 +434,7 @@ function BrazilMap({ markers, maxTotal, groupNoun }: BrazilMapProps) {
   const groups = groupMarkers(markers, {
     mapWidth,
     maxTotal,
-    getGroupName: (count) => `${numberFormatter.format(count)} ${groupNoun}`,
+    getGroupName: (count) => `${formatNumber(count)} ${groupNoun}`,
   })
   const selectedGroup = groups.find((group) =>
     group.members.some((member) => member.id === selectedMarkerId)
@@ -469,7 +468,7 @@ function BrazilMap({ markers, maxTotal, groupNoun }: BrazilMapProps) {
             const place = isGroup
               ? `${group.name} (${listMemberNames(group.members)})`
               : group.name
-            const description = `${place}: ${numberFormatter.format(group.total)} registro(s)`
+            const description = `${place}: ${formatNumber(group.total)} registro(s)`
 
             return (
               <div
@@ -498,7 +497,7 @@ function BrazilMap({ markers, maxTotal, groupNoun }: BrazilMapProps) {
                     )
                   }
                 >
-                  {numberFormatter.format(group.total)}
+                  {formatNumber(group.total)}
                 </button>
                 {group.label ? (
                   <span
@@ -558,7 +557,7 @@ function BrazilMap({ markers, maxTotal, groupNoun }: BrazilMapProps) {
                   ) : null}
                 </span>
                 <span className="font-semibold">
-                  {numberFormatter.format(member.total)}
+                  {formatNumber(member.total)}
                 </span>
               </li>
             ))}

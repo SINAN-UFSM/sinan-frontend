@@ -15,6 +15,10 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
+import {
+  getFieldSpanClass,
+  getSectionGridClass,
+} from "@/features/notifications/section-layout"
 import { useUpdateNotificationStatus } from "@/hooks/use-notifications"
 import {
   formatNotificationDate,
@@ -77,30 +81,6 @@ const workflowCopy: Record<
       },
     ],
   },
-}
-
-function getSectionGridClass(columns: 1 | 2 | 3 = 2) {
-  if (columns === 1) {
-    return "grid-cols-1"
-  }
-
-  if (columns === 3) {
-    return "grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
-  }
-
-  return "grid-cols-1 md:grid-cols-2"
-}
-
-function getFieldSpanClass(columns: 1 | 2 | 3 = 2) {
-  if (columns === 3) {
-    return "md:col-span-2 xl:col-span-3"
-  }
-
-  if (columns === 2) {
-    return "md:col-span-2"
-  }
-
-  return "col-span-1"
 }
 
 export default function NotificationDetailsPage() {

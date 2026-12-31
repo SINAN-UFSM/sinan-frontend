@@ -9,6 +9,7 @@ import { SelectField } from "@/components/forms/select-field"
 import { Button } from "@/components/ui/button"
 import { Form } from "@/components/ui/form"
 import { useUnits } from "@/hooks/use-units"
+import { getActiveUnitOptions } from "@/lib/unit-options"
 import { userSchema, type UserSchema } from "@/schemas/user.schema"
 
 const roleOptions = [
@@ -30,12 +31,7 @@ export function UserForm({
   isSubmitting,
 }: UserFormProps) {
   const unitsQuery = useUnits()
-  const unitOptions = (unitsQuery.data?.data ?? [])
-    .filter((unit) => unit.isActive)
-    .map((unit) => ({
-      label: `${unit.name} (${unit.city}/${unit.state})`,
-      value: unit.id,
-    }))
+  const unitOptions = getActiveUnitOptions(unitsQuery.data?.data)
 
   const form = useForm<UserSchema>({
     resolver: zodResolver(userSchema),
