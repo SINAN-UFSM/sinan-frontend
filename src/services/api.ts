@@ -28,6 +28,8 @@ declare module "axios" {
   }
 }
 
+/** Resposta da API para qualquer erro interno (status 500). */
+const INTERNAL_ERROR = "Internal server error"
 const REFRESH_LOCK = "sinan.refresh"
 const REFRESH_TIMEOUT_MS = 15_000
 
@@ -210,8 +212,9 @@ api.interceptors.response.use(
 
 export function getApiErrorMessage(error: unknown) {
   if (axios.isAxiosError<ApiErrorResponse>(error)) {
-    // Nos erros internos, a API só responde "Internal server error".
-    if (error.response && error.response.status >= 500) {
+    // Só a resposta da própria API: em um timeout do proxy, a operação pode ter
+    // sido concluída, e repetir duplicaria o registro.
+    if (error.response?.data?.error === INTERNAL_ERROR) {
       return "Não foi possível concluir a operação. Tente novamente."
     }
 
