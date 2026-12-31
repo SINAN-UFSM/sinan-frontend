@@ -323,16 +323,12 @@ const epidemiologicalbackgroundSection = {
             name: "slide_type",
             label: "Tipo de Lâmina",
             kind: "select",
-            schema: optionalTextSchema,
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
             { value: "1", label: "1 - BP" },
             { value: "2", label: "2 - BA" },
             { value: "3", label: "3 - LVC" },
-            ],
-            requiredWhen: [
-                { field: "exam_result", values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] },
-                { field: "final_classification", values: ["1", "2"] },
             ],
         },
         {
@@ -364,18 +360,14 @@ const laboratoryDataSection = {
             name: "exam_date",
             label: "Data do Exame",
             kind: "date",
-            schema: optionalTextSchema,
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
-            requiredWhen: [
-                { field: "exam_result", values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] },
-                { field: "final_classification", values: ["1", "2"] },
-            ],
         },
         {
             name: "exam_result",
             label: "Resultado do Exame",
             kind: "select",
-            schema: optionalTextSchema,
+            schema: z.string().min(1, "Campo obrigatório"),
             defaultValue: "",
             options: [
             { value: "1",  label: "Negativo" },
@@ -389,7 +381,6 @@ const laboratoryDataSection = {
             { value: "9",  label: "F+M" },
             { value: "10", label: "O" },
             ],
-            requiredWhen: [{ field: "final_classification", values: ["1", "2"] }],
         },
         {
             name: "parasites_per_mm3",
