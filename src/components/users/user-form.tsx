@@ -1,12 +1,11 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Save } from "lucide-react"
 import { useForm } from "react-hook-form"
 
+import { FormActions } from "@/components/forms/form-actions"
 import { InputField } from "@/components/forms/input-field"
 import { SelectField } from "@/components/forms/select-field"
-import { Button } from "@/components/ui/button"
 import { Form } from "@/components/ui/form"
 import { useUnits } from "@/hooks/use-units"
 import { getActiveUnitOptions } from "@/lib/unit-options"
@@ -118,10 +117,7 @@ export function UserForm({
             description={getUnitDescription()}
           />
         </div>
-        <Button type="submit" className="w-fit" disabled={isSubmitting}>
-          <Save data-icon="inline-start" />
-          {isSubmitting ? "Salvando..." : "Salvar"}
-        </Button>
+        <FormActions isSubmitting={isSubmitting} />
       </form>
     </Form>
   )

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { MapPin } from "lucide-react"
 
+import { EmptyState } from "@/components/feedback/empty-state"
 import { ErrorAlert } from "@/components/feedback/error-alert"
 import {
   brazilOutlinePath,
@@ -380,9 +381,7 @@ function DiseaseMapContent({ notifications, units }: DiseaseMapContentProps) {
               </div>
             ))
           ) : (
-            <div className="rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">
-              Nenhum registro para listar.
-            </div>
+            <EmptyState>Nenhum registro para listar.</EmptyState>
           )}
         </div>
 

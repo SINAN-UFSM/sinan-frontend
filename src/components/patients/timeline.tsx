@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { EmptyState } from "@/components/feedback/empty-state"
 import {
   getTimelineItemKey,
   type TimelineItem,
@@ -13,11 +14,7 @@ type TimelineProps = {
 
 export function Timeline({ items, emptyMessage }: TimelineProps) {
   if (items.length === 0) {
-    return (
-      <div className="rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">
-        {emptyMessage}
-      </div>
-    )
+    return <EmptyState>{emptyMessage}</EmptyState>
   }
 
   return (

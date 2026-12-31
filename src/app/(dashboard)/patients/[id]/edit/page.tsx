@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation"
 
 import { RequirePermission } from "@/components/auth/require-permission"
 import { ErrorAlert } from "@/components/feedback/error-alert"
+import { NotFoundCard } from "@/components/feedback/not-found-card"
 import { PageTitle } from "@/components/layout/page-title"
 import { PatientForm } from "@/components/patients/patient-form"
 import { Card, CardContent } from "@/components/ui/card"
@@ -38,13 +39,7 @@ function EditPatient({ id }: { id: string }) {
         isRetrying={patientQuery.isFetching}
       />
     ) : (
-      <Card>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Não localizamos um paciente com esse identificador.
-          </p>
-        </CardContent>
-      </Card>
+      <NotFoundCard record="um paciente" />
     )
   }
 

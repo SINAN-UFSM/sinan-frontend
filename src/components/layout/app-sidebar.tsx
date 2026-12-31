@@ -65,18 +65,47 @@ const dashboardNavItems: DashboardNavItem[] = [
   },
 ]
 
-export function useDashboardNavItems() {
-  const { user } = useAuth()
+type NavLinksProps = {
+  linkClassName?: string
+  onLinkClick?: () => void
+}
 
-  return dashboardNavItems.filter(
+/** Itens do menu que a pessoa pode acessar. */
+export function NavLinks({ linkClassName, onLinkClick }: NavLinksProps) {
+  const pathname = usePathname()
+  const { user } = useAuth()
+  const navItems = dashboardNavItems.filter(
     (item) => !item.permission || hasPermission(user, item.permission)
+  )
+
+  return (
+    <nav className="grid gap-1 p-3">
+      {navItems.map((item) => {
+        const isActive =
+          pathname === item.href || pathname.startsWith(`${item.href}/`)
+        const Icon = item.icon
+
+        return (
+          <GuardedLink
+            key={item.href}
+            href={item.href}
+            className={cn(
+              "flex h-9 items-center gap-2 rounded-lg px-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+              isActive && "bg-muted font-medium text-foreground",
+              linkClassName
+            )}
+            onClick={onLinkClick}
+          >
+            <Icon className="size-4" />
+            {item.label}
+          </GuardedLink>
+        )
+      })}
+    </nav>
   )
 }
 
 export function AppSidebar() {
-  const pathname = usePathname()
-  const navItems = useDashboardNavItems()
-
   return (
     <aside className="hidden min-h-screen w-64 border-r bg-background lg:block">
       <div className="flex h-16 items-center border-b px-5">
@@ -89,27 +118,7 @@ export function AppSidebar() {
           priority
         />
       </div>
-      <nav className="grid gap-1 p-3">
-        {navItems.map((item) => {
-          const isActive =
-            pathname === item.href || pathname.startsWith(`${item.href}/`)
-          const Icon = item.icon
-
-          return (
-            <GuardedLink
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "flex h-9 items-center gap-2 rounded-lg px-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                isActive && "bg-muted font-medium text-foreground"
-              )}
-            >
-              <Icon className="size-4" />
-              {item.label}
-            </GuardedLink>
-          )
-        })}
-      </nav>
+      <NavLinks />
     </aside>
   )
 }

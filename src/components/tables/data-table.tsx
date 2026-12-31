@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 
+import { EmptyState } from "@/components/feedback/empty-state"
 import {
   Table,
   TableBody,
@@ -56,9 +57,7 @@ export function DataTable<TData>({
             </article>
           ))
         ) : (
-          <div className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
-            {emptyMessage}
-          </div>
+          <EmptyState>{emptyMessage}</EmptyState>
         )}
       </div>
 

@@ -1,13 +1,11 @@
 "use client"
 
-import Link from "next/link"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Save } from "lucide-react"
 import { useForm } from "react-hook-form"
 
+import { FormActions } from "@/components/forms/form-actions"
 import { InputField } from "@/components/forms/input-field"
 import { SelectField } from "@/components/forms/select-field"
-import { Button } from "@/components/ui/button"
 import { Form } from "@/components/ui/form"
 import { ufOptions } from "@/lib/uf-options"
 import { unitSchema, type UnitSchema } from "@/schemas/unit.schema"
@@ -45,17 +43,7 @@ export function UnitForm({
           <InputField control={form.control} name="city" label="Cidade *" />
           <SelectField control={form.control} name="state" label="UF *" options={ufOptions} />
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button type="submit" disabled={isSubmitting}>
-            <Save data-icon="inline-start" />
-            Salvar
-          </Button>
-          {cancelHref ? (
-            <Button variant="outline" asChild>
-              <Link href={cancelHref}>Cancelar</Link>
-            </Button>
-          ) : null}
-        </div>
+        <FormActions isSubmitting={isSubmitting} cancelHref={cancelHref} />
       </form>
     </Form>
   )
