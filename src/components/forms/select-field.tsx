@@ -77,6 +77,8 @@ export function SelectField<TFieldValues extends FieldValues>({
                 {clearable && field.value ? (
                   <SelectItem
                     value={CLEAR_VALUE}
+                    // Fora da busca por digitação: "L" não pode apagar a resposta.
+                    textValue={CLEAR_VALUE}
                     className="text-muted-foreground"
                   >
                     Limpar resposta
