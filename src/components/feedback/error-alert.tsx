@@ -1,5 +1,6 @@
-import { AlertCircle, RotateCw } from "lucide-react"
+import { RotateCw } from "lucide-react"
 
+import { Alert } from "@/components/feedback/alert"
 import { Button } from "@/components/ui/button"
 import { getApiErrorMessage } from "@/services/api"
 
@@ -12,27 +13,24 @@ type ErrorAlertProps = {
 
 export function ErrorAlert({ error, onRetry, isRetrying }: ErrorAlertProps) {
   return (
-    <div
-      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-destructive/20 bg-danger-soft px-4 py-3 text-sm text-destructive"
-      role="alert"
+    <Alert
+      action={
+        onRetry ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="text-foreground"
+            onClick={onRetry}
+            disabled={isRetrying}
+          >
+            <RotateCw data-icon="inline-start" />
+            Tentar novamente
+          </Button>
+        ) : null
+      }
     >
-      <div className="flex items-start gap-3">
-        <AlertCircle className="mt-0.5 size-4 shrink-0" />
-        <span>{getApiErrorMessage(error)}</span>
-      </div>
-      {onRetry ? (
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="text-foreground"
-          onClick={onRetry}
-          disabled={isRetrying}
-        >
-          <RotateCw data-icon="inline-start" />
-          Tentar novamente
-        </Button>
-      ) : null}
-    </div>
+      {getApiErrorMessage(error)}
+    </Alert>
   )
 }
