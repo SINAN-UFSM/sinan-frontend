@@ -60,6 +60,9 @@ function formatDate(value: string) {
   )
 }
 
+// O campo é de texto livre: 0800, ramais e observações aparecem como foram digitados.
+const phoneWithAreaCodePattern = /^[1-9]{2}(9\d{8}|[2-9]\d{7})$/
+
 export function formatNotificationFieldValue(
   field: NotificationFieldDefinition,
   rawValue: unknown
@@ -94,15 +97,12 @@ export function formatNotificationFieldValue(
 
   const text = String(rawValue)
 
-  // Só com dígitos: o campo é de texto livre e pode ter ramal ou observação.
-  if (/^\d+$/.test(text)) {
-    if (field.name === "patient_cpf") {
-      return formatCpf(text)
-    }
+  if (field.name === "patient_cpf" && /^\d+$/.test(text)) {
+    return formatCpf(text)
+  }
 
-    if (field.name.endsWith("_phone")) {
-      return formatPhone(text)
-    }
+  if (field.name.endsWith("_phone") && phoneWithAreaCodePattern.test(text)) {
+    return formatPhone(text)
   }
 
   return text
