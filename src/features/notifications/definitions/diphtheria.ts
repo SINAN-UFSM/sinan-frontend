@@ -370,7 +370,7 @@ const clinicalDataSection = {
             name: "body_temperature",
             label: "Temperatura Corporal",
             kind: "number",
-            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido"),
+            schema: z.number({ error: "Número inválido" }).min(0, "Número inválido").optional(),
             defaultValue: undefined,
         },
         // Localização da pseudomembrana (placas)
