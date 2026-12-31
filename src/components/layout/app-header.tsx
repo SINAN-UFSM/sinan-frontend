@@ -35,7 +35,8 @@ export function AppHeader() {
     }
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+      // Um select aberto trata o próprio Esc.
+      if (event.key === "Escape" && !event.defaultPrevented) {
         setIsMobileMenuOpen(false)
         menuButtonRef.current?.focus()
       }
